@@ -2099,7 +2099,11 @@
                 if (!skills.length) continue;
                 if (!groups.has(listing.country)) groups.set(listing.country, []);
                 const workers = Number.isSafeInteger(listing.workers) && listing.workers > 0 ? listing.workers : null;
-                groups.get(listing.country).push({ workers, skills });
+                const experience = {
+                    experienced: ar ? 'ذوو خبرة' : 'Experienced',
+                    first_timer: ar ? 'لأول مرة' : 'First timer'
+                }[listing.experience];
+                groups.get(listing.country).push({ workers, skills, experience });
             }
 
             const numbers = new Intl.NumberFormat(ar ? 'ar-BH-u-nu-arab' : 'en');
@@ -2141,7 +2145,7 @@
 
                 let countryWorkers = 0n;
                 let countryIncomplete = false;
-                for (const { workers, skills } of entries) {
+                for (const { workers, skills, experience } of entries) {
                     if (workers === null) countryIncomplete = true;
                     else countryWorkers += BigInt(workers);
                     const details = document.createElement('p');
@@ -2149,6 +2153,11 @@
                         const groupCount = document.createElement('strong');
                         groupCount.textContent = workerLabel(BigInt(workers ?? 0), workers === null);
                         details.append(groupCount, ' · ');
+                    }
+                    if (typeof experience === 'string') {
+                        const experienceLabel = document.createElement('strong');
+                        experienceLabel.textContent = experience;
+                        details.append(experienceLabel, ' · ');
                     }
                     details.append(skills.join(ar ? '، ' : ', '));
                     item.append(details);
