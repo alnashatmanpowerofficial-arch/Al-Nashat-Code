@@ -736,6 +736,29 @@
         #candidate-profiles h2 { color: var(--heading-color); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.25; }
         .profile-request p { margin-top: 8px; color: var(--text-muted); }
         .profile-request .transfer-contact { margin-top: 0; }
+        .profile-countries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            list-style: none;
+        }
+        .profile-country {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-solid);
+            color: var(--heading-color);
+            font-size: 14px;
+            font-weight: 650;
+        }
+        .profile-country img { width: 28px; height: 19px; object-fit: contain; }
+        a.profile-country { background: var(--accent-tint); text-underline-offset: 3px; }
+        a.profile-country:hover { border-color: currentColor; }
+        .exclusive-profile-link { color: var(--heading-color); font-weight: 700; text-underline-offset: 4px; }
         .profile-trust {
             display: flex;
             flex-wrap: wrap;
@@ -1491,7 +1514,33 @@
                 <div class="profile-request-copy">
                     <h2 id="profiles-heading" data-en="Request candidate profiles" data-ar="اطلب السير الذاتية للمرشحين">Request candidate profiles</h2>
                     <p data-en="Looking for different skills or another nationality? Tell us what your household needs and we’ll share suitable profiles if available." data-ar="هل تبحث عن مهارات مختلفة أو جنسية أخرى؟ أخبرنا بما تحتاجه أسرتك وسنشارك معك السير الذاتية المناسبة حسب التوفر.">Looking for different skills or another nationality? Tell us what your household needs and we’ll share suitable profiles if available.</p>
-                    <p data-en="Ask about recruitment from Sri Lanka, the Philippines, Ethiopia and Kenya." data-ar="اسألنا عن الاستقدام من سريلانكا والفلبين وإثيوبيا وكينيا.">Ask about recruitment from Sri Lanka, the Philippines, Ethiopia and Kenya.</p>
+                    <p id="profile-countries-heading" data-en="Ask about recruitment from:" data-ar="اسألنا عن الاستقدام من:">Ask about recruitment from:</p>
+                    <ul class="profile-countries" aria-labelledby="profile-countries-heading" role="list">
+                        <li>
+                            <a class="profile-country" href="#sri-lankan-partnerships">
+                                <img src="./transfers/flags/lk.png" width="28" height="19" alt="">
+                                <span data-en="Sri Lanka · Exclusive partnership" data-ar="سريلانكا · شراكة حصرية">Sri Lanka · Exclusive partnership</span>
+                            </a>
+                        </li>
+                        <li>
+                            <span class="profile-country">
+                                <img src="./transfers/flags/ph.png" width="28" height="19" alt="">
+                                <span data-en="Philippines" data-ar="الفلبين">Philippines</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="profile-country">
+                                <img src="./transfers/flags/et.png" width="28" height="19" alt="">
+                                <span data-en="Ethiopia" data-ar="إثيوبيا">Ethiopia</span>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="profile-country">
+                                <img src="./transfers/flags/ke.png" width="28" height="19" alt="">
+                                <span data-en="Kenya" data-ar="كينيا">Kenya</span>
+                            </span>
+                        </li>
+                    </ul>
                 </div>
                 <a class="transfer-contact" href="https://wa.me/97333226722?text=Hello%2C%20I%E2%80%99d%20like%20to%20request%20candidate%20profiles.%20Can%20you%20tell%20me%20which%20nationalities%20and%20skills%20are%20available%3F" data-href-en="https://wa.me/97333226722?text=Hello%2C%20I%E2%80%99d%20like%20to%20request%20candidate%20profiles.%20Can%20you%20tell%20me%20which%20nationalities%20and%20skills%20are%20available%3F" data-href-ar="https://wa.me/97333226722?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D8%B1%D8%B4%D8%AD%D9%8A%D9%86.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D8%AD%D8%A7%D9%84%D9%8A%D8%A7%D9%8B%D8%9F" data-en="Request CVs on WhatsApp" data-ar="اطلب السير الذاتية عبر واتساب">Request CVs on WhatsApp</a>
             </div>
@@ -1550,7 +1599,7 @@
         </section>
 
         <!-- Exclusive Sri Lanka Feature Box -->
-        <div class="exclusive-wrapper reveal">
+        <div id="sri-lankan-partnerships" class="exclusive-wrapper reveal">
             <div class="exclusive-box card">
                 <span class="exclusive-badge" data-en="★ Premier Priority Network" data-ar="★ شبكة الأولوية الحصرية">★ Premier Priority Network</span>
                 <img src="./srilanka.png" alt="Sri Lanka Flag" class="waving-flag" onerror="this.style.display='none'">
@@ -1558,6 +1607,7 @@
                 <p data-en="Through our exclusive partnerships with premier Sri Lankan agencies, Al-Nashat proudly offers our clients priority access to highly vetted, premium Sri Lankan domestic profiles that you won't find anywhere else." data-ar="من خلال شراكاتنا الحصرية مع كبرى الوكالات السريلانكية، تفخر شركة النشاط بتقديم أولوية الوصول لعملائنا إلى سير ذاتية متميزة وموثوقة للعمالة السريلانكية والتي لن تجدوها في أي مكان آخر.">
                     Through our exclusive partnerships with premier Sri Lankan agencies, Al-Nashat proudly offers our clients priority access to highly vetted, premium Sri Lankan domestic profiles that you won't find anywhere else.
                 </p>
+                <a class="exclusive-profile-link" href="#candidate-profiles" data-en="Request Sri Lankan profiles" data-ar="اطلب السير الذاتية للمرشحين من سريلانكا">Request Sri Lankan profiles</a>
             </div>
         </div>
 
