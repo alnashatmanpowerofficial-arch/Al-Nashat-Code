@@ -52,11 +52,18 @@ def positive_number(value, field):
     return number
 
 
-def make_listing(country, workers, selected, extra):
+def make_listing(country, workers, selected, extra, experience="Not specified"):
     if country not in catalog["regions"]:
         raise SystemExit(f"Unknown country code '{country}'. Use a two-letter code such as PH.")
-    return {"country": country, "workers": positive_number(workers, "Worker count"),
-            "skills": skill_labels(selected, extra)}
+    experience_options = {"not specified": None, "experienced": "experienced", "first timer": "first_timer"}
+    choice = experience.strip().casefold().replace("_", " ").replace("-", " ") or "not specified"
+    if choice not in experience_options:
+        raise SystemExit("Experience must be Experienced, First timer, or Not specified.")
+    listing = {"country": country, "workers": positive_number(workers, "Worker count"),
+               "skills": skill_labels(selected, extra)}
+    if experience_options[choice]:
+        listing["experience"] = experience_options[choice]
+    return listing
 
 
 def multiple_listings(groups):
@@ -65,13 +72,14 @@ def multiple_listings(groups):
         if not row.strip():
             continue
         fields = [field.strip() for field in row.split("|")]
-        if len(fields) != 4:
-            raise SystemExit("For each group, enter listing number | country code | worker count | skills.")
-        slot, country, workers, skills = fields
+        if len(fields) not in (4, 5):
+            raise SystemExit("For each group, enter listing number | country code | worker count | skills | experience. Experience is optional.")
+        slot, country, workers, skills = fields[:4]
+        experience = fields[4] if len(fields) == 5 else form.get("experience", "Not specified")
         slot = str(positive_number(slot, "Listing number"))
         if slot in updates:
             raise SystemExit(f"Listing number {slot} appears twice. Give each group its own number.")
-        updates[slot] = make_listing(country.upper(), workers, {}, skills)
+        updates[slot] = make_listing(country.upper(), workers, {}, skills, experience)
     if not updates:
         raise SystemExit("Enter at least one group to save.")
     return updates
@@ -85,7 +93,8 @@ if operation != "View listings":
         if operation == "Remove listing":
             listings.pop(slot, None)
         else:
-            listings[slot] = make_listing(nationality(), form.get("workers"), form, form.get("extra_skills", ""))
+            listings[slot] = make_listing(nationality(), form.get("workers"), form, form.get("extra_skills", ""),
+                                          form.get("experience", "Not specified"))
     else:
         raise SystemExit("Unknown operation.")
     ordered = dict(sorted(listings.items(), key=lambda item: int(item[0])))
@@ -96,10 +105,11 @@ with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
     if not listings:
         print("No listings.", file=summary)
     else:
-        print("| Listing number | Nationality | Workers | Skills |\n|---|---|---|---|", file=summary)
+        print("| Listing number | Nationality | Workers | Experience | Skills |\n|---|---|---|---|---|", file=summary)
         for slot, entry in sorted(listings.items(), key=lambda item: int(item[0])):
             code = entry["country"]
             country = catalog["nationalities"].get(code, [code])[0]
             skills = ", ".join(pair[0] for pair in entry["skills"])
             workers = entry.get("workers", "Not set")
-            print(f"| {slot} | {country} | {workers} | {skills} |", file=summary)
+            experience = {"experienced": "Experienced", "first_timer": "First timer"}.get(entry.get("experience"), "Not specified")
+            print(f"| {slot} | {country} | {workers} | {experience} | {skills} |", file=summary)
