@@ -106,7 +106,7 @@
 
     <style>
         /* ==========================================================================
-           FLAGSHIP DESIGN SYSTEM — LIGHT & MIDNIGHT ROYAL DARK MODE
+           FLAGSHIP DESIGN SYSTEM — LIGHT & CHARCOAL DARK MODE
            ========================================================================== */
         :root {
             --primary-blue: #0033A0;
@@ -154,21 +154,21 @@
             --heading-color: #F8FAFC;
             --accent-red: #FB7185;
             --notice-accent: #FBBF24;
-            --accent-tint: rgba(96, 165, 250, 0.16);
-            --bg-base: #141D30;
-            --hero-surface: #1A2844;
-            --glass-fill: linear-gradient(135deg, rgba(42,65,89,.91), rgba(19,36,56,.76) 62%, rgba(29,54,77,.87));
-            --glass-edge: rgba(182,215,237,.23);
-            --glass-shadow: inset 0 1px 0 rgba(220,242,255,.18), inset 0 -1px 0 rgba(133,172,202,.11), 0 14px 32px -14px rgba(0,0,0,.65);
-            --ambient-light: rgba(60,100,175,.11);
-            --ambient-warm: rgba(182,46,66,.055);
+            --accent-tint: rgba(222, 222, 230, 0.10);
+            --bg-base: #101012;
+            --hero-surface: #18181B;
+            --glass-fill: linear-gradient(135deg, rgba(48,48,52,.94), rgba(27,27,30,.86) 62%, rgba(40,40,44,.92));
+            --glass-edge: rgba(232,232,237,.20);
+            --glass-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(205,205,210,.11), 0 14px 32px -14px rgba(0,0,0,.65);
+            --ambient-light: rgba(190,190,200,.045);
+            --ambient-warm: rgba(160,160,165,.025);
             --status-open-ink: #9deac3;
             --status-closed-ink: #f5d694;
-            --bg-elevated: #0F172A;
-            --surface-solid: #0F172A;
-            --header-bg: rgba(10, 17, 34, 0.84);
+            --bg-elevated: #1D1D20;
+            --surface-solid: #202023;
+            --header-bg: rgba(18, 18, 20, 0.9);
             --text-main: #F1F5F9;
-            --text-muted: #94A3B8;
+            --text-muted: #B7B7BE;
             --border-subtle: rgba(255, 255, 255, 0.09);
             --alert-bg: rgba(30, 24, 12, 0.9);
             --alert-text: #FDE68A;
@@ -176,6 +176,9 @@
             --shadow-ambient: 0 16px 44px -10px rgba(0, 0, 0, 0.55);
             --shadow-lifted: 0 20px 60px rgba(0, 0, 0, 0.45);
         }
+
+        [data-theme="dark"] :is(.office-bento, footer, .floating-dock) { background: var(--glass-fill), var(--bg-base); }
+        [data-theme="dark"] #language-dialog::backdrop { background-color: rgba(0,0,0,.55); }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -391,6 +394,8 @@
             background: var(--accent-tint);
             color: var(--heading-color);
         }
+        :is(.nav-links, .mobile-drawer-links) a[href="#local-transfers"] { background: var(--brand-red); color: white; font-weight: 750; }
+        :is(.nav-links, .mobile-drawer-links) a[href="#local-transfers"]:hover { background: #A60D21; }
         .header-controls {
             display: flex;
             align-items: center;
@@ -640,6 +645,7 @@
             border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);
         }
         #transfer-list h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--heading-color); }
+        .transfer-count { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--heading-color); }
         #transfer-list img { width: 40px; height: 28px; object-fit: contain; }
         #transfer-list p { margin-top: 8px; color: var(--text-main); }
         #transfer-status { color: var(--text-muted); }
@@ -1138,6 +1144,7 @@
             white-space: nowrap;
         }
         .dock-btn:hover { transform: scale(1.04); }
+        .dock-transfers { display: none; background: var(--brand-red); }
         .dock-wa { background: linear-gradient(135deg, #22C55E, #15803D); }
         .dock-call { background: rgba(255, 255, 255, 0.14); }
         .dock-map { background: rgba(96, 165, 250, 0.22); }
@@ -1207,6 +1214,7 @@
         }
         @media (max-width: 1180px) {
             .nav-links { display: none; }
+            .dock-transfers { display: inline-flex; }
             .status-pill.desktop-only { display: none; }
             .mobile-menu-btn { display: inline-flex; }
         }
@@ -1261,13 +1269,15 @@
                 right: auto;
                 transform: translateX(-50%);
                 width: calc(100% - 28px);
-                max-width: 400px;
+                max-width: 420px;
+                gap: 3px;
+                padding-inline: 4px;
                 justify-content: space-between;
             }
             .dock-btn {
                 flex: 1;
                 justify-content: center;
-                padding: 11px 10px;
+                padding: 11px 4px;
                 font-size: 13px;
             }
         }
@@ -1275,6 +1285,7 @@
             header { padding-inline: 8px; gap: 5px; }
             .nav-logo-pill { padding-inline: 6px; }
             .nav-logo { width: 80px; }
+            .floating-dock { width: calc(100% - 12px); }
             .header-controls { gap: 4px; }
             .toggle-lang { padding-inline: 10px; }
         }
@@ -1373,8 +1384,8 @@
                     Tell our Muharraq team who you’re looking for. We’ll talk through local transfers and overseas recruitment with you, and help you meet candidates before you choose.
                 </p>
                 <div class="hero-cta-group">
-                    <a href="https://wa.me/97333226722" class="btn-main" data-en="Chat with our team" data-ar="تحدّث مع فريقنا">Chat with our team</a>
-                    <a href="#local-transfers" class="btn-secondary" data-en="See local transfers" data-ar="عرض المتاحين للنقل المحلي">See local transfers</a>
+                    <a href="#local-transfers" class="btn-main" data-en="See local transfers" data-ar="عرض المتاحين للنقل المحلي">See local transfers</a>
+                    <a href="https://wa.me/97333226722" class="btn-secondary" data-en="Chat with our team" data-ar="تحدّث مع فريقنا">Chat with our team</a>
                 </div>
             </div>
 
@@ -1708,6 +1719,7 @@
 
         <!-- Floating Native-Style Action Dock (WhatsApp + Call + Maps) -->
         <div class="floating-dock">
+            <a href="#local-transfers" class="dock-btn dock-transfers" data-en="Local transfers" data-ar="النقل المحلي">Local transfers</a>
             <a href="https://wa.me/97333226722" class="dock-btn dock-wa" data-en="💬 WhatsApp" data-ar="💬 واتساب">💬 WhatsApp</a>
             <a href="tel:+97317001098" class="dock-btn dock-call" data-en="📞 Call" data-ar="📞 اتصال">📞 Call</a>
             <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" class="dock-btn dock-map" data-en="📍 Map" data-ar="📍 الموقع">📍 Map</a>
@@ -1784,6 +1796,24 @@
             }
             if (typeof languageDialog.showModal !== 'function') return;
 
+            let choosing = false;
+            languageDialog.addEventListener('submit', async event => {
+                const button = event.submitter;
+                if (!button || !['en', 'ar'].includes(button.value) || !button.animate ||
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                event.preventDefault();
+                if (choosing) return;
+                choosing = true;
+                try {
+                    await button.animate([
+                        { transform: 'scale(1)' },
+                        { transform: 'scale(.96)', borderColor: 'var(--accent-red)', offset: .4 },
+                        { transform: 'scale(1)', borderColor: 'var(--accent-red)' }
+                    ], { duration: 200, easing: 'ease-out', fill: 'forwards' }).finished;
+                } finally {
+                    if (languageDialog.open) languageDialog.close(button.value);
+                }
+            });
             languageDialog.addEventListener('close', () => {
                 const choice = languageDialog.returnValue;
                 if (choice === 'en' || choice === 'ar') {
@@ -1899,7 +1929,16 @@
                 heading.append(flag, nationality);
                 const details = document.createElement('p');
                 details.textContent = skills.join(ar ? '، ' : ', ');
-                item.append(heading, details);
+                item.append(heading);
+                if (Number.isSafeInteger(listing.workers) && listing.workers > 0) {
+                    const count = document.createElement('span');
+                    count.className = 'transfer-count';
+                    const number = listing.workers.toLocaleString(ar ? 'ar-BH-u-nu-arab' : 'en');
+                    count.textContent = ar ? 'العدد المتاح: ' + number
+                        : number + (listing.workers === 1 ? ' worker available' : ' workers available');
+                    item.append(count);
+                }
+                item.append(details);
                 list.append(item);
             }
             status.textContent = list.childElementCount ? '' : (ar ? 'لا توجد إعلانات نقل محلي حالياً.' : 'There are no local transfer listings at the moment.');

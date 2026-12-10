@@ -6,9 +6,9 @@ on:
       operation:
         description: What would you like to do?
         type: choice
-        options: [View listings, Save listing, Remove listing]
+        options: [View listings, Save listing, Save multiple listings, Remove listing]
       slot:
-        description: Listing number (reuse the number to edit or remove it)
+        description: Listing number (new number to add a group, same number to edit or remove)
         type: number
         default: 1
       nationality:
@@ -32,6 +32,13 @@ on:
           - Myanmar (MM)
           - Egyptian (EG)
           - Other nationality
+      workers:
+        description: Number of available workers in this listing
+        type: number
+        default: 1
+      groups:
+        description: 'For Save multiple listings, enter listing | country code | workers | skills. Example: 1 | PH | 3 | cooking, driving; 2 | LK | 2 | childcare'
+        type: string
       country_code:
         description: For Other nationality only, enter its two-letter country code
         type: string

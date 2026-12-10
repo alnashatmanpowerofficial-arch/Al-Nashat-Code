@@ -23,9 +23,9 @@ def nationality():
     return options[form["nationality"]]
 
 
-def skill_labels():
-    labels = [pair for key, pair in catalog["skills"].items() if form.get(key) is True]
-    for value in re.split("[,،]", form.get("extra_skills", "")):
+def skill_labels(selected, extra):
+    labels = [pair for key, pair in catalog["skills"].items() if selected.get(key) is True]
+    for value in re.split("[,،]", extra):
         if not value.strip():
             continue
         parts = [part.strip() for part in value.split("/")]
@@ -33,8 +33,8 @@ def skill_labels():
                                  not all(c.isalpha() or c in " -’'" or 0x064B <= ord(c) <= 0x065F for c in part)
                                  for part in parts):
             raise SystemExit("Enter skill names only. Separate skills with commas and translations with a slash.")
-        pair = next((known for known in catalog["skills"].values() if len(parts) == 1 and
-                     any(parts[0].casefold() == label.casefold() for label in known)), [parts[0], parts[-1]])
+        pair = next((known for key, known in catalog["skills"].items() if len(parts) == 1 and
+                     any(parts[0].casefold() == label.casefold() for label in (key, *known))), [parts[0], parts[-1]])
         if pair not in labels:
             labels.append(pair)
     if not labels or len(labels) > 16:
@@ -42,15 +42,50 @@ def skill_labels():
     return labels
 
 
+def positive_number(value, field):
+    digits = str(value).strip()
+    if not digits.isascii() or not digits.isdigit():
+        raise SystemExit(f"{field} must be a positive whole number.")
+    number = int(digits)
+    if not 1 <= number <= 2**53 - 1:
+        raise SystemExit(f"{field} must be a positive whole number within the supported range.")
+    return number
+
+
+def make_listing(country, workers, selected, extra):
+    if country not in catalog["regions"]:
+        raise SystemExit(f"Unknown country code '{country}'. Use a two-letter code such as PH.")
+    return {"country": country, "workers": positive_number(workers, "Worker count"),
+            "skills": skill_labels(selected, extra)}
+
+
+def multiple_listings(groups):
+    updates = {}
+    for row in re.split(r"[;؛\n]", groups):
+        if not row.strip():
+            continue
+        fields = [field.strip() for field in row.split("|")]
+        if len(fields) != 4:
+            raise SystemExit("For each group, enter listing number | country code | worker count | skills.")
+        slot, country, workers, skills = fields
+        slot = str(positive_number(slot, "Listing number"))
+        if slot in updates:
+            raise SystemExit(f"Listing number {slot} appears twice. Give each group its own number.")
+        updates[slot] = make_listing(country.upper(), workers, {}, skills)
+    if not updates:
+        raise SystemExit("Enter at least one group to save.")
+    return updates
+
+
 if operation != "View listings":
-    slot = str(form["slot"])
-    if not slot.isascii() or not slot.isdigit() or int(slot) < 1:
-        raise SystemExit("Use a positive whole number for the listing number.")
-    slot = str(int(slot))
-    if operation == "Remove listing":
-        listings.pop(slot, None)
-    elif operation == "Save listing":
-        listings[slot] = {"country": nationality(), "skills": skill_labels()}
+    if operation == "Save multiple listings":
+        listings.update(multiple_listings(form.get("groups", "")))
+    elif operation in ("Save listing", "Remove listing"):
+        slot = str(positive_number(form["slot"], "Listing number"))
+        if operation == "Remove listing":
+            listings.pop(slot, None)
+        else:
+            listings[slot] = make_listing(nationality(), form.get("workers"), form, form.get("extra_skills", ""))
     else:
         raise SystemExit("Unknown operation.")
     ordered = dict(sorted(listings.items(), key=lambda item: int(item[0])))
@@ -61,9 +96,10 @@ with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
     if not listings:
         print("No listings.", file=summary)
     else:
-        print("| Listing number | Nationality | Skills |\n|---|---|---|", file=summary)
+        print("| Listing number | Nationality | Workers | Skills |\n|---|---|---|---|", file=summary)
         for slot, entry in sorted(listings.items(), key=lambda item: int(item[0])):
             code = entry["country"]
             country = catalog["nationalities"].get(code, [code])[0]
             skills = ", ".join(pair[0] for pair in entry["skills"])
-            print(f"| {slot} | {country} | {skills} |", file=summary)
+            workers = entry.get("workers", "Not set")
+            print(f"| {slot} | {country} | {workers} | {skills} |", file=summary)
