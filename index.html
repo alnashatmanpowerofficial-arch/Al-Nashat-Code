@@ -702,6 +702,9 @@
         .transfer-card-head { justify-content: space-between; }
         #transfer-list h3 { font-size: 21px; color: var(--heading-color); }
         #transfer-list img { width: 40px; height: 28px; object-fit: contain; }
+        #experience-totals:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+        #experience-totals span, .experience-label { display: inline-block; padding: 3px 10px; border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--heading-color); font-weight: 650; }
+        .experience-label { background: var(--accent-tint); margin-inline-end: 6px; }
         .transfer-count { padding: 3px 10px; color: var(--heading-color); background: var(--accent-tint); border-radius: 8px; font-weight: 700; }
         #transfer-list p { margin-top: 8px; color: var(--text-main); overflow-wrap: anywhere; }
         #transfer-status:not(:empty) { margin-top: 12px; color: var(--text-muted); }
@@ -1503,6 +1506,7 @@
             </div>
             <div class="transfer-breakdown">
                 <h2 id="transfer-breakdown-heading" data-en="Available by nationality" data-ar="المتاحون حسب الجنسية">Available by nationality</h2>
+                <div id="experience-totals" hidden></div>
                 <ul id="transfer-list" aria-labelledby="transfer-breakdown-heading"></ul>
                 <p id="transfer-status" role="status">Loading availability…</p>
                 <a class="transfer-contact" href="https://wa.me/97333226722" data-en="Ask about a transfer on WhatsApp" data-ar="استفسر عن النقل عبر واتساب">Ask about a transfer on WhatsApp</a>
@@ -2084,6 +2088,9 @@
             const list = document.getElementById('transfer-list');
             const total = document.getElementById('transfer-number');
             list.replaceChildren();
+            const experienceTotals = document.getElementById('experience-totals');
+            experienceTotals.hidden = true;
+            experienceTotals.replaceChildren();
             if (transfersUnavailable || !transferListings || !transferCatalog) {
                 total.textContent = '—';
                 status.textContent = transfersUnavailable
@@ -2099,10 +2106,7 @@
                 if (!skills.length) continue;
                 if (!groups.has(listing.country)) groups.set(listing.country, []);
                 const workers = Number.isSafeInteger(listing.workers) && listing.workers > 0 ? listing.workers : null;
-                const experience = {
-                    experienced: ar ? 'ذوو خبرة' : 'Experienced',
-                    first_timer: ar ? 'لأول مرة' : 'First timer'
-                }[listing.experience];
+                const experience = listing.experience;
                 groups.get(listing.country).push({ workers, skills, experience });
             }
 
@@ -2118,6 +2122,10 @@
                 return number + (count === 1n && !incomplete ? ' worker' : ' workers');
             }
 
+            const levels = new Map([
+                ['first_timer', { label: ar ? 'لأول مرة' : 'First timer', count: 0n, incomplete: false }],
+                ['experienced', { label: ar ? 'ذوو خبرة' : 'Experienced', count: 0n, incomplete: false }]
+            ]);
             let totalWorkers = 0n;
             let missingCounts = false;
             for (const [country, entries] of groups) {
@@ -2154,10 +2162,21 @@
                         groupCount.textContent = workerLabel(BigInt(workers ?? 0), workers === null);
                         details.append(groupCount, ' · ');
                     }
-                    if (typeof experience === 'string') {
+                    const level = levels.get(experience);
+                    if (level) {
+                        if (workers === null) level.incomplete = true;
+                        else level.count += BigInt(workers);
                         const experienceLabel = document.createElement('strong');
-                        experienceLabel.textContent = experience;
-                        details.append(experienceLabel, ' · ');
+                        experienceLabel.className = 'experience-label';
+                        experienceLabel.textContent = level.label;
+                        details.append(experienceLabel);
+                    } else {
+                        const unknown = levels.get('unspecified') ?? {
+                            label: ar ? 'الخبرة غير محددة' : 'Experience unspecified', count: 0n, incomplete: false
+                        };
+                        if (workers === null) unknown.incomplete = true;
+                        else unknown.count += BigInt(workers);
+                        levels.set('unspecified', unknown);
                     }
                     details.append(skills.join(ar ? '، ' : ', '));
                     item.append(details);
@@ -2168,6 +2187,12 @@
                 list.append(item);
             }
 
+            for (const level of levels.values()) {
+                const summary = document.createElement('span');
+                summary.textContent = level.label + ': ' + formatCount(level.count, level.incomplete);
+                experienceTotals.append(summary);
+            }
+            experienceTotals.hidden = false;
             const displayTotal = formatCount(totalWorkers, missingCounts);
             if (total.textContent !== displayTotal) total.textContent = displayTotal;
             total.classList.toggle('long-total', displayTotal.length > 4);
