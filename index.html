@@ -8,7 +8,7 @@
     <meta name="description" content="Al-Nashat Manpower Services recruits staff for businesses and households in Bahrain. Contact our licensed agency in Muharraq to discuss the role you need to fill.">
     <meta name="keywords" content="Al-Nashat Manpower Services, Al Nashat Manpower Bahrain, manpower agency Muharraq, business recruitment Bahrain, domestic workers Bahrain, Sri Lankan housemaids Bahrain, LMRA licensed manpower agency, توظيف للشركات في البحرين, استقدام عمالة منزلية البحرين, مكتب النشاط للأيدي العاملة المحرق">
     <meta name="author" content="Al-Nashat Manpower Services">
-    <meta name="theme-color" content="#002673">
+    <meta name="theme-color" content="#0033A0">
     <link rel="canonical" href="https://alnashatmanpower.com/">
     <link rel="icon" type="image/png" href="./logo.png">
     <link rel="apple-touch-icon" href="./logo.png">
@@ -109,37 +109,31 @@
            FLAGSHIP DESIGN SYSTEM — LIGHT & MIDNIGHT ROYAL DARK MODE
            ========================================================================== */
         :root {
-            --primary-blue: #002673;
+            --primary-blue: #0033A0;
             --primary-blue-mid: #0A3D9E;
-            --heading-color: #002673;
-            --festive-crimson: #9E0B22;
-            --festive-red: #C8102E;
-            --festive-pine: #0B462C;
-            --festive-gold: #D4AF37;
-            --festive-gold-light: #F3E5AB;
-            --bg-base: #F6F5F0;
-            --bg-elevated: rgba(255, 255, 255, 0.88);
+            --heading-color: var(--primary-blue);
+            --accent-red: #E3000F;
+            --notice-accent: #D69E2E;
+            --accent-tint: rgba(59, 130, 246, 0.10);
+            --bg-base: #F5F5F7;
+            --bg-elevated: #FFFFFF;
             --surface-solid: #FFFFFF;
             --header-bg: rgba(255, 255, 255, 0.82);
-            --text-main: #0F172A;
+            --text-main: #1D1D1F;
             --text-muted: #5B6478;
             --whatsapp: #16A34A;
             --whatsapp-glow: rgba(22, 163, 74, 0.32);
             --border-subtle: rgba(15, 23, 42, 0.08);
-            --border-gold: rgba(212, 175, 55, 0.38);
             --alert-bg: rgba(255, 251, 238, 0.94);
             --alert-text: #785300;
-            --contact-section-bg: linear-gradient(180deg, #FFFFFF 0%, #F7F4EC 100%);
-            --exclusive-bg: linear-gradient(145deg, #FFFFFF 0%, #FDFBF5 100%);
             --exclusive-title: #9C6515;
-            --hero-title-grad: linear-gradient(135deg, #002673 0%, #1E40AF 48%, #9E0B22 100%);
             --radius-2xl: 34px;
             --radius-xl: 26px;
             --radius-lg: 20px;
             --radius-md: 16px;
             --radius-pill: 999px;
             --shadow-ambient: 0 14px 40px -10px rgba(0, 30, 90, 0.07), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
-            --shadow-lifted: 0 28px 68px -12px rgba(0, 30, 90, 0.14), 0 10px 26px -6px rgba(212, 175, 55, 0.18);
+            --shadow-lifted: 0 20px 60px rgba(0, 0, 0, 0.08);
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
             --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -148,27 +142,21 @@
             --primary-blue: #3B82F6;
             --primary-blue-mid: #60A5FA;
             --heading-color: #F8FAFC;
-            --festive-crimson: #F43F5E;
-            --festive-red: #E11D48;
-            --festive-pine: #10B981;
-            --festive-gold: #FBBF24;
-            --festive-gold-light: #FDE68A;
+            --accent-red: #FB7185;
+            --notice-accent: #FBBF24;
+            --accent-tint: rgba(96, 165, 250, 0.16);
             --bg-base: #050B16;
-            --bg-elevated: rgba(15, 23, 42, 0.82);
+            --bg-elevated: #0F172A;
             --surface-solid: #0F172A;
             --header-bg: rgba(10, 17, 34, 0.84);
             --text-main: #F1F5F9;
             --text-muted: #94A3B8;
             --border-subtle: rgba(255, 255, 255, 0.09);
-            --border-gold: rgba(251, 191, 36, 0.32);
             --alert-bg: rgba(30, 24, 12, 0.9);
             --alert-text: #FDE68A;
-            --contact-section-bg: linear-gradient(180deg, #0B1325 0%, #050B16 100%);
-            --exclusive-bg: linear-gradient(145deg, #0F1A30 0%, #161224 100%);
             --exclusive-title: #FBBF24;
-            --hero-title-grad: linear-gradient(135deg, #FFFFFF 0%, #93C5FD 48%, #FBBF24 100%);
             --shadow-ambient: 0 16px 44px -10px rgba(0, 0, 0, 0.55);
-            --shadow-lifted: 0 28px 68px -12px rgba(0, 0, 0, 0.75), 0 8px 28px -6px rgba(251, 191, 36, 0.16);
+            --shadow-lifted: 0 20px 60px rgba(0, 0, 0, 0.45);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -189,85 +177,6 @@
         }
         body.splash-locked { overflow: hidden; }
 
-        /* Animated Aurora Mesh Background */
-        .aurora-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 15% 12%, rgba(200, 16, 46, 0.09) 0%, transparent 42%),
-                radial-gradient(circle at 85% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 46%),
-                radial-gradient(circle at 50% 55%, rgba(0, 38, 115, 0.07) 0%, transparent 55%),
-                radial-gradient(circle at 20% 85%, rgba(11, 70, 44, 0.07) 0%, transparent 45%);
-        }
-        [data-theme="dark"] .aurora-bg {
-            background:
-                radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 85% 16%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(30, 64, 175, 0.16) 0%, transparent 55%),
-                radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
-        }
-
-        /* Subtle Architectural Grid Overlay */
-        .grid-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-size: 48px 48px;
-            background-image:
-                linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-            mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
-            opacity: 0.45;
-        }
-
-        /* Pure HTML5 Canvas Snowfall & Gold Dust */
-        #snow-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 95;
-            opacity: 0.9;
-            transition: opacity 0.45s ease;
-        }
-        body.snow-off #snow-canvas { opacity: 0; }
-
-        /* Pure CSS Festive String Lights */
-        .holiday-garland {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 12px;
-            z-index: 130;
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-start;
-            pointer-events: none;
-            padding: 0 6px;
-        }
-        .bulb {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            animation: bulbGlow 2.4s infinite ease-in-out alternate;
-        }
-        .bulb:nth-child(4n+1) { background: #ff3b4e; box-shadow: 0 2px 14px #ff3b4e; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 2px 14px #ffd166; animation-delay: 0.6s; }
-        .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 2px 14px #10b981; animation-delay: 1.2s; }
-        .bulb:nth-child(4n+4) { background: #fffbeb; box-shadow: 0 2px 14px #fffbeb; animation-delay: 1.8s; }
-
-        @keyframes bulbGlow {
-            0% { opacity: 0.35; transform: scale(0.82); }
-            100% { opacity: 1; transform: scale(1.18); }
-        }
-
         /* Scroll Reveal Animation */
         .reveal {
             opacity: 0;
@@ -278,13 +187,12 @@
         .reveal.active { opacity: 1; transform: translateY(0); }
 
         /* ==========================================================================
-           SPLASH SCREEN WITH PURE-CSS LUXURY SPOTLIGHT VIGNETTE
+           LANGUAGE SELECTION
            ========================================================================== */
         #splash-screen {
             position: fixed;
             inset: 0;
-            background:
-                radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 1) 0%, rgba(248, 244, 232, 0.96) 38%, rgba(0, 26, 77, 0.28) 78%, rgba(4, 12, 34, 0.62) 100%);
+            background: var(--surface-solid);
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -293,16 +201,7 @@
             padding: 22px;
             transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s ease;
         }
-        [data-theme="dark"] #splash-screen {
-            background:
-                radial-gradient(circle at 50% 45%, rgba(30, 58, 138, 0.52) 0%, rgba(15, 23, 42, 0.92) 45%, rgba(2, 6, 17, 0.99) 100%);
-        }
         .splash-card {
-            background: var(--bg-elevated);
-            backdrop-filter: blur(26px);
-            -webkit-backdrop-filter: blur(26px);
-            border: 1.5px solid var(--border-gold);
-            border-radius: var(--radius-2xl);
             padding: 46px 36px;
             max-width: 520px;
             width: 100%;
@@ -310,30 +209,6 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            box-shadow: 0 32px 80px -12px rgba(0, 15, 45, 0.35), 0 0 60px rgba(212, 175, 55, 0.18);
-            position: relative;
-            overflow: hidden;
-        }
-        .splash-card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 5px;
-            background: linear-gradient(90deg, var(--festive-crimson), var(--festive-gold), var(--festive-pine), var(--primary-blue));
-        }
-        .splash-season-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 16px;
-            border-radius: var(--radius-pill);
-            background: linear-gradient(135deg, rgba(158, 11, 34, 0.12), rgba(212, 175, 55, 0.22));
-            border: 1px solid var(--border-gold);
-            color: var(--festive-crimson);
-            font-size: 12.5px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 24px;
         }
         @keyframes floatPulse {
             0%, 100% { transform: translateY(0px) scale(0.99); }
@@ -343,12 +218,10 @@
             background: rgba(255, 255, 255, 0.97);
             padding: 16px 26px;
             border-radius: var(--radius-xl);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
             margin-bottom: 26px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(212, 175, 55, 0.35);
         }
         .splash-logo {
             width: 100%;
@@ -378,9 +251,9 @@
             padding: 16px 24px;
             font-size: 17px;
             font-weight: 700;
-            background: var(--surface-solid);
+            background: var(--bg-base);
             color: var(--heading-color);
-            border: 1.5px solid var(--border-gold);
+            border: 1.5px solid var(--border-subtle);
             border-radius: var(--radius-pill);
             cursor: pointer;
             box-shadow: var(--shadow-ambient);
@@ -389,7 +262,7 @@
         .btn-lang:hover {
             transform: translateY(-3px) scale(1.02);
             box-shadow: var(--shadow-lifted);
-            background: linear-gradient(135deg, #002673, #9E0B22);
+            background: #0033A0;
             color: #FFFFFF;
             border-color: transparent;
         }
@@ -419,15 +292,14 @@
         }
 
         /* ==========================================================================
-           FLOATING GLASS NAVIGATION PILL + MOBILE DRAWER
+           NAVIGATION AND MOBILE DRAWER
            ========================================================================== */
         .nav-wrapper {
             position: fixed;
-            top: 14px;
+            top: 0;
             left: 0;
             right: 0;
             z-index: 120;
-            padding: 0 4%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -436,13 +308,11 @@
         header {
             pointer-events: auto;
             width: 100%;
-            max-width: 1220px;
             background: var(--header-bg);
             backdrop-filter: saturate(190%) blur(24px);
             -webkit-backdrop-filter: saturate(190%) blur(24px);
-            border: 1px solid var(--border-gold);
-            border-radius: var(--radius-pill);
-            padding: 9px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -461,7 +331,7 @@
             border-radius: var(--radius-pill);
             display: inline-flex;
             align-items: center;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid var(--border-subtle);
         }
         .nav-logo {
             height: 36px;
@@ -483,8 +353,8 @@
             transition: all 0.25s ease;
         }
         .nav-links a:hover {
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--festive-gold);
+            background: var(--accent-tint);
+            color: var(--heading-color);
         }
         .header-controls {
             display: flex;
@@ -549,7 +419,7 @@
             background: var(--header-bg);
             backdrop-filter: saturate(190%) blur(24px);
             -webkit-backdrop-filter: saturate(190%) blur(24px);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             padding: 18px;
             box-shadow: var(--shadow-lifted);
@@ -582,67 +452,20 @@
         }
 
         /* ==========================================================================
-           TOP BANNERS (FESTIVE GREETING + UGANDA HEALTH DIRECTIVE)
+           RECRUITMENT NOTICE
            ========================================================================== */
-        .banners-wrapper {
+        .notice-wrapper {
             padding: 104px 5% 0;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-        .festive-banner {
-            width: 100%;
-            max-width: 1120px;
-            background: linear-gradient(125deg, #7C091B 0%, #B80F28 45%, #0B462C 100%);
-            color: #FFFFFF;
-            padding: 15px 22px;
-            border-radius: var(--radius-lg);
-            box-shadow: 0 16px 36px -6px rgba(158, 11, 34, 0.28);
-            border: 1px solid rgba(243, 229, 171, 0.45);
-            display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 12px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
         }
-        .festive-banner::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -20%;
-            width: 55%;
-            height: 200%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-            transform: rotate(25deg);
-            animation: shimmerSweep 7s infinite ease-in-out;
-            pointer-events: none;
-        }
-        @keyframes shimmerSweep {
-            0% { left: -60%; }
-            50%, 100% { left: 120%; }
-        }
-        .festive-svg-icon {
-            width: 22px;
-            height: 22px;
-            flex-shrink: 0;
-            fill: var(--festive-gold-light);
-        }
-        .festive-banner-text {
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.45;
-        }
-
         .alert-notice {
             width: 100%;
             max-width: 1120px;
             background: var(--alert-bg);
             color: var(--alert-text);
-            border: 1px solid var(--border-gold);
-            border-left: 5px solid var(--festive-gold);
+            border: 1px solid var(--border-subtle);
+            border-left: 5px solid var(--notice-accent);
             padding: 14px 20px;
             border-radius: var(--radius-lg);
             font-size: 14px;
@@ -673,8 +496,8 @@
             padding: 7px 18px;
             border-radius: var(--radius-pill);
             background: var(--bg-elevated);
-            border: 1px solid var(--border-gold);
-            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-ambient);
             color: var(--heading-color);
             font-size: 13px;
             font-weight: 700;
@@ -689,7 +512,7 @@
             margin-bottom: 22px;
             border-radius: var(--radius-2xl);
             background: rgba(255, 255, 255, 0.96);
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            border: 1px solid var(--border-subtle);
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
         }
         .hero-logo {
@@ -701,9 +524,7 @@
             font-size: clamp(32px, 5.8vw, 66px);
             font-weight: 800;
             letter-spacing: -0.038em;
-            background: var(--hero-title-grad);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--heading-color);
             max-width: 920px;
             margin-bottom: 18px;
             line-height: 1.08;
@@ -757,7 +578,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            border: 1.5px solid var(--border-gold);
+            border: 1.5px solid var(--border-subtle);
             box-shadow: var(--shadow-ambient);
             transition: var(--transition-smooth);
         }
@@ -778,7 +599,7 @@
             background: var(--bg-elevated);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             padding: 24px 28px;
             box-shadow: var(--shadow-ambient);
@@ -803,7 +624,7 @@
         }
 
         /* ==========================================================================
-           GLOBAL SECTION HEADERS & INTERACTIVE SPOTLIGHT CARDS
+           SECTION HEADINGS AND CARDS
            ========================================================================== */
         section { padding: 72px 5%; position: relative; }
         .section-header { text-align: center; margin-bottom: 46px; }
@@ -813,8 +634,8 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--festive-crimson);
-            background: rgba(225, 29, 72, 0.1);
+            color: var(--heading-color);
+            background: var(--accent-tint);
             padding: 6px 15px;
             border-radius: var(--radius-pill);
             margin-bottom: 12px;
@@ -847,17 +668,17 @@
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
         }
 
-        /* Exclusive Sri Lanka Bento Spotlight */
+        /* Sri Lankan recruitment partnerships */
         .exclusive-wrapper { padding: 10px 5% 64px; }
         .exclusive-box {
-            background: var(--exclusive-bg);
+            background: var(--surface-solid);
             border-radius: var(--radius-2xl);
             padding: 48px 36px;
             max-width: 1120px;
             margin: 0 auto;
             box-shadow: var(--shadow-ambient);
             text-align: center;
-            border: 1.5px solid var(--border-gold);
+            border: 1.5px solid var(--border-subtle);
             transition: var(--transition-smooth);
             display: flex;
             flex-direction: column;
@@ -931,9 +752,9 @@
             margin: 0 auto;
         }
 
-        /* Interactive Spotlight Card Engine */
-        .spotlight-card {
-            background: var(--bg-elevated);
+        /* Service cards */
+        .card {
+            background: var(--surface-solid);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-radius: var(--radius-xl);
@@ -941,31 +762,14 @@
             box-shadow: var(--shadow-ambient);
             transition: var(--transition-smooth);
             text-align: center;
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             position: relative;
             overflow: hidden;
         }
-        .spotlight-card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 4px;
-            background: linear-gradient(90deg, var(--festive-crimson), var(--festive-gold), var(--festive-pine));
-            opacity: 0.85;
-        }
-        .spotlight-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 175, 55, 0.16), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-        .spotlight-card:hover::after { opacity: 1; }
-        .spotlight-card:hover {
+        .card:hover {
             transform: translateY(-7px);
             box-shadow: var(--shadow-lifted);
-            border-color: var(--festive-gold);
+            border-color: var(--primary-blue);
         }
 
         .role-icon {
@@ -977,16 +781,16 @@
             width: 82px;
             height: 82px;
             border-radius: 22px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(212, 175, 55, 0.18));
-            border: 1px solid var(--border-gold);
+            background: var(--accent-tint);
+            border: 1px solid var(--border-subtle);
         }
-        .spotlight-card h3 {
+        .card h3 {
             font-size: 21px;
             font-weight: 800;
             color: var(--heading-color);
             margin-bottom: 10px;
         }
-        .spotlight-card p {
+        .card p {
             font-size: 15px;
             color: var(--text-muted);
             line-height: 1.65;
@@ -1020,7 +824,7 @@
         }
         .step-card {
             background: var(--bg-elevated);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             padding: 32px 24px;
             box-shadow: var(--shadow-ambient);
@@ -1036,7 +840,7 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #002673, #9E0B22);
+            background: #0033A0;
             color: #FFFFFF;
             font-weight: 800;
             font-size: 17px;
@@ -1044,7 +848,7 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(158, 11, 34, 0.25);
+            box-shadow: var(--shadow-ambient);
         }
         .step-card h3 {
             font-size: 19.5px;
@@ -1076,7 +880,7 @@
             transition: var(--transition-smooth);
             text-align: center;
             border: 1px solid var(--border-subtle);
-            border-bottom: 4px solid var(--festive-red);
+            border-bottom: 4px solid var(--accent-red);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1086,7 +890,7 @@
         .flag-card:hover {
             transform: translateY(-6px);
             box-shadow: var(--shadow-lifted);
-            border-bottom-color: var(--festive-gold);
+            border-bottom-color: var(--primary-blue);
         }
         .flag-img-wrapper {
             height: 84px;
@@ -1130,7 +934,7 @@
             transition: var(--transition-smooth);
         }
         .faq-item.open {
-            border-color: var(--festive-gold);
+            border-color: var(--primary-blue);
             box-shadow: var(--shadow-lifted);
         }
         .faq-question {
@@ -1154,7 +958,7 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: rgba(212, 175, 55, 0.14);
+            background: var(--accent-tint);
             color: var(--heading-color);
             display: inline-flex;
             align-items: center;
@@ -1165,8 +969,8 @@
         }
         .faq-item.open .faq-chevron {
             transform: rotate(180deg);
-            background: var(--festive-gold);
-            color: #0F172A;
+            background: #0033A0;
+            color: #FFFFFF;
         }
         .faq-answer {
             max-height: 0;
@@ -1186,11 +990,11 @@
            OFFICIAL INQUIRY CHANNELS, HOURS & GOOGLE MAPS BENTO
            ========================================================================== */
         .contact-section {
-            background: var(--contact-section-bg);
+            background: var(--surface-solid);
             border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
             padding-bottom: 90px;
             box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.04);
-            border-top: 1px solid var(--border-gold);
+            border-top: 1px solid var(--border-subtle);
         }
         .contact-layout {
             max-width: 1080px;
@@ -1229,7 +1033,7 @@
             transform: translateY(-3px);
             box-shadow: var(--shadow-lifted);
             background: #002673;
-            border-color: var(--festive-gold);
+            border-color: var(--primary-blue);
         }
         .contact-box:hover a { color: #FFFFFF; }
 
@@ -1256,7 +1060,7 @@
 
         /* Office Hours & Google Maps Bento Card */
         .office-bento {
-            background: linear-gradient(145deg, #001F5C 0%, #002673 60%, #3B0A18 100%);
+            background: #002673;
             color: #FFFFFF;
             border-radius: var(--radius-xl);
             padding: 36px 30px;
@@ -1264,12 +1068,12 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow: var(--shadow-lifted);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            border: 1px solid var(--border-subtle);
         }
         .office-bento h3 {
             font-size: 23px;
             font-weight: 800;
-            color: #FDE68A;
+            color: #FFFFFF;
             margin-bottom: 16px;
         }
         .hours-row {
@@ -1292,8 +1096,8 @@
         }
         .maps-btn {
             margin-top: 16px;
-            background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
-            color: #0F172A !important;
+            background: #FFFFFF;
+            color: #002673;
             text-decoration: none;
             padding: 16px 22px;
             border-radius: var(--radius-md);
@@ -1303,12 +1107,12 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 10px 24px rgba(251, 191, 36, 0.3);
+            box-shadow: var(--shadow-ambient);
             transition: var(--transition-smooth);
         }
         .maps-btn:hover {
             transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 14px 30px rgba(251, 191, 36, 0.45);
+            box-shadow: var(--shadow-lifted);
         }
 
         /* ==========================================================================
@@ -1327,7 +1131,7 @@
             -webkit-backdrop-filter: blur(20px);
             padding: 7px 9px;
             border-radius: var(--radius-pill);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
         }
         .dock-btn {
@@ -1346,17 +1150,16 @@
         .dock-btn:hover { transform: scale(1.04); }
         .dock-wa { background: linear-gradient(135deg, #22C55E, #15803D); }
         .dock-call { background: rgba(255, 255, 255, 0.14); }
-        .dock-map { background: rgba(251, 191, 36, 0.22); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.35); }
+        .dock-map { background: rgba(96, 165, 250, 0.22); }
 
         /* ==========================================================================
            FOOTER
            ========================================================================== */
         footer {
-            background: #040D24;
+            background: #002673;
             padding: 60px 6% 110px;
             text-align: center;
             color: #FFFFFF;
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
         }
         footer p { font-size: 15px; margin-bottom: 8px; opacity: 0.9; }
         .cr-number {
@@ -1367,11 +1170,6 @@
             letter-spacing: 0.6px;
             opacity: 1;
         }
-        .footer-season-note {
-            margin-top: 14px;
-            font-size: 13.5px;
-            color: rgba(243, 229, 171, 0.82);
-        }
 
         /* ==========================================================================
            RTL & MOBILE APP-GRADE RESPONSIVE ENGINE
@@ -1380,18 +1178,17 @@
         [dir="rtl"] .hero,
         [dir="rtl"] .section-header,
         [dir="rtl"] footer,
-        [dir="rtl"] .spotlight-card,
+        [dir="rtl"] .card,
         [dir="rtl"] .step-card,
         [dir="rtl"] .flag-card,
         [dir="rtl"] .exclusive-box,
-        [dir="rtl"] .festive-banner,
         [dir="rtl"] .metric-item { text-align: center; }
         [dir="rtl"] .hero h1,
         [dir="rtl"] .section-title,
         [dir="rtl"] .splash-title { letter-spacing: 0; }
         [dir="rtl"] .alert-notice {
-            border-left: 1px solid var(--border-gold);
-            border-right: 5px solid var(--festive-gold);
+            border-left: 1px solid var(--border-subtle);
+            border-right: 5px solid var(--notice-accent);
         }
         [dir="rtl"] .metric-item {
             border-right: none;
@@ -1408,9 +1205,7 @@
         @media (max-width: 640px) {
             header { padding: 8px 12px; }
             .nav-logo { height: 30px; }
-            .banners-wrapper { padding: 92px 4% 0; }
-            .festive-banner { padding: 13px 16px; }
-            .festive-banner-text { font-size: 13.5px; }
+            .notice-wrapper { padding: 92px 4% 0; }
             .alert-notice { padding: 12px 15px; font-size: 13px; }
             section { padding: 54px 4%; }
             .hero-cta-group { flex-direction: column; align-items: stretch; padding: 0 4%; }
@@ -1425,7 +1220,7 @@
             .metric-item {
                 border-right: none !important;
                 border-left: none !important;
-                background: rgba(212, 175, 55, 0.06);
+                background: var(--accent-tint);
                 border-radius: var(--radius-md);
                 padding: 12px 8px;
             }
@@ -1443,7 +1238,7 @@
 
             .exclusive-box { padding: 36px 22px; }
             .exclusive-box p { font-size: 15.5px; }
-            .spotlight-card { padding: 30px 20px; }
+            .card { padding: 30px 20px; }
             .faq-question { padding: 18px 18px; font-size: 15.5px; }
             .faq-answer { font-size: 14.5px; }
             .lang-btn-container { grid-template-columns: 1fr; }
@@ -1468,26 +1263,9 @@
 </head>
 <body class="splash-locked">
 
-    <!-- Ambient Aurora & Architectural Grid Backdrops -->
-    <div class="aurora-bg" aria-hidden="true"></div>
-    <div class="grid-backdrop" aria-hidden="true"></div>
-
-    <!-- Pure HTML5 Canvas Snowfall & Gold Shimmer -->
-    <canvas id="snow-canvas"></canvas>
-
-    <!-- Pure CSS Festive Garland Lights -->
-    <div class="holiday-garland" aria-hidden="true">
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    </div>
-
-    <!-- Luxury Splash Screen Portal with Spotlight Vignette -->
+    <!-- Language selection -->
     <div id="splash-screen">
         <div class="splash-card">
-            <div class="splash-season-tag">🎄 Festive Edition • موسم الأعياد ✨</div>
             <div class="logo-surface-pill">
                 <img src="./logo.png" alt="Al-Nashat Manpower Services Logo" class="splash-logo" onerror="this.style.display='none'">
             </div>
@@ -1506,7 +1284,7 @@
     <!-- Main Website Experience (Rendered immediately in DOM for Google Indexing) -->
     <main id="main-content">
 
-        <!-- Floating Glassmorphism Navigation Bar & Mobile Drawer -->
+        <!-- Navigation and mobile drawer -->
         <div class="nav-wrapper">
             <header>
                 <div class="header-brand">
@@ -1527,7 +1305,6 @@
                         <span id="bahrain-status-text">Muharraq Office</span>
                     </div>
                     <button class="icon-btn" onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
-                    <button class="icon-btn" onclick="toggleSnow()" id="snow-toggle-btn" title="Toggle Festive Snowfall">❄️</button>
                     <button class="toggle-lang" onclick="switchLanguage()" id="lang-toggle-btn">العربية</button>
                     <button class="mobile-menu-btn" onclick="toggleMobileDrawer()" id="mobile-menu-btn" aria-label="Menu">☰</button>
                 </div>
@@ -1549,20 +1326,8 @@
             </div>
         </div>
 
-        <!-- Festive Greeting & Health Directive Banners -->
-        <div class="banners-wrapper reveal">
-            <div class="festive-banner">
-                <svg class="festive-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2L14.4 8.2L21 9.2L16.2 13.8L17.4 20.4L12 17.3L6.6 20.4L7.8 13.8L3 9.2L9.6 8.2L12 2Z"/>
-                </svg>
-                <div class="festive-banner-text" data-en="Warmest Christmas & Holiday Wishes from Al-Nashat Manpower Services — Wishing peace, happiness, and prosperity to every home across the Kingdom of Bahrain." data-ar="أطيب التهاني بمناسبة عيد الميلاد وموسم الأعياد من شركة النشاط للقوى العاملة — نتمنى السلام والسعادة والازدهار لكل منزل في مملكة البحرين.">
-                    Warmest Christmas & Holiday Wishes from Al-Nashat Manpower Services — Wishing peace, happiness, and prosperity to every home across the Kingdom of Bahrain.
-                </div>
-                <svg class="festive-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2L14.4 8.2L21 9.2L16.2 13.8L17.4 20.4L12 17.3L6.6 20.4L7.8 13.8L3 9.2L9.6 8.2L12 2Z"/>
-                </svg>
-            </div>
-
+        <!-- Recruitment notice -->
+        <div class="notice-wrapper reveal">
             <div class="alert-notice">
                 <div class="alert-icon">⚠️</div>
                 <div data-en="Official Notice: The entry and recruitment of domestic workers from Uganda remains temporarily paused until further notice in compliance with official health and regulatory directives." data-ar="إشعار رسمي: لا يزال دخول واستقدام العمالة المنزلية من أوغندا متوقفاً مؤقتاً حتى إشعار آخر، وذلك امتثالاً للتوجيهات الصحية والتنظيمية الرسمية.">
@@ -1611,7 +1376,7 @@
 
         <!-- Exclusive Sri Lanka Feature Box -->
         <div class="exclusive-wrapper reveal">
-            <div class="exclusive-box spotlight-card">
+            <div class="exclusive-box card">
                 <span class="exclusive-badge" data-en="★ Premier Priority Network" data-ar="★ شبكة الأولوية الحصرية">★ Premier Priority Network</span>
                 <img src="./srilanka.png" alt="Sri Lanka Flag" class="waving-flag" onerror="this.style.display='none'">
                 <h2 data-en="Exclusive Sri Lankan Partnerships" data-ar="شراكات سريلانكية حصرية">Exclusive Sri Lankan Partnerships</h2>
@@ -1632,28 +1397,28 @@
             </div>
 
             <div class="grid-4">
-                <div class="spotlight-card">
+                <div class="card">
                     <div class="role-icon">🧑‍🍳</div>
                     <h3 data-en="House Cooks" data-ar="طباخون">House Cooks</h3>
                     <p data-en="Experienced culinary personnel specialized in meal preparation and home kitchen management." data-ar="كوادر طهي ذوي خبرة متخصصون في إعداد الوجبات وإدارة المطابخ المنزلية.">
                         Experienced culinary personnel specialized in meal preparation and home kitchen management.
                     </p>
                 </div>
-                <div class="spotlight-card">
+                <div class="card">
                     <div class="role-icon">🧹</div>
                     <h3 data-en="House Cleaners" data-ar="عاملات تنظيف">House Cleaners</h3>
                     <p data-en="Detail-oriented professionals dedicated to home sanitation and structural housekeeping duties." data-ar="محترفون دقيقون مكرسون لتعقيم المنازل والقيام بمهام التدبير المنزلي الأساسية.">
                         Detail-oriented professionals dedicated to home sanitation and structural housekeeping duties.
                     </p>
                 </div>
-                <div class="spotlight-card">
+                <div class="card">
                     <div class="role-icon">👶</div>
                     <h3 data-en="Nannies" data-ar="مربيات أطفال">Nannies</h3>
                     <p data-en="Attentive professionals equipped to support child safety, development, and daily routine assistance." data-ar="مربيات ذوات انتباه عالٍ مؤهلات لدعم سلامة الأطفال وتنمية مهاراتهم والمساعدة في الأنشطة اليومية.">
                         Attentive professionals equipped to support child safety, development, and daily routine assistance.
                     </p>
                 </div>
-                <div class="spotlight-card">
+                <div class="card">
                     <div class="role-icon">🧓</div>
                     <h3 data-en="Caregivers" data-ar="مقدمو رعاية">Caregivers</h3>
                     <p data-en="Compassionate staff trained in assisting the elderly with daily living needs and companion care." data-ar="كوادر متعاطفة مدربة على مساعدة كبار السن في احتياجات المعيشة اليومية ورعايتهم صحياً ونفسياً.">
@@ -1712,14 +1477,14 @@
                 <h2 class="section-title" data-en="Our Commitment to Safety & Law" data-ar="التزامنا بالسلامة والقانون">Our Commitment to Safety & Law</h2>
             </div>
             <div class="grid-2">
-                <div class="spotlight-card trust-card">
+                <div class="card trust-card">
                     <img src="./checkmark.png" alt="Officially Licensed" class="trust-img" onerror="this.style.display='none'">
                     <h3 data-en="Officially Licensed Agency" data-ar="وكالة مرخصة رسمياً">Officially Licensed Agency</h3>
                     <p data-en="Al-Nashat Manpower Services is a fully licensed manpower agency operating out of Muharraq, Kingdom of Bahrain. We operate in strict compliance with the Labor Market Regulatory Authority (LMRA) and local deployment regulations, ensuring complete legal security for both Bahraini employers and international resources." data-ar="شركة النشاط للقوى العاملة هي وكالة مرخصة رسمياً تعمل من المحرق، مملكة البحرين. نحن نعمل بامتثال تام مع هيئة تنظيم سوق العمل (LMRA) ولوائح الاستقدام المحلية، مما يضمن الأمان القانوني الكامل لكل من أصحاب العمل في البحرين والموارد البشرية الدولية.">
                         Al-Nashat Manpower Services is a fully licensed manpower agency operating out of Muharraq, Kingdom of Bahrain. We operate in strict compliance with the Labor Market Regulatory Authority (LMRA) and local deployment regulations, ensuring complete legal security for both Bahraini employers and international resources.
                     </p>
                 </div>
-                <div class="spotlight-card trust-card">
+                <div class="card trust-card">
                     <img src="./cross.png" alt="Medical Cross" class="trust-img" onerror="this.style.display='none'">
                     <h3 data-en="Fully Medically Certified" data-ar="شهادات طبية معتمدة">Fully Medically Certified</h3>
                     <p data-en="Every domestic worker placed through Al-Nashat undergoes rigorous, comprehensive medical screenings and health checks. We guarantee all candidates are fully certified, healthy, and fit for deployment before they ever enter your home." data-ar="يخضع جميع العمالة المنزلية لدينا لفحوصات طبية وصحية شاملة وصارمة. نحن نضمن أن جميع المرشحين معتمدون طبياً وأصحاء ولائقون للعمل قبل دخولهم إلى منزلك.">
@@ -1904,7 +1669,6 @@
             <p data-en="Office No. 173P, Road No. 3, Block No. 212" data-ar="مكتب رقم 173P، طريق رقم 3، مجمع رقم 212">Office No. 173P, Road No. 3, Block No. 212</p>
             <p data-en="Muharraq, Kingdom of Bahrain" data-ar="المحرق، مملكة البحرين">Muharraq, Kingdom of Bahrain</p>
             <p class="cr-number">CR: 25545-4</p>
-            <p class="footer-season-note" data-en="🎄 Wishing You a Joyous Christmas & Prosperous New Year" data-ar="🎄 نتمنى لكم موسم أعياد سعيد وعاماً جديداً مليئاً بالخير والازدهار">🎄 Wishing You a Joyous Christmas & Prosperous New Year</p>
         </footer>
 
         <!-- Floating Native-Style Action Dock (WhatsApp + Call + Maps) -->
@@ -1916,12 +1680,11 @@
 
     </main>
 
-    <!-- Interactive Engine: Dark Mode, Mobile Drawer, Bilingual Toggle, Bahrain Office Status & Snowfall -->
+    <!-- Theme, navigation, language selection, FAQ and Bahrain office status -->
     <script>
         let currentLang = 'en';
-        let snowEnabled = true;
 
-        // Initialize Theme, Office Status, Scroll Reveal & Card Spotlights Immediately on Load
+        // Initialize Theme, Office Status, Scroll Reveals Immediately on Load
         (function initApp() {
             try {
                 const savedTheme = localStorage.getItem('alnashat_theme');
@@ -1933,7 +1696,6 @@
             updateBahrainOfficeStatus();
             setInterval(updateBahrainOfficeStatus, 60000);
             initScrollObserver();
-            initCardSpotlights();
         })();
 
         function setTheme(theme) {
@@ -2047,12 +1809,6 @@
             if (!wasOpen) item.classList.add('open');
         }
 
-        function toggleSnow() {
-            snowEnabled = !snowEnabled;
-            document.body.classList.toggle('snow-off', !snowEnabled);
-            document.getElementById('snow-toggle-btn').style.opacity = snowEnabled ? '1' : '0.45';
-        }
-
         function initScrollObserver() {
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
@@ -2065,63 +1821,6 @@
 
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
-
-        function initCardSpotlights() {
-            document.querySelectorAll('.spotlight-card').forEach(card => {
-                card.addEventListener('pointermove', e => {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                });
-            });
-        }
-
-        // Dual-Layer Canvas Snowfall & Festive Gold Dust
-        (function initSnow() {
-            const canvas = document.getElementById('snow-canvas');
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
-
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
-
-            const count = Math.min(58, Math.floor(width / 18));
-            const particles = Array.from({ length: count }, (_, i) => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2.7 + 1.1,
-                speedY: Math.random() * 0.62 + 0.3,
-                speedX: Math.random() * 0.4 - 0.2,
-                opacity: Math.random() * 0.55 + 0.25,
-                isGold: i % 4 === 0
-            }));
-
-            function render() {
-                ctx.clearRect(0, 0, width, height);
-                if (snowEnabled) {
-                    particles.forEach(p => {
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fillStyle = p.isGold
-                            ? `rgba(251, 191, 36, ${p.opacity * 0.75})`
-                            : `rgba(255, 255, 255, ${p.opacity})`;
-                        ctx.fill();
-
-                        p.y += p.speedY;
-                        p.x += p.speedX + Math.sin(p.y * 0.012) * 0.25;
-
-                        if (p.y > height + 6) { p.y = -6; p.x = Math.random() * width; }
-                        if (p.x > width + 6) p.x = -6;
-                        if (p.x < -6) p.x = width + 6;
-                    });
-                }
-                requestAnimationFrame(render);
-            }
-            render();
-        })();
     </script>
 </body>
 </html>
