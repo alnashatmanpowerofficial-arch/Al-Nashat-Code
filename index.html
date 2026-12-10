@@ -668,9 +668,9 @@
             box-shadow: 0 0 0 40px rgba(255,255,255,.035), 0 0 0 85px rgba(255,255,255,.025);
             pointer-events: none;
         }
-        .transfer-location { color: #FFF; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
         #transfer-heading { max-width: 17ch; font-size: clamp(35px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
         [dir="rtl"] #transfer-heading { letter-spacing: 0; line-height: 1.23; }
+        .transfer-intro { max-width: 55ch; margin-top: 12px; color: #FFF; font-size: clamp(14px, 1.4vw, 17px); }
         .transfer-total {
             min-width: clamp(180px, 18vw, 240px);
             padding: 10px 20px 15px;
@@ -716,6 +716,37 @@
             text-decoration: none;
         }
         .transfer-contact:hover { background: #A60D21; }
+        #candidate-profiles {
+            width: min(92%, 1160px);
+            margin: 16px auto 0;
+            padding: clamp(20px, 3.5vw, 40px) clamp(18px, 4vw, 48px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            background: var(--glass-fill);
+            box-shadow: var(--glass-shadow);
+        }
+        .profile-request {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px 24px;
+        }
+        .profile-request-copy { flex: 1 1 430px; }
+        #candidate-profiles h2 { color: var(--heading-color); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.25; }
+        .profile-request p { margin-top: 8px; color: var(--text-muted); }
+        .profile-request .transfer-contact { margin-top: 0; }
+        .profile-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .profile-trust a { color: var(--heading-color); font-weight: 700; text-underline-offset: 3px; }
         @media (max-width: 640px) {
             #local-transfers { margin-top: max(88px, calc(env(safe-area-inset-top) + 74px)); }
             .transfer-banner { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
@@ -1439,8 +1470,8 @@
         <section id="local-transfers" aria-labelledby="transfer-heading">
             <div class="transfer-banner">
                 <div>
-                    <p class="transfer-location" data-en="Already in Bahrain" data-ar="موجودون في البحرين">Already in Bahrain</p>
                     <h1 id="transfer-heading" data-en="Available local transfers now" data-ar="متاحون للنقل المحلي الآن">Available local transfers now</h1>
+                    <p class="transfer-intro" data-en="A local transfer means hiring a worker who is already in Bahrain. Our team can explain the transfer requirements and help you arrange an interview." data-ar="النقل المحلي يعني توظيف عامل أو عاملة موجودين بالفعل في البحرين. يوضح لك فريقنا شروط النقل ويساعدك في ترتيب مقابلة.">A local transfer means hiring a worker who is already in Bahrain. Our team can explain the transfer requirements and help you arrange an interview.</p>
                 </div>
                 <div class="transfer-total" aria-live="polite" aria-atomic="true">
                     <strong id="transfer-number" dir="ltr">—</strong>
@@ -1452,6 +1483,22 @@
                 <ul id="transfer-list" aria-labelledby="transfer-breakdown-heading"></ul>
                 <p id="transfer-status" role="status">Loading availability…</p>
                 <a class="transfer-contact" href="https://wa.me/97333226722" data-en="Ask about a transfer on WhatsApp" data-ar="استفسر عن النقل عبر واتساب">Ask about a transfer on WhatsApp</a>
+            </div>
+        </section>
+
+        <section id="candidate-profiles" aria-labelledby="profiles-heading">
+            <div class="profile-request">
+                <div class="profile-request-copy">
+                    <h2 id="profiles-heading" data-en="Request candidate profiles" data-ar="اطلب السير الذاتية للمرشحين">Request candidate profiles</h2>
+                    <p data-en="Looking for different skills or another nationality? Tell us what your household needs and we’ll share suitable profiles if available." data-ar="هل تبحث عن مهارات مختلفة أو جنسية أخرى؟ أخبرنا بما تحتاجه أسرتك وسنشارك معك السير الذاتية المناسبة حسب التوفر.">Looking for different skills or another nationality? Tell us what your household needs and we’ll share suitable profiles if available.</p>
+                    <p data-en="Ask about recruitment from Sri Lanka, the Philippines, Ethiopia and Kenya." data-ar="اسألنا عن الاستقدام من سريلانكا والفلبين وإثيوبيا وكينيا.">Ask about recruitment from Sri Lanka, the Philippines, Ethiopia and Kenya.</p>
+                </div>
+                <a class="transfer-contact" href="https://wa.me/97333226722?text=Hello%2C%20I%E2%80%99d%20like%20to%20request%20candidate%20profiles.%20Can%20you%20tell%20me%20which%20nationalities%20and%20skills%20are%20available%3F" data-href-en="https://wa.me/97333226722?text=Hello%2C%20I%E2%80%99d%20like%20to%20request%20candidate%20profiles.%20Can%20you%20tell%20me%20which%20nationalities%20and%20skills%20are%20available%3F" data-href-ar="https://wa.me/97333226722?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D9%84%D9%84%D9%85%D8%B1%D8%B4%D8%AD%D9%8A%D9%86.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D8%AD%D8%A7%D9%84%D9%8A%D8%A7%D9%8B%D8%9F" data-en="Request CVs on WhatsApp" data-ar="اطلب السير الذاتية عبر واتساب">Request CVs on WhatsApp</a>
+            </div>
+            <div class="profile-trust">
+                <span data-en="LMRA licensed · CR 25545-4" data-ar="مرخصون من هيئة تنظيم سوق العمل · سجل تجاري 25545-4">LMRA licensed · CR 25545-4</span>
+                <a href="#contact" data-en="Visit our Muharraq office" data-ar="زُر مكتبنا في المحرق">Visit our Muharraq office</a>
+                <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" data-en="Find our reviews on Google Maps" data-ar="اطّلع على تقييماتنا في خرائط Google">Find our reviews on Google Maps</a>
             </div>
         </section>
 
@@ -1934,6 +1981,8 @@
 
             document.querySelectorAll('[data-en]').forEach(element => {
                 element.innerText = element.getAttribute(`data-${lang}`);
+                const localizedHref = element.getAttribute(`data-href-${lang}`);
+                if (localizedHref) element.setAttribute('href', localizedHref);
             });
 
             updateBahrainOfficeStatus();
