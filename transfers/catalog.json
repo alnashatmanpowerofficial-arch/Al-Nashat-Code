@@ -1,0 +1,94 @@
+{
+  "nationalities": {
+    "LK": [
+      "Sri Lankan",
+      "سريلانكية"
+    ],
+    "PH": [
+      "Filipino",
+      "فلبينية"
+    ],
+    "ET": [
+      "Ethiopian",
+      "إثيوبية"
+    ],
+    "KE": [
+      "Kenyan",
+      "كينية"
+    ],
+    "UG": [
+      "Ugandan",
+      "أوغندية"
+    ],
+    "IN": [
+      "Indian",
+      "هندية"
+    ],
+    "BD": [
+      "Bangladeshi",
+      "بنغلاديشية"
+    ],
+    "NP": [
+      "Nepali",
+      "نيبالية"
+    ],
+    "ID": [
+      "Indonesian",
+      "إندونيسية"
+    ],
+    "GH": [
+      "Ghanaian",
+      "غانية"
+    ],
+    "NG": [
+      "Nigerian",
+      "نيجيرية"
+    ],
+    "TZ": [
+      "Tanzanian",
+      "تنزانية"
+    ],
+    "BH": [
+      "Bahraini",
+      "بحرينية"
+    ],
+    "PK": [
+      "Pakistani",
+      "باكستانية"
+    ],
+    "MM": [
+      "Myanmar",
+      "ميانمارية"
+    ],
+    "EG": [
+      "Egyptian",
+      "مصرية"
+    ]
+  },
+  "skills": {
+    "cooking": [
+      "Cooking",
+      "الطبخ"
+    ],
+    "cleaning": [
+      "House cleaning",
+      "تنظيف المنزل"
+    ],
+    "laundry": [
+      "Laundry and ironing",
+      "الغسيل والكي"
+    ],
+    "childcare": [
+      "Childcare",
+      "رعاية الأطفال"
+    ],
+    "eldercare": [
+      "Elderly care",
+      "رعاية كبار السن"
+    ],
+    "driving": [
+      "Driving",
+      "القيادة"
+    ]
+  }
+}

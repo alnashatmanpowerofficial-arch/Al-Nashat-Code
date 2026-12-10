@@ -1,0 +1,86 @@
+name: Manage local transfers
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: What would you like to do?
+        type: choice
+        options: [View listings, Save listing, Remove listing]
+      slot:
+        description: Listing number (reuse the number to edit or remove it)
+        type: number
+        default: 1
+      nationality:
+        description: Nationality (the flag is added automatically)
+        type: choice
+        options:
+          - Sri Lankan (LK)
+          - Filipino (PH)
+          - Ethiopian (ET)
+          - Kenyan (KE)
+          - Ugandan (UG)
+          - Indian (IN)
+          - Bangladeshi (BD)
+          - Nepali (NP)
+          - Indonesian (ID)
+          - Ghanaian (GH)
+          - Nigerian (NG)
+          - Tanzanian (TZ)
+          - Bahraini (BH)
+          - Pakistani (PK)
+          - Myanmar (MM)
+          - Egyptian (EG)
+      cooking:
+        description: Cooking
+        type: boolean
+        default: false
+      cleaning:
+        description: House cleaning
+        type: boolean
+        default: false
+      laundry:
+        description: Laundry and ironing
+        type: boolean
+        default: false
+      childcare:
+        description: Childcare
+        type: boolean
+        default: false
+      eldercare:
+        description: Elderly care
+        type: boolean
+        default: false
+      driving:
+        description: Driving
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  manage:
+    if: github.actor_id == '287465902' && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update availability
+        env:
+          FORM_INPUTS: ${{ toJSON(inputs) }}
+        run: python3 .github/manage-transfers.py
+      - name: Publish the listing update
+        if: inputs.operation != 'View listings'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- transfers/listings.json; then
+            git add -- transfers/listings.json
+            git -c user.name='Al-Nashat listings' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update local transfer availability'
+            git push origin HEAD:main
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
