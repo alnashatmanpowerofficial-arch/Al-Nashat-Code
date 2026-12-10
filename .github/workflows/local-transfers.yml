@@ -31,6 +31,10 @@ on:
           - Pakistani (PK)
           - Myanmar (MM)
           - Egyptian (EG)
+          - Other nationality
+      country_code:
+        description: For Other nationality only, enter its two-letter country code
+        type: string
       cooking:
         description: Cooking
         type: boolean
@@ -51,10 +55,9 @@ on:
         description: Elderly care
         type: boolean
         default: false
-      driving:
-        description: Driving
-        type: boolean
-        default: false
+      extra_skills:
+        description: Extra skills only (no names or contacts). Use commas, e.g. Driving / القيادة
+        type: string
 
 permissions: {}
 
@@ -81,6 +84,9 @@ jobs:
           if ! git diff --quiet -- transfers/listings.json; then
             git add -- transfers/listings.json
             git -c user.name='Al-Nashat listings' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update local transfer availability'
-            git push origin HEAD:main
+            git push origin HEAD:main || {
+              echo "::error::Another update may have been saved first. View the latest listings and submit this change again."
+              exit 1
+            }
           fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
