@@ -1,1 +1,29 @@
-{}
+{
+  "1": {
+    "country": "LK",
+    "workers": 3,
+    "skills": [
+      [
+        "House cleaning",
+        "تنظيف المنزل"
+      ],
+      [
+        "Laundry and ironing",
+        "الغسيل والكي"
+      ],
+      [
+        "Childcare",
+        "رعاية الأطفال"
+      ],
+      [
+        "SLBFE Trained [NVQ LEVEL 3]",
+        "SLBFE Trained [NVQ LEVEL 3]"
+      ],
+      [
+        "Can help in the Kitchen",
+        "Can help in the Kitchen"
+      ]
+    ],
+    "experience": "first_timer"
+  }
+}
