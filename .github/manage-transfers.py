@@ -23,6 +23,14 @@ def nationality():
     return options[form["nationality"]]
 
 
+def valid_skill(value):
+    # Qualification levels may contain a number, e.g. "SLBFE Trained [NVQ LEVEL 3]".
+    words = re.sub(r"\b(level|المستوى)\s+[0-9٠-٩]{1,2}\b", r"\1", value, flags=re.IGNORECASE)
+    return any(c.isalpha() for c in words) and all(
+        c.isalpha() or c in " []()-’'" or 0x064B <= ord(c) <= 0x065F for c in words
+    )
+
+
 def skill_labels(selected, extra):
     labels = [pair for key, pair in catalog["skills"].items() if selected.get(key) is True]
     for value in re.split("[,،]", extra):
@@ -30,7 +38,7 @@ def skill_labels(selected, extra):
             continue
         parts = [part.strip() for part in value.split("/")]
         if len(parts) > 2 or any(not part or len(part) > 64 or
-                                 not all(c.isalpha() or c in " -’'" or 0x064B <= ord(c) <= 0x065F for c in part)
+                                 not valid_skill(part)
                                  for part in parts):
             raise SystemExit("Enter skill names only. Separate skills with commas and translations with a slash.")
         pair = next((known for key, known in catalog["skills"].items() if len(parts) == 1 and
