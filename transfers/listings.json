@@ -25,5 +25,28 @@
       ]
     ],
     "experience": "first_timer"
+  },
+  "2": {
+    "country": "LK",
+    "workers": 1,
+    "skills": [
+      [
+        "House cleaning",
+        "تنظيف المنزل"
+      ],
+      [
+        "Laundry and ironing",
+        "الغسيل والكي"
+      ],
+      [
+        "Childcare",
+        "رعاية الأطفال"
+      ],
+      [
+        "SLBFE Trained [NVQ LEVEL 3]",
+        "SLBFE Trained [NVQ LEVEL 3]"
+      ]
+    ],
+    "experience": "experienced"
   }
 }
