@@ -205,7 +205,7 @@
         }
         .reveal-pending.active { opacity: 1; transform: translateY(0); }
 
-        /* The first-visit language chooser sits above the rendered homepage. */
+        /* The language chooser sits above the rendered homepage on entry. */
         #language-dialog:not([open]) { display: none; }
         #language-dialog {
             position: fixed;
@@ -260,11 +260,17 @@
             gap: 18px;
             margin-bottom: 32px;
         }
-        .language-brand img {
+        /* Frame the lettering inside the transparent 612 × 408 logo canvas. */
+        .language-brand img, .nav-logo, .hero-wordmark {
+            height: auto;
+            aspect-ratio: 612 / 220;
             object-fit: cover;
+            object-position: center 43%;
+        }
+        .language-brand img {
+            width: min(210px, 70%);
             background: #fff;
             border-radius: 8px;
-            padding-inline: 6px;
         }
         .dialog-close {
             display: grid;
@@ -365,8 +371,6 @@
         }
         .nav-logo {
             width: 120px;
-            height: 36px;
-            object-fit: cover;
             mix-blend-mode: multiply;
         }
         .nav-links {
@@ -515,8 +519,6 @@
         }
         .hero-wordmark {
             width: clamp(220px, 25vw, 320px);
-            aspect-ratio: 3.15;
-            object-fit: cover;
             background: #fff;
             border-radius: 12px;
             margin-bottom: 20px;
@@ -1178,8 +1180,19 @@
             to { opacity: 1; transform: translateY(0); }
         }
         @media (prefers-reduced-motion: no-preference) {
+            html { --language-offset: 14px; }
+            html[dir="rtl"] { --language-offset: -14px; }
+            ::view-transition-old(root) { animation: language-out .18s ease-in both; }
+            ::view-transition-new(root) { animation: language-in .32s var(--ease-out-expo) both; }
             .hero-intro { animation: text-arrive .8s var(--ease-out-expo) both; }
             .metrics-ribbon { animation: text-arrive .8s .1s var(--ease-out-expo) both; }
+        }
+        @keyframes language-out {
+            to { opacity: 0; transform: translateX(calc(-1 * var(--language-offset))); }
+        }
+        @keyframes language-in {
+            from { opacity: 0; transform: translateX(var(--language-offset)); }
+            to { opacity: 1; transform: translateX(0); }
         }
         @media (hover: hover) and (pointer: fine) {
             .card::after {
@@ -1207,7 +1220,7 @@
         }
         @media (max-width: 640px) {
             header { padding: 8px 12px; }
-            .nav-logo { width: 96px; height: 30px; }
+            .nav-logo { width: 96px; }
             .alert-notice { padding: 12px 15px; font-size: 13px; }
             section { padding: 54px 4%; }
 
@@ -1261,7 +1274,7 @@
         @media (max-width: 360px) {
             header { padding-inline: 8px; gap: 5px; }
             .nav-logo-pill { padding-inline: 6px; }
-            .nav-logo { width: 80px; height: 28px; }
+            .nav-logo { width: 80px; }
             .header-controls { gap: 4px; }
             .toggle-lang { padding-inline: 10px; }
         }
@@ -1277,10 +1290,10 @@
     </style>
 </head>
 <body>
-    <dialog id="language-dialog" aria-labelledby="language-title" aria-describedby="language-subtitle">
+    <dialog id="language-dialog" dir="ltr" aria-labelledby="language-title" aria-describedby="language-subtitle">
         <form method="dialog" class="language-panel">
             <div class="language-brand">
-                <img src="./logo.png" alt="Al-Nashat Manpower Services" width="146" height="45">
+                <img src="./logo.png" alt="Al-Nashat Manpower Services">
                 <button class="dialog-close" value="dismiss" aria-label="Close / إغلاق">×</button>
             </div>
             <h2 id="language-title" lang="en">Choose your language</h2>
@@ -1706,6 +1719,7 @@
     <script>
         const languageDialog = document.getElementById('language-dialog');
         let currentLang = 'en';
+        let languageTransition;
         let transferCatalog;
         let transferListings;
         let transfersUnavailable = false;
@@ -1761,24 +1775,19 @@
 
         function initLanguages() {
             let savedLanguage;
-            let dismissed;
             try {
                 savedLanguage = localStorage.getItem('alnashat_language');
-                dismissed = sessionStorage.getItem('alnashat_language_dismissed');
             } catch (e) {}
 
             if (savedLanguage === 'en' || savedLanguage === 'ar') {
                 applyLanguage(savedLanguage);
-                return;
             }
-            if (dismissed || typeof languageDialog.showModal !== 'function') return;
+            if (typeof languageDialog.showModal !== 'function') return;
 
             languageDialog.addEventListener('close', () => {
                 const choice = languageDialog.returnValue;
                 if (choice === 'en' || choice === 'ar') {
-                    applyLanguage(choice);
-                } else {
-                    try { sessionStorage.setItem('alnashat_language_dismissed', '1'); } catch (e) {}
+                    changeLanguage(choice);
                 }
                 document.getElementById('lang-toggle-btn').focus({ preventScroll: true });
             }, { once: true });
@@ -1787,7 +1796,21 @@
 
         function switchLanguage() {
             closeMobileDrawer();
-            applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+            changeLanguage(currentLang === 'en' ? 'ar' : 'en');
+        }
+
+        function changeLanguage(lang) {
+            if (lang === currentLang || languageTransition) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                applyLanguage(lang);
+            } else if (document.startViewTransition) {
+                languageTransition = document.startViewTransition(() => applyLanguage(lang));
+                languageTransition.finished.finally(() => { languageTransition = null; });
+            } else {
+                applyLanguage(lang);
+                document.getElementById('main-content').animate?.(
+                    [{ opacity: .45 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+            }
         }
 
         function applyLanguage(lang) {
