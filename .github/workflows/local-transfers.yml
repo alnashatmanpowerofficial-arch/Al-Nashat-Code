@@ -36,8 +36,13 @@ on:
         description: Number of available workers in this listing
         type: number
         default: 1
+      experience:
+        description: Experience for this group (also used for bulk rows without an experience field)
+        type: choice
+        default: Not specified
+        options: [Not specified, Experienced, First timer]
       groups:
-        description: 'For Save multiple listings, enter listing | country code | workers | skills. Example: 1 | PH | 3 | cooking, driving; 2 | LK | 2 | childcare'
+        description: 'For Save multiple listings, use listing | country code | workers | skills | experience. Example: 1 | PH | 3 | cooking | experienced; 2 | LK | 2 | childcare | first timer. Experience is optional.'
         type: string
       country_code:
         description: For Other nationality only, enter its two-letter country code
