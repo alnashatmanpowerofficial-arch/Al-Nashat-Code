@@ -513,7 +513,7 @@
             display: grid;
             justify-items: center;
             gap: clamp(24px, 3.2vw, 40px);
-            padding: 100px max(5%, calc((100% - 1120px) / 2)) 34px;
+            padding: 32px max(5%, calc((100% - 1120px) / 2)) 34px;
             background: linear-gradient(165deg, var(--hero-surface) 55%, transparent);
         }
         .hero-intro {
@@ -529,7 +529,7 @@
             margin-bottom: 20px;
         }
         .hero-badge-row { color: var(--text-muted); font-size: 14px; font-weight: 600; }
-        .hero h1 {
+        .hero h2 {
             color: var(--heading-color);
             font-size: clamp(36px, 4.7vw, 62px);
             line-height: 1.07;
@@ -537,7 +537,7 @@
             text-wrap: balance;
             margin-block: 10px 0;
         }
-        [dir="rtl"] .hero h1 { line-height: 1.3; }
+        [dir="rtl"] .hero h2 { line-height: 1.3; }
         .hero p {
             color: var(--text-muted);
             max-width: 57ch;
@@ -630,26 +630,99 @@
             line-height: 1.65;
         }
 
-        #local-transfers { text-align: center; padding-block: clamp(36px, 5vw, 64px); }
-        #local-transfers .section-header { margin-bottom: 22px; }
-        #local-transfers .section-title::before {
-            content: ""; display: block; width: 44px; height: 4px; margin: 0 auto 14px;
-            border-radius: 4px; background: linear-gradient(90deg, var(--brand-blue) 58%, var(--brand-red) 58%);
+        /* The availability board is the first feature below the fixed navigation. */
+        #local-transfers {
+            width: min(92%, 1160px);
+            margin: max(100px, calc(env(safe-area-inset-top) + 84px)) auto 0;
+            padding: 0;
+            background: var(--surface-solid);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-ambient);
+            overflow: hidden;
         }
+        .transfer-banner {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: clamp(20px, 5vw, 70px);
+            padding: clamp(24px, 4vw, 48px);
+            border-top: 6px solid var(--brand-red);
+            color: white;
+            background: linear-gradient(115deg, #00246D, var(--brand-blue));
+        }
+        [data-theme="dark"] .transfer-banner { background: linear-gradient(115deg, #151517, #303035); }
+        .transfer-banner::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset-inline-end: -120px;
+            top: -240px;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 40px rgba(255,255,255,.035), 0 0 0 85px rgba(255,255,255,.025);
+            pointer-events: none;
+        }
+        .transfer-location { color: #FFF; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+        #transfer-heading { max-width: 17ch; font-size: clamp(35px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+        [dir="rtl"] #transfer-heading { letter-spacing: 0; line-height: 1.23; }
+        .transfer-total {
+            min-width: clamp(180px, 18vw, 240px);
+            padding: 10px 20px 15px;
+            text-align: center;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.32);
+            border-radius: 18px;
+        }
+        #transfer-number { display: block; font-size: clamp(64px, 7.8vw, 108px); line-height: 1.08; font-weight: 750; font-variant-numeric: tabular-nums; }
+        #transfer-number.long-total { font-size: clamp(26px, 3.3vw, 50px); overflow-wrap: anywhere; }
+        #transfer-total-label { font-size: 15px; font-weight: 650; }
+        .transfer-breakdown { padding: clamp(18px, 3vw, 32px) clamp(18px, 4vw, 48px); }
+        .transfer-breakdown h2 { font-size: clamp(20px, 2.2vw, 27px); color: var(--heading-color); }
         #transfer-list {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr));
-            gap: 16px; max-width: 1000px; margin: 0 auto; list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+            gap: 12px;
+            list-style: none;
         }
-        #transfer-list li {
-            padding: 20px; text-align: start; background: var(--glass-fill); border-radius: var(--radius-md);
-            border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);
+        #transfer-list:not(:empty) { margin-top: 12px; }
+        #transfer-list > li {
+            padding: 14px 18px;
+            background: var(--glass-fill);
+            border: 1px solid var(--border-subtle);
+            border-inline-start: 4px solid var(--brand-red);
+            border-radius: 12px;
         }
-        #transfer-list h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--heading-color); }
-        .transfer-count { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--heading-color); }
+        .transfer-card-head, #transfer-list h3 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .transfer-card-head { justify-content: space-between; }
+        #transfer-list h3 { font-size: 21px; color: var(--heading-color); }
         #transfer-list img { width: 40px; height: 28px; object-fit: contain; }
-        #transfer-list p { margin-top: 8px; color: var(--text-main); }
-        #transfer-status { color: var(--text-muted); }
-        .transfer-contact { display: inline-block; margin-top: 16px; color: var(--heading-color); font-weight: 700; text-underline-offset: 4px; }
+        .transfer-count { padding: 3px 10px; color: var(--heading-color); background: var(--accent-tint); border-radius: 8px; font-weight: 700; }
+        #transfer-list p { margin-top: 8px; color: var(--text-main); overflow-wrap: anywhere; }
+        #transfer-status:not(:empty) { margin-top: 12px; color: var(--text-muted); }
+        .transfer-contact {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 20px;
+            border-radius: var(--radius-pill);
+            background: var(--brand-red);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .transfer-contact:hover { background: #A60D21; }
+        @media (max-width: 640px) {
+            #local-transfers { margin-top: max(88px, calc(env(safe-area-inset-top) + 74px)); }
+            .transfer-banner { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
+            .transfer-total { display: flex; align-items: center; gap: 14px; padding: 6px 14px; text-align: start; }
+            #transfer-number { font-size: 60px; }
+            #transfer-list > li { padding: 12px; }
+        }
 
         /* Custom Wave Animation for Flags */
         @keyframes gentleWave {
@@ -1179,7 +1252,7 @@
         [dir="rtl"] .flag-card,
         [dir="rtl"] .exclusive-box,
         [dir="rtl"] .metric-item { text-align: center; }
-        [dir="rtl"] .hero h1,
+        [dir="rtl"] .hero h2,
         [dir="rtl"] .section-title { letter-spacing: 0; }
 
         @keyframes text-arrive {
@@ -1220,7 +1293,7 @@
         }
 
         @media (max-width: 700px) {
-            .hero { padding: 90px 5% 28px; gap: 24px; }
+            .hero { padding: 24px 5% 28px; gap: 24px; }
             .hero-wordmark { margin-bottom: 16px; }
             .hero p { margin-block: 14px 20px; }
             .hero-cta-group { gap: 9px; }
@@ -1363,6 +1436,25 @@
             </div>
         </div>
 
+        <section id="local-transfers" aria-labelledby="transfer-heading">
+            <div class="transfer-banner">
+                <div>
+                    <p class="transfer-location" data-en="Already in Bahrain" data-ar="موجودون في البحرين">Already in Bahrain</p>
+                    <h1 id="transfer-heading" data-en="Available local transfers now" data-ar="متاحون للنقل المحلي الآن">Available local transfers now</h1>
+                </div>
+                <div class="transfer-total" aria-live="polite" aria-atomic="true">
+                    <strong id="transfer-number" dir="ltr">—</strong>
+                    <span id="transfer-total-label" data-en="Total workers available" data-ar="إجمالي العمالة المتاحة">Total workers available</span>
+                </div>
+            </div>
+            <div class="transfer-breakdown">
+                <h2 id="transfer-breakdown-heading" data-en="Available by nationality" data-ar="المتاحون حسب الجنسية">Available by nationality</h2>
+                <ul id="transfer-list" aria-labelledby="transfer-breakdown-heading"></ul>
+                <p id="transfer-status" role="status">Loading availability…</p>
+                <a class="transfer-contact" href="https://wa.me/97333226722" data-en="Ask about a transfer on WhatsApp" data-ar="استفسر عن النقل عبر واتساب">Ask about a transfer on WhatsApp</a>
+            </div>
+        </section>
+
         <!-- Hero Section -->
         <section class="hero">
             <!-- Recruitment notice -->
@@ -1379,7 +1471,7 @@
                 <div class="hero-badge-row" data-en="LMRA licensed · Muharraq, Bahrain" data-ar="مرخصون من هيئة تنظيم سوق العمل · المحرق، البحرين">
                     LMRA licensed · Muharraq, Bahrain
                 </div>
-                <h1 data-en="Find the right help in Bahrain" data-ar="نساعدك في البحرين على إيجاد الشخص المناسب">Find the right help in Bahrain</h1>
+                <h2 data-en="Find the right help in Bahrain" data-ar="نساعدك في البحرين على إيجاد الشخص المناسب">Find the right help in Bahrain</h2>
                 <p data-en="Tell our Muharraq team who you’re looking for. We’ll talk through local transfers and overseas recruitment with you, and help you meet candidates before you choose." data-ar="أخبر فريقنا في المحرق بمن تبحث عنه. نوضّح لك خيارات النقل المحلي والاستقدام من الخارج، ونرتّب لك مقابلات مع المرشحين قبل أن تختار.">
                     Tell our Muharraq team who you’re looking for. We’ll talk through local transfers and overseas recruitment with you, and help you meet candidates before you choose.
                 </p>
@@ -1408,16 +1500,6 @@
                     <div class="metric-label" data-en="Official Bahrain CR Number" data-ar="رقم السجل التجاري الرسمي">Official Bahrain CR Number</div>
                 </div>
             </div>
-        </section>
-
-        <section id="local-transfers" aria-labelledby="transfer-heading">
-            <div class="section-header">
-                <h2 id="transfer-heading" class="section-title" data-en="Available for local transfer" data-ar="المتاحون للنقل المحلي">Available for local transfer</h2>
-                <p class="section-desc" data-en="Already in Bahrain. Ask our team about a transfer or arrange a conversation." data-ar="مرشحون موجودون في البحرين. تواصل مع فريقنا للاستفسار عن النقل أو لترتيب مقابلة.">Already in Bahrain. Ask our team about a transfer or arrange a conversation.</p>
-            </div>
-            <ul id="transfer-list" aria-labelledby="transfer-heading"></ul>
-            <p id="transfer-status" role="status"></p>
-            <a class="transfer-contact" href="https://wa.me/97333226722" data-en="Ask about local transfers on WhatsApp" data-ar="استفسر عن النقل المحلي عبر واتساب">Ask about local transfers on WhatsApp</a>
         </section>
 
         <!-- Exclusive Sri Lanka Feature Box -->
@@ -1898,50 +1980,96 @@
 
         function renderTransfers() {
             const ar = currentLang === 'ar';
+            const language = ar ? 1 : 0;
             const status = document.getElementById('transfer-status');
             const list = document.getElementById('transfer-list');
+            const total = document.getElementById('transfer-number');
             list.replaceChildren();
-            if (transfersUnavailable) {
-                status.textContent = ar ? 'تعذّر تحميل القائمة حالياً. يمكنك الاستفسار عبر واتساب.' : 'Availability could not be loaded. Please ask our team on WhatsApp.';
+            if (transfersUnavailable || !transferListings || !transferCatalog) {
+                total.textContent = '—';
+                status.textContent = transfersUnavailable
+                    ? (ar ? 'تعذّر تحميل القائمة حالياً. يمكنك الاستفسار عبر واتساب.' : 'Availability could not be loaded. Please ask our team on WhatsApp.')
+                    : (ar ? 'جارٍ تحميل قائمة المتاحين…' : 'Loading availability…');
                 return;
             }
-            if (!transferListings || !transferCatalog) return;
-            const language = ar ? 1 : 0;
+
+            const groups = new Map();
             for (const listing of Object.values(transferListings)) {
-                if (!transferCatalog.regions.includes(listing.country) || !Array.isArray(listing.skills)) continue;
-                const names = transferCatalog.nationalities[listing.country];
-                const nationality = names?.[language] ?? (
-                    typeof Intl.DisplayNames === 'function'
-                        ? new Intl.DisplayNames([currentLang], { type: 'region' }).of(listing.country)
-                        : listing.country);
+                if (!listing || !transferCatalog.regions.includes(listing.country) || !Array.isArray(listing.skills)) continue;
                 const skills = listing.skills.map(pair => pair?.[language]).filter(label => typeof label === 'string' && label.length);
                 if (!skills.length) continue;
+                if (!groups.has(listing.country)) groups.set(listing.country, []);
+                const workers = Number.isSafeInteger(listing.workers) && listing.workers > 0 ? listing.workers : null;
+                groups.get(listing.country).push({ workers, skills });
+            }
+
+            const numbers = new Intl.NumberFormat(ar ? 'ar-BH-u-nu-arab' : 'en');
+            function formatCount(count, incomplete) {
+                if (!incomplete) return numbers.format(count);
+                return count > 0n ? numbers.format(count) + '+' : '—';
+            }
+            function workerLabel(count, incomplete) {
+                if (count === 0n && incomplete) return ar ? 'العدد قيد التأكيد' : 'Count to be confirmed';
+                const number = formatCount(count, incomplete);
+                if (ar) return 'العدد المتاح: ' + number;
+                return number + (count === 1n && !incomplete ? ' worker' : ' workers');
+            }
+
+            let totalWorkers = 0n;
+            let missingCounts = false;
+            for (const [country, entries] of groups) {
+                const names = transferCatalog.nationalities[country];
+                const nationality = names?.[language] ?? (
+                    typeof Intl.DisplayNames === 'function'
+                        ? new Intl.DisplayNames([currentLang], { type: 'region' }).of(country)
+                        : country);
                 const item = document.createElement('li');
+                const head = document.createElement('div');
+                head.className = 'transfer-card-head';
                 const heading = document.createElement('h3');
                 const flag = document.createElement('img');
-                const filename = listing.country.toLowerCase() + '.png';
                 flag.referrerPolicy = 'no-referrer';
-                flag.src = (names ? './transfers/flags/' : 'https://flagcdn.com/w80/') + filename;
+                flag.src = (names ? './transfers/flags/' : 'https://flagcdn.com/w80/') + country.toLowerCase() + '.png';
                 flag.alt = '';
                 flag.addEventListener('error', () => {
-                    flag.replaceWith(String.fromCodePoint(...Array.from(listing.country, c => 127397 + c.charCodeAt(0))));
+                    flag.replaceWith(String.fromCodePoint(...Array.from(country, c => 127397 + c.charCodeAt(0))));
                 }, { once: true });
                 heading.append(flag, nationality);
-                const details = document.createElement('p');
-                details.textContent = skills.join(ar ? '، ' : ', ');
-                item.append(heading);
-                if (Number.isSafeInteger(listing.workers) && listing.workers > 0) {
-                    const count = document.createElement('span');
-                    count.className = 'transfer-count';
-                    const number = listing.workers.toLocaleString(ar ? 'ar-BH-u-nu-arab' : 'en');
-                    count.textContent = ar ? 'العدد المتاح: ' + number
-                        : number + (listing.workers === 1 ? ' worker available' : ' workers available');
-                    item.append(count);
+                const badge = document.createElement('span');
+                badge.className = 'transfer-count';
+                head.append(heading, badge);
+                item.append(head);
+
+                let countryWorkers = 0n;
+                let countryIncomplete = false;
+                for (const { workers, skills } of entries) {
+                    if (workers === null) countryIncomplete = true;
+                    else countryWorkers += BigInt(workers);
+                    const details = document.createElement('p');
+                    if (entries.length > 1) {
+                        const groupCount = document.createElement('strong');
+                        groupCount.textContent = workerLabel(BigInt(workers ?? 0), workers === null);
+                        details.append(groupCount, ' · ');
+                    }
+                    details.append(skills.join(ar ? '، ' : ', '));
+                    item.append(details);
                 }
-                item.append(details);
+                badge.textContent = workerLabel(countryWorkers, countryIncomplete);
+                totalWorkers += countryWorkers;
+                missingCounts ||= countryIncomplete;
                 list.append(item);
             }
-            status.textContent = list.childElementCount ? '' : (ar ? 'لا توجد إعلانات نقل محلي حالياً.' : 'There are no local transfer listings at the moment.');
+
+            const displayTotal = formatCount(totalWorkers, missingCounts);
+            if (total.textContent !== displayTotal) total.textContent = displayTotal;
+            total.classList.toggle('long-total', displayTotal.length > 4);
+            if (!groups.size) {
+                status.textContent = ar ? 'لا توجد إعلانات نقل محلي حالياً.' : 'There are no local transfer listings at the moment.';
+            } else if (missingCounts) {
+                status.textContent = ar ? 'بعض الأعداد قيد التأكيد. تواصل معنا لمعرفة العدد الدقيق.' : 'Some counts are pending. Ask our team for the exact total.';
+            } else {
+                status.textContent = '';
+            }
         }
 
         // Real-time Bahrain (Asia/Bahrain, UTC+3) Office Status Indicator (Desktop & Mobile)
