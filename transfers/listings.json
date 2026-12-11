@@ -49,6 +49,25 @@
     ],
     "experience": "experienced"
   },
+  "3": {
+    "country": "ET",
+    "workers": 1,
+    "skills": [
+      [
+        "House cleaning",
+        "تنظيف المنزل"
+      ],
+      [
+        "Laundry and ironing",
+        "الغسيل والكي"
+      ],
+      [
+        "Childcare",
+        "رعاية الأطفال"
+      ]
+    ],
+    "experience": "first_timer"
+  },
   "6": {
     "country": "UG",
     "workers": 1,
