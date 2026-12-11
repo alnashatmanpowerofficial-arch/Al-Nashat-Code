@@ -48,28 +48,5 @@
       ]
     ],
     "experience": "experienced"
-  },
-  "6": {
-    "country": "UG",
-    "workers": 1,
-    "skills": [
-      [
-        "House cleaning",
-        "تنظيف المنزل"
-      ],
-      [
-        "Laundry and ironing",
-        "الغسيل والكي"
-      ],
-      [
-        "Childcare",
-        "رعاية الأطفال"
-      ],
-      [
-        "Elderly care",
-        "رعاية كبار السن"
-      ]
-    ],
-    "experience": "experienced"
   }
 }
