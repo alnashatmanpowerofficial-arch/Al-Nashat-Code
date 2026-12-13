@@ -26,6 +26,7 @@ def nationality():
 def valid_skill(value):
     # Qualification levels may contain a number, e.g. "SLBFE Trained [NVQ LEVEL 3]".
     words = re.sub(r"\b(level|المستوى)\s+[0-9٠-٩]{1,2}\b", r"\1", value, flags=re.IGNORECASE)
+    words = re.sub(r"\b[0-9٠-٩]{1,2}\s+years?\b", "years", words, flags=re.IGNORECASE)
     return any(c.isalpha() for c in words) and all(
         c.isalpha() or c in " []()-’'" or 0x064B <= ord(c) <= 0x065F for c in words
     )
