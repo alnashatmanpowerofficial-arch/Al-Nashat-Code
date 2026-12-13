@@ -633,23 +633,27 @@
         /* The availability board is the first feature below the fixed navigation. */
         #ethiopia-offer {
             width: min(92%, 1160px);
-            margin: max(100px, calc(env(safe-area-inset-top) + 84px)) auto 0;
-            padding: clamp(16px, 3vw, 32px);
-            display: flex;
+            margin: max(96px, calc(env(safe-area-inset-top) + 80px)) auto 0;
+            padding: clamp(20px, 3.6vw, 42px);
+            display: grid;
+            grid-template-columns: 1fr auto;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 12px 18px;
+            gap: 16px 28px;
+            color: white;
             border-radius: var(--radius-xl);
-            border: 1px solid var(--border-subtle);
-            border-inline-start: 6px solid var(--brand-red);
-            background: var(--glass-fill), var(--surface-solid);
-            box-shadow: var(--glass-shadow);
+            border-bottom: 5px solid var(--brand-blue);
+            background: linear-gradient(118deg, #a00923, #be1330 70%, #95112b);
+            box-shadow: var(--shadow-ambient);
         }
-        #ethiopia-offer img { width: 52px; height: 36px; object-fit: contain; }
-        #ethiopia-offer div { flex: 1 1 230px; }
-        #ethiopia-offer h2 { color: var(--heading-color); font-size: clamp(22px, 3vw, 32px); line-height: 1.2; }
-        #ethiopia-offer p { margin-top: 5px; color: var(--text-main); }
-        #ethiopia-offer .transfer-contact { margin: 0; }
+        #ethiopia-offer .offer-origin { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+        #ethiopia-offer img { width: 36px; height: 24px; object-fit: contain; }
+        #ethiopia-offer h2 { margin-block: 8px; color: white; font-size: clamp(32px, 4.3vw, 58px); line-height: 1.12; text-wrap: balance; }
+        #ethiopia-offer p { color: white; font-size: 16px; }
+        #ethiopia-offer .transfer-contact { margin: 0; padding: 13px 20px; color: #850d23; background: white; text-align: center; }
+        #ethiopia-offer .transfer-contact:hover { background: #fff0f1; }
+        @media (max-width: 700px) {
+            #ethiopia-offer { grid-template-columns: minmax(0, 1fr); }
+        }
         #ethiopia-offer + #local-transfers { margin-top: 16px; }
         #local-transfers {
             width: min(92%, 1160px);
@@ -1514,10 +1518,10 @@
         </div>
 
         <section id="ethiopia-offer" aria-labelledby="ethiopia-offer-heading">
-            <img src="./transfers/flags/et.png" width="52" height="36" alt="">
             <div>
-                <h2 id="ethiopia-offer-heading" data-en="Special offer on recruitment from Ethiopia" data-ar="عرض خاص على الاستقدام من إثيوبيا">Special offer on recruitment from Ethiopia</h2>
-                <p data-en="Explore available domestic worker CVs and ask our Muharraq team for the discounted recruitment fee." data-ar="اطّلع على السير الذاتية المتاحة للعمالة المنزلية واسأل فريقنا في المحرق عن رسوم الاستقدام بعد الخصم.">Explore available domestic worker CVs and ask our Muharraq team for the discounted recruitment fee.</p>
+                <div class="offer-origin"><img src="./transfers/flags/et.png" alt="" width="36" height="24"><span data-en="Special offer" data-ar="عرض خاص">Special offer</span></div>
+                <h2 id="ethiopia-offer-heading" data-en="Save on recruitment from Ethiopia" data-ar="خصم على رسوم الاستقدام من إثيوبيا">Save on recruitment from Ethiopia</h2>
+                <p data-en="Ethiopian candidate CVs are available. Ask for profiles and your discounted fee." data-ar="السير الذاتية متاحة الآن. اطلب الملفات ورسوم الاستقدام بعد الخصم.">Ethiopian candidate CVs are available. Ask for profiles and your discounted fee.</p>
             </div>
             <a class="transfer-contact" href="https://wa.me/97333226722?text=Hello%20Al-Nashat!%20Please%20send%20me%20available%20Ethiopian%20candidate%20CVs%20and%20the%20discounted%20recruitment%20fee." data-href-en="https://wa.me/97333226722?text=Hello%20Al-Nashat!%20Please%20send%20me%20available%20Ethiopian%20candidate%20CVs%20and%20the%20discounted%20recruitment%20fee." data-href-ar="https://wa.me/97333226722?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A5%D8%AB%D9%8A%D9%88%D8%A8%D9%8A%D8%A7%20%D9%88%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%AF%D8%A7%D9%85%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85." data-en="Get CVs and pricing on WhatsApp" data-ar="اطلب السير الذاتية والسعر عبر واتساب">Get CVs and pricing on WhatsApp</a>
         </section>
