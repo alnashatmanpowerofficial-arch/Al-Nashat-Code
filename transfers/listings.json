@@ -26,6 +26,33 @@
     ],
     "experience": "first_timer"
   },
+  "2": {
+    "country": "LK",
+    "workers": 1,
+    "skills": [
+      [
+        "Cooking",
+        "الطبخ"
+      ],
+      [
+        "House cleaning",
+        "تنظيف المنزل"
+      ],
+      [
+        "Laundry and ironing",
+        "الغسيل والكي"
+      ],
+      [
+        "SLBFE Trained [NVQ LEVEL 3]",
+        "SLBFE Trained [NVQ LEVEL 3]"
+      ],
+      [
+        "6 years of experience",
+        "6 years of experience"
+      ]
+    ],
+    "experience": "experienced"
+  },
   "10": {
     "country": "PH",
     "workers": 1,
