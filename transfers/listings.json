@@ -48,5 +48,24 @@
       ]
     ],
     "experience": "experienced"
+  },
+  "10": {
+    "country": "PH",
+    "workers": 1,
+    "skills": [
+      [
+        "House cleaning",
+        "تنظيف المنزل"
+      ],
+      [
+        "Laundry and ironing",
+        "الغسيل والكي"
+      ],
+      [
+        "Childcare",
+        "رعاية الأطفال"
+      ]
+    ],
+    "experience": "experienced"
   }
 }
