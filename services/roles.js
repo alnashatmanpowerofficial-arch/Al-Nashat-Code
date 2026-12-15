@@ -60,7 +60,6 @@ function setLanguage(language) {
 function setTheme(theme) {
     const dark = theme === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
-    themeButton.textContent = dark ? '☀️' : '🌙';
     themeButton.setAttribute('aria-pressed', String(dark));
     try { localStorage.setItem('alnashat_theme', root.dataset.theme); } catch {}
 }

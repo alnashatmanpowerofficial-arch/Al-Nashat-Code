@@ -47,3 +47,94 @@
 }
 
 .recruitment-links .agency-cr { grid-column: 1; justify-self: start; font-size: 18px; font-weight: 800; }
+
+/* Shared line icons stay sharp in both themes and inherit the button colour. */
+:root {
+    --icon-chat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.5 11.5a9.5 9.5 0 0 1-13.8 8.46L2 21.5l1.56-5.62A9.5 9.5 0 1 1 21.5 11.5ZM7.6 11.6h.2m4.1 0h.2m4.1 0h.2'/%3E%3C/svg%3E");
+    --icon-call: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.2 2.6 10 8.2l-2.4 2.6q2.1 3.7 5.7 5.6l2.5-2.4 5.6 2.7v2.4q0 2.8-3.6 2.2C11 20.2 3.8 13.1 2.7 6.3Q2 2.6 5 2.6Z'/%3E%3C/svg%3E");
+    --icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Zm-5.2 0a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0'/%3E%3C/svg%3E");
+    --icon-swap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h17l-4-4m5 14H4l4 4'/%3E%3C/svg%3E");
+    --icon-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2Zm-1 2 9 7 9-7'/%3E%3C/svg%3E");
+    --icon-social: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5h8A5.5 5.5 0 0 1 21.5 8v8a5.5 5.5 0 0 1-5.5 5.5H8A5.5 5.5 0 0 1 2.5 16V8A5.5 5.5 0 0 1 8 2.5ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm1.4-5.4h.2'/%3E%3C/svg%3E");
+    --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z'/%3E%3C/svg%3E");
+    --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'/%3E%3C/svg%3E");
+    --icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E");
+    --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5l14 14M5 19 19 5'/%3E%3C/svg%3E");
+    --icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V3M5 10l7-7 7 7'/%3E%3C/svg%3E");
+}
+:is(.transfer-contact, .whatsapp, .dock-wa, .contact-box a[href^="https://wa.me"], .btn-secondary) { --icon: var(--icon-chat); }
+:is(.actions, .contact-box, .floating-dock) a[href^="tel:"] { --icon: var(--icon-call); }
+:is(.maps-btn, .office-bento h3, .dock-map) { --icon: var(--icon-pin); }
+.dock-transfers { --icon: var(--icon-swap); }
+.contact-box a[href^="mailto:"] { --icon: var(--icon-mail); }
+.instagram-btn { --icon: var(--icon-social); }
+:is(#theme, #theme-toggle-btn) { --icon: var(--icon-moon); }
+[data-theme="dark"] :is(#theme, #theme-toggle-btn) { --icon: var(--icon-sun); }
+.mobile-menu-btn { --icon: var(--icon-menu); }
+.mobile-menu-btn[aria-expanded="true"], .dialog-close { --icon: var(--icon-close); }
+.to-top { --icon: var(--icon-up); }
+:is(.actions a, .transfer-contact, .dock-btn, .contact-box a, .maps-btn, .office-bento h3,
+    .instagram-btn, .btn-secondary, #theme, #theme-toggle-btn, .mobile-menu-btn, .dialog-close, .to-top)::before {
+    content: "";
+    width: var(--icon-size, 20px);
+    height: var(--icon-size, 20px);
+    flex-shrink: 0;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+:is(#theme, #theme-toggle-btn, .mobile-menu-btn, .dialog-close) {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    flex-shrink: 0;
+}
+:is(#language, #lang-toggle-btn) { min-height: 42px; }
+html[lang="ar"] body { letter-spacing: normal; }
+html[lang="ar"] :is(h1,h2,h3,.section-eyebrow,.exclusive-badge,.metric-value) { letter-spacing: normal; }
+:is(h1,h2,h3,.section-desc,.trust-card p,.hero p) { text-wrap: balance; }
+header, .recruitment-links { font-variant-numeric: tabular-nums; }
+.recruitment-links a::after {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-solid, var(--surface));
+    border: 1px solid var(--border-subtle, var(--line));
+    border-radius: 50%;
+    line-height: 1;
+}
+.recruitment-links a:is(:hover, :focus-visible)::after { color: white; background: #cd1028; }
+footer {
+    position: relative;
+    border-block-start: 4px solid #cd1028;
+    background: linear-gradient(135deg,#001d58,#003391);
+}
+footer p:first-of-type { font-weight: 700; font-size: 19px; opacity: 1; }
+.to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    color: white;
+    border: 1px solid #ffffff50;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    --icon-size: 16px;
+}
+.to-top:hover { background: #ffffff20; }
+@media (min-width: 840px) {
+    .to-top { position: absolute; top: 40px; inset-inline-end: max(4%, (100% - 1160px)/2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :is(.recruitment-links a::after, .to-top, .transfer-contact, .transfer-skills a, .actions a) {
+        transition: background-color .2s, transform .2s, box-shadow .2s, color .2s;
+    }
+    :is(.transfer-contact, .actions a, .to-top):hover { transform: translateY(-2px); }
+    :is(.transfer-contact, .actions a, .dock-btn, .hero-cta-group a, .to-top, .language-options button):active { transform: scale(.97); }
+    :is(#theme, #theme-toggle-btn)::before { transition: transform .4s; }
+    [data-theme="dark"] :is(#theme, #theme-toggle-btn)::before { transform: rotate(90deg); }
+}

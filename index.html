@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html id="top" lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <!-- Google Ads: record Contact only when a visitor opens WhatsApp. -->
@@ -208,7 +208,8 @@
             background-color: var(--bg-base);
             background-image: radial-gradient(ellipse at 8% 20%, var(--ambient-light), transparent 60%),
                               radial-gradient(ellipse at 92% 75%, var(--ambient-warm), transparent 55%);
-            background-size: 100% 1100px;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
@@ -251,7 +252,7 @@
         }
         @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
             #language-dialog {
-                background: var(--glass-fill);
+                background: var(--glass-fill), var(--header-bg);
                 -webkit-backdrop-filter: blur(30px) saturate(145%);
                 backdrop-filter: blur(30px) saturate(145%);
             }
@@ -273,7 +274,11 @@
                 #language-dialog[open] { opacity: 0; transform: translateY(12px) scale(.98); }
             }
         }
-        .language-panel { padding: clamp(24px,5vw,38px); }
+        .language-panel { padding: clamp(22px,5vw,36px); }
+        .language-options button:focus-visible { outline-offset: 2px; }
+        .language-options button:first-child { background: #0033a0; color: white; }
+        .language-options button:last-child { background: #bf122a; color: white; }
+        .language-options button:hover { filter: brightness(1.1); }
         .language-brand {
             display: flex;
             align-items: center;
@@ -363,7 +368,7 @@
         }
         header {
             pointer-events: auto;
-            width: min(100%, 1240px);
+            width: min(100%, 1160px);
             background: var(--glass-fill);
             backdrop-filter: saturate(165%) blur(22px);
             -webkit-backdrop-filter: saturate(165%) blur(22px);
@@ -375,7 +380,7 @@
             align-items: center;
             box-shadow: var(--glass-shadow);
             gap: 10px;
-            transition: var(--transition-smooth);
+            transition: background-color .25s, box-shadow .25s;
         }
         .header-brand {
             display: flex;
@@ -383,6 +388,7 @@
             gap: 12px;
         }
         .nav-logo-pill {
+            text-decoration: none;
             background: rgba(255, 255, 255, 0.96);
             padding: 4px 12px;
             border-radius: var(--radius-pill);
@@ -408,7 +414,7 @@
             border-radius: var(--radius-pill);
             transition: all 0.25s ease;
         }
-        .nav-links a:hover {
+        .nav-links a:hover, .nav-links a[aria-current="location"] {
             background: var(--accent-tint);
             color: var(--heading-color);
         }
@@ -453,7 +459,7 @@
             cursor: pointer;
             font-weight: 700;
             font-size: 13.5px;
-            transition: var(--transition-smooth);
+            transition: color .2s, background-color .2s, transform .2s;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             display: inline-flex;
             align-items: center;
@@ -461,11 +467,13 @@
         }
         .icon-btn, .mobile-menu-btn { padding: 8px 11px; font-size: 15px; }
         .mobile-menu-btn { display: none; }
-        .toggle-lang:hover, .icon-btn:hover, .mobile-menu-btn:hover {
-            background: var(--primary-blue);
-            color: #FFFFFF;
-            border-color: var(--primary-blue);
-            transform: translateY(-1px);
+        @media (hover: hover) {
+            .toggle-lang:hover, .icon-btn:hover, .mobile-menu-btn:hover {
+                background: var(--brand-blue);
+                color: #FFFFFF;
+                border-color: var(--brand-blue);
+                transform: translateY(-1px);
+            }
         }
 
         /* Slide-Down Mobile Menu Drawer */
@@ -487,7 +495,14 @@
             transform-origin: top center;
             animation: drawerSlide 0.3s var(--ease-out-expo);
         }
-        .mobile-drawer.open { display: flex; }
+        @media (max-width: 1180px) {
+            .mobile-drawer.open {
+                display: flex;
+                max-height: calc(100dvh - 112px);
+                overflow: auto;
+                overscroll-behavior: contain;
+            }
+        }
         @keyframes drawerSlide {
             from { opacity: 0; transform: translateY(-10px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -531,8 +546,7 @@
             display: grid;
             justify-items: center;
             gap: clamp(24px, 3.2vw, 40px);
-            padding: 32px max(5%, calc((100% - 1120px) / 2)) 34px;
-            background: linear-gradient(165deg, var(--hero-surface) 55%, transparent);
+            padding-block: 24px 32px;
         }
         .hero-intro {
             display: grid;
@@ -619,8 +633,8 @@
         /* ==========================================================================
            SECTION HEADINGS AND CARDS
            ========================================================================== */
-        section { padding: 72px 5%; position: relative; }
-        .section-header { text-align: center; margin-bottom: 46px; }
+        section { padding: clamp(34px, 4vw, 54px) max(4%, calc((100% - 1160px) / 2)); position: relative; }
+        .section-header { text-align: center; margin-bottom: clamp(24px, 3vw, 36px); }
         .section-eyebrow {
             display: inline-block;
             font-size: 12.5px;
@@ -634,12 +648,14 @@
             margin-bottom: 12px;
         }
         .section-title {
-            font-size: clamp(26px, 4vw, 44px);
+            font-size: clamp(27px, 3.6vw, 42px);
+            line-height: 1.2;
             font-weight: 800;
             color: var(--heading-color);
             margin-bottom: 12px;
             letter-spacing: -0.028em;
         }
+        html[lang="ar"] :is(.section-title, .exclusive-box h2, #ethiopia-offer h2) { line-height: 1.4; }
         .section-desc {
             font-size: 17px;
             color: var(--text-muted);
@@ -651,26 +667,34 @@
         /* The availability board is the first feature below the fixed navigation. */
         #ethiopia-offer {
             width: min(92%, 1160px);
-            margin: max(96px, calc(env(safe-area-inset-top) + 80px)) auto 0;
-            padding: clamp(20px, 3.6vw, 42px);
+            margin: max(106px, calc(env(safe-area-inset-top) + 92px)) auto 0;
+            padding: clamp(20px, 2.3vw, 30px) clamp(20px, 4vw, 44px);
             display: grid;
             grid-template-columns: 1fr auto;
             align-items: center;
             gap: 16px 28px;
             color: white;
             border-radius: var(--radius-xl);
-            border-bottom: 5px solid var(--brand-blue);
-            background: linear-gradient(118deg, #a00923, #be1330 70%, #95112b);
+            background: radial-gradient(ellipse 59% 175% at 96% -35%, #ffffff0f 62%, transparent 62.5%),
+                        radial-gradient(ellipse 48% 170% at 99% -48%, #ffffff0e 68%, transparent 68.5%),
+                        linear-gradient(118deg, #9a0923, #ca1029 65%, #ab0c2b);
             box-shadow: var(--shadow-ambient);
         }
-        #ethiopia-offer .offer-origin { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-        #ethiopia-offer img { width: 36px; height: 24px; object-fit: contain; }
-        #ethiopia-offer h2 { margin-block: 8px; color: white; font-size: clamp(32px, 4.3vw, 58px); line-height: 1.12; text-wrap: balance; }
-        #ethiopia-offer p { color: white; font-size: 16px; }
+        #ethiopia-offer .offer-origin { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; }
+        #ethiopia-offer img { width: 32px; height: 21px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 5px #40061752; }
+        #ethiopia-offer h2 { margin-block: 6px; color: white; font-size: clamp(27px, 3vw, 39px); letter-spacing: -.025em; line-height: 1.16; text-wrap: balance; }
+        #ethiopia-offer p { color: white; font-size: 15px; line-height: 1.5; }
         #ethiopia-offer .transfer-contact { margin: 0; padding: 13px 20px; color: #850d23; background: white; text-align: center; }
         #ethiopia-offer .transfer-contact:hover { background: #fff0f1; }
-        @media (max-width: 700px) {
+        @media (max-width: 860px) {
             #ethiopia-offer { grid-template-columns: minmax(0, 1fr); }
+            #ethiopia-offer .transfer-contact { justify-self: start; }
+        }
+        @media (max-width: 640px) {
+            #ethiopia-offer { margin-top: max(92px, calc(env(safe-area-inset-top) + 78px)); }
+            #ethiopia-offer .transfer-contact { justify-self: stretch; padding: 11px 10px; }
+            .transfer-contact { width: 100%; }
+            .profile-request-copy { min-width: 0; }
         }
         #ethiopia-offer + #local-transfers { margin-top: 16px; }
         #local-transfers {
@@ -691,40 +715,43 @@
             grid-template-columns: minmax(0, 1fr) auto;
             align-items: center;
             gap: clamp(20px, 5vw, 70px);
-            padding: clamp(24px, 4vw, 48px);
-            border-top: 6px solid var(--brand-red);
+            padding: clamp(24px, 3.4vw, 40px) clamp(20px, 4vw, 44px);
             color: white;
-            background: linear-gradient(115deg, #00246D, var(--brand-blue));
+            background: linear-gradient(110deg, #001e5d, #00359e 65%, #0647ae);
         }
         [data-theme="dark"] .transfer-banner { background: linear-gradient(115deg, #151517, #303035); }
         .transfer-banner::before {
             content: "";
             position: absolute;
             z-index: -1;
-            inset-inline-end: -120px;
-            top: -240px;
-            width: 480px;
-            height: 480px;
-            border: 1px solid rgba(255,255,255,.14);
-            border-radius: 50%;
-            box-shadow: 0 0 0 40px rgba(255,255,255,.035), 0 0 0 85px rgba(255,255,255,.025);
+            inset-inline-end: 0;
+            bottom: 0;
+            width: min(57%, 660px);
+            aspect-ratio: 700 / 290;
+            background: url("/waterfront.svg") bottom right / contain no-repeat;
+            opacity: .32;
             pointer-events: none;
         }
-        #transfer-heading { max-width: 17ch; font-size: clamp(35px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+        [dir="rtl"] .transfer-banner::before { transform: scaleX(-1); }
+        #transfer-heading { max-width: 18ch; font-size: clamp(33px, 4.7vw, 60px); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
         [dir="rtl"] #transfer-heading { letter-spacing: 0; line-height: 1.23; }
-        .transfer-intro { max-width: 55ch; margin-top: 12px; color: #FFF; font-size: clamp(14px, 1.4vw, 17px); }
+        .transfer-intro { max-width: min(100%, 53ch); margin-top: 12px; color: #FFF; font-size: clamp(14px, 1.4vw, 17px); }
         .transfer-total {
-            min-width: clamp(180px, 18vw, 240px);
+            min-width: clamp(165px, 17vw, 222px);
+            max-width: 300px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 0 #ffffff24, 0 10px 24px #00000015;
             padding: 10px 20px 15px;
             text-align: center;
             background: rgba(255,255,255,.12);
             border: 1px solid rgba(255,255,255,.32);
             border-radius: 18px;
         }
-        #transfer-number { display: block; font-size: clamp(64px, 7.8vw, 108px); line-height: 1.08; font-weight: 750; font-variant-numeric: tabular-nums; }
+        #transfer-number { display: block; overflow-wrap: anywhere; font-size: clamp(64px, 7.8vw, 108px); line-height: 1.08; font-weight: 750; font-variant-numeric: tabular-nums; }
         #transfer-number.long-total { font-size: clamp(26px, 3.3vw, 50px); overflow-wrap: anywhere; }
         #transfer-total-label { font-size: 15px; font-weight: 650; }
-        .transfer-breakdown { padding: clamp(18px, 3vw, 32px) clamp(18px, 4vw, 48px); }
+        .transfer-breakdown { padding: clamp(18px, 3vw, 32px) clamp(18px, 4vw, 44px); }
         .transfer-breakdown h2 { font-size: clamp(20px, 2.2vw, 27px); color: var(--heading-color); }
         #transfer-list {
             display: grid;
@@ -737,13 +764,13 @@
             padding: 14px 18px;
             background: var(--glass-fill);
             border: 1px solid var(--border-subtle);
-            border-inline-start: 4px solid var(--brand-red);
-            border-radius: 12px;
+            border-inline-start: 3px solid var(--brand-red);
+            border-radius: 18px;
         }
         .transfer-card-head, #transfer-list h3 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         .transfer-card-head { justify-content: space-between; }
         #transfer-list h3 { font-size: 21px; color: var(--heading-color); }
-        #transfer-list img { width: 40px; height: 28px; object-fit: contain; }
+        #transfer-list img { width: 38px; height: 26px; object-fit: contain; border-radius: 4px; }
         #experience-totals:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
         #experience-totals span, .experience-label { display: inline-block; padding: 3px 10px; border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--heading-color); font-weight: 650; }
         .experience-label { background: var(--accent-tint); margin-inline-end: 6px; }
@@ -783,7 +810,15 @@
         .all-roles img + img { margin-inline-start: -17px; }
         #transfer-status:not(:empty) { margin-top: 12px; color: var(--text-muted); }
         .transfer-contact {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.4;
+            font-size: 15px;
+            min-height: 48px;
+            gap: 9px;
+            box-shadow: inset 0 1px 0 #ffffff30, 0 5px 12px #69021616;
             margin-top: 16px;
             padding: 10px 20px;
             border-radius: var(--radius-pill);
@@ -796,7 +831,7 @@
         #candidate-profiles {
             width: min(92%, 1160px);
             margin: 16px auto 0;
-            padding: clamp(20px, 3.5vw, 40px) clamp(18px, 4vw, 48px);
+            padding: clamp(20px, 3.5vw, 40px) clamp(18px, 4vw, 44px);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             background: var(--glass-fill);
@@ -820,6 +855,7 @@
             margin-top: 8px;
             list-style: none;
         }
+        #profile-countries-heading { margin-top: 16px; font-weight: 650; color: var(--text-main); }
         .profile-country {
             display: inline-flex;
             align-items: center;
@@ -835,7 +871,18 @@
         .profile-country img { width: 28px; height: 19px; object-fit: contain; }
         a.profile-country { background: var(--accent-tint); text-underline-offset: 3px; }
         a.profile-country:hover { border-color: currentColor; }
-        .exclusive-profile-link { color: var(--heading-color); font-weight: 700; text-underline-offset: 4px; }
+        .exclusive-profile-link {
+            margin-top: 20px;
+            color: var(--heading-color);
+            background: var(--surface-solid);
+            border: 1px solid var(--border-subtle);
+            border-radius: 99px;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .exclusive-profile-link:hover { border-color: currentColor; }
         .profile-trust {
             display: flex;
             flex-wrap: wrap;
@@ -850,8 +897,12 @@
         @media (max-width: 640px) {
             #local-transfers { margin-top: max(88px, calc(env(safe-area-inset-top) + 74px)); }
             .transfer-banner { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
-            .transfer-total { display: flex; align-items: center; gap: 14px; padding: 6px 14px; text-align: start; }
-            #transfer-number { font-size: 60px; }
+            .transfer-banner::before { width: min(81%, 270px); inset-inline-end: max(-22%, -84px); opacity: .46; }
+            #transfer-total-label { max-width: 13ch; font-size: 14px; line-height: 1.3; }
+            .transfer-total:has(.long-total) { width: 100%; }
+            .transfer-total { width: fit-content; min-width: min(158px, 68%); display: flex; align-items: center; gap: 12px; padding: 6px 12px; text-align: start; }
+            #transfer-number { font-size: 52px; }
+            #transfer-number.long-total { min-width: 0; }
             #transfer-list > li { padding: 12px; }
         }
 
@@ -869,12 +920,12 @@
         }
 
         /* Sri Lankan recruitment partnerships */
-        .exclusive-wrapper { padding: 10px 5% 64px; }
+        .exclusive-wrapper { width: min(92%, 1160px); margin: 0 auto; padding-bottom: 32px; }
         .exclusive-box {
             background: var(--surface-solid);
             border-radius: var(--radius-2xl);
             padding: 48px 36px;
-            max-width: 1120px;
+            max-width: 1160px;
             margin: 0 auto;
             box-shadow: var(--shadow-ambient);
             text-align: center;
@@ -994,8 +1045,8 @@
         .role-card h3 { font-size: 20px; line-height: 1.25; }
         .role-card p { color: var(--text-muted); margin-block: 8px 16px; font-size: 15px; }
         .role-link { margin-top: auto; font-size: 14px; font-weight: 700; color: var(--accent-red); }
-        .role-link::after { content: " →"; }
-        [dir="rtl"] .role-link::after { content: " ←"; }
+        :is(.role-link, .exclusive-profile-link)::after { content: " →"; }
+        [dir="rtl"] :is(.role-link, .exclusive-profile-link)::after { content: " ←"; }
         @media (max-width: 1080px) {
             .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -1034,12 +1085,28 @@
         }
         #business-registration .trust-badge { user-select: all; }
         .trust-link {
+            align-self: start;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
             font-size: 16px;
             color: var(--heading-color);
             font-weight: 700;
             text-decoration: underline;
             text-underline-offset: 4px;
         }
+        .trust-link::after {
+            content: "";
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            background: currentColor;
+            -webkit-mask: var(--icon-up) center / contain no-repeat;
+            mask: var(--icon-up) center / contain no-repeat;
+            transform: rotate(45deg);
+        }
+        [dir="rtl"] .trust-link::after { transform: rotate(-45deg); }
         .trust-card {
             text-align: center;
             display: flex;
@@ -1055,6 +1122,16 @@
             filter: drop-shadow(0 8px 16px rgba(0, 38, 115, 0.14));
         }
         .trust-card p { max-width: 440px; flex-grow: 1; }
+        /* Match all five rows even when a translated heading or link wraps. */
+        @supports (grid-template-rows: subgrid) {
+            .trust-card {
+                display: grid;
+                grid-row: span 5;
+                grid-template-rows: subgrid;
+                row-gap: 0;
+                justify-items: center;
+            }
+        }
 
 
         /* ==========================================================================
@@ -1062,7 +1139,7 @@
            ========================================================================== */
         .steps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 20px;
             max-width: 1180px;
             margin: 0 auto;
@@ -1100,6 +1177,21 @@
             font-weight: 800;
             color: var(--heading-color);
             margin-bottom: 10px;
+        }
+        @media (max-width: 1080px) {
+            .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .steps-grid { grid-template-columns: 1fr; gap: 14px; }
+            .steps-grid .step-card {
+                text-align: start;
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 6px 14px;
+                padding: 20px;
+            }
+            .step-num { grid-row: 1 / 3; margin: 0; width: 34px; height: 34px; font-size: 15px; }
+            .step-card h3 { margin: 0; font-size: 18px; }
         }
         .step-card p {
             font-size: 14.5px;
@@ -1212,6 +1304,16 @@
             transition: transform 0.35s var(--ease-out-expo), background 0.35s ease;
             flex-shrink: 0;
         }
+        .faq-chevron::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            margin-bottom: 4px;
+            transform: rotate(45deg);
+            border-right: 2px solid;
+            border-bottom: 2px solid;
+        }
+        .faq-question:focus-visible { outline-offset: -4px; border-radius: var(--radius-lg); }
         .faq-item.open .faq-chevron {
             transform: rotate(180deg);
             background: #0033A0;
@@ -1237,7 +1339,7 @@
         .contact-section {
             background: var(--surface-solid);
             border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-            padding-bottom: 90px;
+            padding-block: clamp(38px,5vw,70px);
             box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.04);
             border-top: 1px solid var(--border-subtle);
         }
@@ -1253,6 +1355,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            justify-content: space-between;
         }
         .contact-box {
             background: var(--glass-fill);
@@ -1262,18 +1365,21 @@
             box-shadow: var(--glass-shadow);
         }
         .contact-box a {
+            min-height: 64px;
             color: var(--heading-color);
             text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 18px 22px;
-            font-size: 16.5px;
+            padding: 14px 12px;
+            font-size: clamp(14px, 1.4vw, 16px);
             font-weight: 700;
             transition: color 0.3s ease;
             word-break: break-word;
         }
+        .contact-box a[href^="mailto:"] { font-size: clamp(13px, 1.25vw, 16px); direction: ltr; }
+        .contact-box a[href^="mailto:"]::before { --icon-size: 17px; }
         .contact-box:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-lifted);
@@ -1283,7 +1389,7 @@
         .contact-box:hover a { color: #FFFFFF; }
 
         .instagram-btn {
-            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            background: linear-gradient(110deg, #bc4323, #c31549 45%, #92247e);
             color: #FFFFFF !important;
             text-decoration: none;
             display: flex;
@@ -1295,7 +1401,7 @@
             font-weight: 800;
             font-size: 16.5px;
             text-align: center;
-            box-shadow: 0 14px 30px rgba(220, 39, 67, 0.28);
+            box-shadow: 0 8px 18px rgba(180, 39, 67, 0.14);
             transition: var(--transition-smooth);
         }
         .instagram-btn:hover {
@@ -1316,6 +1422,10 @@
             border: 1px solid var(--border-subtle);
         }
         .office-bento h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            --icon-size: 24px;
             font-size: 23px;
             font-weight: 800;
             color: #FFFFFF;
@@ -1329,6 +1439,7 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             font-size: 15px;
         }
+        .hours-row strong { text-align: end; }
         .hours-row:last-of-type { border-bottom: none; }
         .address-block {
             margin-top: 20px;
@@ -1355,6 +1466,11 @@
             box-shadow: var(--shadow-ambient);
             transition: var(--transition-smooth);
         }
+        @media (max-width: 980px) {
+            .office-bento { padding: 24px 18px; }
+            .hours-row { font-size: 14px; }
+            .maps-btn, .instagram-btn { text-align: center; font-size: 15px; padding: 16px 12px; }
+        }
         .maps-btn:hover {
             transform: translateY(-2px) scale(1.01);
             box-shadow: var(--shadow-lifted);
@@ -1371,13 +1487,13 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(115deg, rgba(40,63,84,.90), rgba(11,29,48,.83));
+            background: linear-gradient(115deg, #00205bf0, #002672e0);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             padding: 7px 9px;
             border-radius: var(--radius-pill);
             border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+            box-shadow: inset 0 1px 0 #ffffff26, 0 8px 28px #06132c3d;
         }
         .dock-btn {
             text-decoration: none;
@@ -1394,7 +1510,7 @@
         }
         .dock-btn:hover { transform: scale(1.04); }
         .dock-transfers { display: none; background: var(--brand-red); }
-        .dock-wa { background: linear-gradient(135deg, #22C55E, #15803D); }
+        .dock-wa { background: linear-gradient(135deg, #0c884b, #09703c); }
         .dock-call { background: rgba(255, 255, 255, 0.14); }
         .dock-map { background: rgba(96, 165, 250, 0.22); }
 
@@ -1491,7 +1607,7 @@
         }
 
         @media (max-width: 700px) {
-            .hero { padding: 24px 5% 28px; gap: 24px; }
+            .hero { padding: 20px 4% 24px; gap: 24px; }
             .hero-wordmark { margin-bottom: 16px; }
             .hero p { margin-block: 14px 20px; }
             .hero-cta-group { gap: 9px; }
@@ -1500,8 +1616,9 @@
         @media (max-width: 640px) {
             header { padding: 8px 12px; }
             .nav-logo { width: 96px; }
+            .profile-country { font-size: 13px; }
             .alert-notice { padding: 12px 15px; font-size: 13px; }
-            section { padding: 54px 4%; }
+            section { padding: 32px 4%; }
 
             /* Compact 2x2 Bento Grids on Mobile Phones */
             .metrics-ribbon {
@@ -1534,23 +1651,30 @@
             .faq-question { padding: 18px 18px; font-size: 15.5px; }
             .faq-answer { font-size: 14.5px; }
 
-            /* Centered Native App Dock on Mobile */
             .floating-dock {
                 left: 50%;
                 right: auto;
+                bottom: max(10px, env(safe-area-inset-bottom));
                 transform: translateX(-50%);
-                width: calc(100% - 28px);
-                max-width: 420px;
-                gap: 3px;
-                padding-inline: 4px;
-                justify-content: space-between;
+                display: grid;
+                grid-template-columns: 1.3fr 1.1fr .85fr .85fr;
+                width: min(94%, 440px);
+                border-radius: 23px;
+                gap: 4px;
+                padding: 5px;
             }
             .dock-btn {
-                flex: 1;
+                flex-direction: column;
                 justify-content: center;
-                padding: 11px 4px;
-                font-size: 13px;
+                gap: 4px;
+                border-radius: 18px;
+                padding: 8px 2px;
+                min-height: 53px;
+                font-size: clamp(11px, 3.1vw, 13px);
+                line-height: 1.2;
             }
+            .dock-map, .dock-call { background: transparent; }
+            html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
         }
         @media (max-width: 360px) {
             header { padding-inline: 8px; gap: 5px; }
@@ -1558,7 +1682,23 @@
             .nav-logo { width: 80px; }
             .floating-dock { width: calc(100% - 12px); }
             .header-controls { gap: 4px; }
+            .language-options { gap: 8px; }
+            .language-options button { padding-inline: 10px; }
+            .transfer-contact { font-size: 14px; }
             .toggle-lang { padding-inline: 10px; }
+        }
+        @media (max-width: 760px) {
+            .flags-grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-card { padding: 28px 20px; }
+            .trust-img { margin-bottom: 14px; }
+        }
+        @media (min-width: 641px) and (max-width: 900px) {
+            .transfer-banner::before { opacity: .18; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .transfer-total { animation: text-arrive .5s var(--ease-out-expo) both; }
+            .role-card img { transition: transform .45s var(--ease-out-expo); }
+            .role-card:hover img { transform: scale(1.035); }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -1571,14 +1711,14 @@
         }
     </style>
     <script defer src="/contact-source.js"></script>
-    <link rel="stylesheet" href="/recruitment.css">
+    <link rel="stylesheet" href="/recruitment.css?v=2">
 </head>
 <body>
     <dialog id="language-dialog" dir="ltr" aria-labelledby="language-title" aria-describedby="language-subtitle">
         <form method="dialog" class="language-panel">
             <div class="language-brand">
                 <img src="./logo.png" alt="Al-Nashat Manpower Services">
-                <button class="dialog-close" value="dismiss" aria-label="Close / إغلاق">×</button>
+                <button class="dialog-close" value="dismiss" aria-label="Close / إغلاق"></button>
             </div>
             <h2 id="language-title" lang="en">Choose your language</h2>
             <p id="language-subtitle" lang="ar" dir="rtl">اختر لغتك للمتابعة</p>
@@ -1596,13 +1736,13 @@
         <div class="nav-wrapper">
             <header>
                 <div class="header-brand">
-                    <div class="nav-logo-pill">
+                    <a class="nav-logo-pill" href="#top" onclick="closeMobileDrawer()">
                         <img src="./logo.png" alt="Al-Nashat Logo" class="nav-logo" onerror="this.style.display='none'">
-                    </div>
+                    </a>
                     <nav class="nav-links">
                         <a href="#local-transfers" data-en="Local transfers" data-ar="النقل المحلي">Local transfers</a>
                         <a href="#specializations" data-en="Specializations" data-ar="التخصصات">Specializations</a>
-                        <a href="#process" data-en="How It Works" data-ar="خطوات الاستقدام">How It Works</a>
+                        <a href="#process" data-en="How it works" data-ar="خطوات الاستقدام">How it works</a>
                         <a href="#sourcing" data-en="Countries" data-ar="الدول">Countries</a>
                         <a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
                         <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
@@ -1613,9 +1753,9 @@
                         <span class="status-dot" id="bahrain-status-dot"></span>
                         <span id="bahrain-status-text">Muharraq Office</span>
                     </div>
-                    <button class="icon-btn" onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+                    <button class="icon-btn" onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Dark mode / الوضع الداكن" aria-pressed="false"></button>
                     <button class="toggle-lang" onclick="switchLanguage()" id="lang-toggle-btn">العربية</button>
-                    <button class="mobile-menu-btn" onclick="toggleMobileDrawer()" id="mobile-menu-btn" aria-label="Menu">☰</button>
+                    <button class="mobile-menu-btn" onclick="toggleMobileDrawer()" id="mobile-menu-btn" aria-label="Menu / القائمة" aria-controls="mobile-drawer" aria-expanded="false"></button>
                 </div>
             </header>
 
@@ -1627,12 +1767,13 @@
                 </div>
                 <div class="mobile-drawer-links">
                     <a href="#local-transfers" onclick="closeMobileDrawer()" data-en="Local transfers" data-ar="النقل المحلي">Local transfers</a>
+                    <a href="#candidate-profiles" onclick="closeMobileDrawer()" data-en="Request CVs" data-ar="طلب السير الذاتية">Request CVs</a>
                     <a href="#specializations" onclick="closeMobileDrawer()" data-en="Specializations" data-ar="التخصصات">Specializations</a>
-                    <a href="#process" onclick="closeMobileDrawer()" data-en="How It Works" data-ar="خطوات الاستقدام">How It Works</a>
+                    <a href="#process" onclick="closeMobileDrawer()" data-en="How it works" data-ar="خطوات الاستقدام">How it works</a>
                     <a href="#sourcing" onclick="closeMobileDrawer()" data-en="Countries" data-ar="الدول">Countries</a>
                     <a href="#faq" onclick="closeMobileDrawer()" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
                 </div>
-                <a href="#contact" onclick="closeMobileDrawer()" style="text-decoration:none; background: var(--primary-blue); color:#fff; padding:12px; border-radius:var(--radius-md); text-align:center; font-weight:700; font-size:14px;" data-en="📍 Contact & Office Location" data-ar="📍 تواصل معنا وموقع المكتب">📍 Contact & Office Location</a>
+                <a href="#contact" onclick="closeMobileDrawer()" style="text-decoration:none; background: var(--primary-blue); color:#fff; padding:12px; border-radius:var(--radius-md); text-align:center; font-weight:700; font-size:14px;" data-en="Contact & Office Location" data-ar="تواصل معنا وموقع المكتب">Contact & Office Location</a>
             </div>
         </div>
 
@@ -1891,7 +2032,7 @@
                     <h3 data-en="Officially Licensed Agency" data-ar="وكالة مرخصة رسمياً">Officially Licensed Agency</h3>
                     <p data-en="Al-Nashat is a licensed recruitment agency based in Muharraq, Bahrain." data-ar="النشاط وكالة استقدام مرخصة مقرها المحرق، البحرين.">Al-Nashat is a licensed recruitment agency based in Muharraq, Bahrain.</p>
                     <strong class="trust-badge" dir="ltr">CR 25545-4</strong>
-                    <a class="trust-link" href="https://www.sijilat.bh/" target="_blank" rel="noopener noreferrer" data-en="Check our CR on Sijilat" data-ar="تحقق من سجلنا التجاري عبر بوابة سجلات">Check our CR on Sijilat</a>
+                    <a class="trust-link" href="https://www.sijilat.bh/" target="_blank" rel="noopener noreferrer" data-en="Check our CR on Sijilat" data-ar="تحقق من سجلنا عبر سجلات">Check our CR on Sijilat</a>
                 </div>
                 <div class="card trust-card">
                     <img src="./cross.png" alt="" class="trust-img" onerror="this.style.display='none'">
@@ -1952,7 +2093,7 @@
                 <div class="faq-item open" id="guarantee">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="Do you offer a trial period or a replacement guarantee?" data-ar="هل توفرون فترة تجربة أو ضمان استبدال؟">Do you offer a trial period or a replacement guarantee?</span>
-                        <span class="faq-chevron">▾</span>
+                        <span class="faq-chevron" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer" data-en="In strict compliance with Labor Market Regulatory Authority (LMRA) regulations, informal trials are not permitted. Instead, every placement includes the official 3-month LMRA contract guarantee—providing a replacement guarantee within the first three months if the candidate is not the right fit for your household." data-ar="امتثالاً لأنظمة هيئة تنظيم سوق العمل (LMRA)، لا يُسمح بفترات التجربة غير الرسمية. وبدلاً من ذلك، يشمل كل عقد ضماناً رسمياً لمدة 3 أشهر بموجب عقد هيئة تنظيم سوق العمل، مما يضمن لك حق الاستبدال خلال الأشهر الثلاثة الأولى إذا لم يكن الكادر مناسباً لأسرتك.">
                         In strict compliance with Labor Market Regulatory Authority (LMRA) regulations, informal trials are not permitted. Instead, every placement includes the official 3-month LMRA contract guarantee—providing a replacement guarantee within the first three months if the candidate is not the right fit for your household.
@@ -1963,7 +2104,7 @@
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="Can we speak with the candidate via video call before finalizing our choice?" data-ar="هل يمكننا التحدث مع المرشح عبر مكالمة فيديو قبل اعتماد الاختيار النهائي؟">Can we speak with the candidate via video call before finalizing our choice?</span>
-                        <span class="faq-chevron">▾</span>
+                        <span class="faq-chevron" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer" data-en="Yes, absolutely. We arrange a direct live video call interview so you and your family can speak with the candidate, discuss household expectations, and feel completely confident before finalizing your selection." data-ar="نعم بالتأكيد. نقوم بترتيب مقابلة مرئية مباشرة (مكالمة فيديو) لتتمكن أنت وعائلتك من التحدث مع المرشح ومناقشة متطلبات المنزل والاطمئنان تماماً قبل تأكيد الاختيار النهائي.">
                         Yes, absolutely. We arrange a direct live video call interview so you and your family can speak with the candidate, discuss household expectations, and feel completely confident before finalizing your selection.
@@ -1974,7 +2115,7 @@
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="How long does it take for the worker to arrive, and what is the contract duration?" data-ar="كم تستغرق عملية وصول العمالة، وما هي مدة العقد؟">How long does it take for the worker to arrive, and what is the contract duration?</span>
-                        <span class="faq-chevron">▾</span>
+                        <span class="faq-chevron" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer" data-en="All placements are executed under a standard 2-year LMRA contract. Arrival timelines depend on the candidate's nationality and clearance procedures, typically taking around 3 to 4 weeks." data-ar="يتم إبرام جميع التعاقدات بموجب عقد عمل قياسي ومعتمد لمدة سنتين. وتعتمد مدة الوصول على جنسية الكادر وإجراءات التصاريح، وتستغرق عادةً من ٣ إلى ٤ أسابيع.">
                         All placements are executed under a standard 2-year LMRA contract. Arrival timelines depend on the candidate's nationality and clearance procedures, typically taking around 3 to 4 weeks.
@@ -1985,7 +2126,7 @@
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="What documents are required from the sponsor to begin the process?" data-ar="ما هي المستندات المطلوبة من الكفيل لبدء إجراءات الاستقدام؟">What documents are required from the sponsor to begin the process?</span>
-                        <span class="faq-chevron">▾</span>
+                        <span class="faq-chevron" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer" data-en="To initiate an official LMRA application, a small set of standard sponsor verification documents is required. For client privacy and data protection reasons, we share the exact document checklist privately during your direct WhatsApp or in-office consultation." data-ar="لبدء المعاملة الرسمية لدى هيئة تنظيم سوق العمل، يُطلب عدد محدود من المستندات الأساسية الخاصة بالكفيل. وحرصاً على خصوصية عملائنا وحماية بياناتهم، يتم تزويدكم بقائمة المستندات المطلوبة بشكل خاص ومباشر عبر الواتساب أو عند زيارة مكتبنا.">
                         To initiate an official LMRA application, a small set of standard sponsor verification documents is required. For client privacy and data protection reasons, we share the exact document checklist privately during your direct WhatsApp or in-office consultation.
@@ -1996,7 +2137,7 @@
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="What makes your Sri Lankan domestic recruitment unique?" data-ar="ما الذي يميز استقدام العمالة السريلانكية لديكم؟">What makes your Sri Lankan domestic recruitment unique?</span>
-                        <span class="faq-chevron">▾</span>
+                        <span class="faq-chevron" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer" data-en="Through direct, exclusive agreements with premier partner agencies in Sri Lanka, Al-Nashat provides priority access to carefully vetted house cooks, cleaners, nannies, and caregivers with verified backgrounds." data-ar="من خلال اتفاقياتنا الحصرية والمباشرة مع كبرى الوكالات المعتمدة في سريلانكا، نوفر أولوية الوصول إلى كوادر مدربة وموثوقة من الطباخين، عاملات التنظيف، المربيات، ومقدمي الرعاية.">
                         Through direct, exclusive agreements with premier partner agencies in Sri Lanka, Al-Nashat provides priority access to carefully vetted house cooks, cleaners, nannies, and caregivers with verified backgrounds.
@@ -2007,7 +2148,7 @@
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="What is Al-Nashat’s CR number?" data-ar="ما رقم السجل التجاري لشركة النشاط؟">What is Al-Nashat’s CR number?</span>
-                        <span class="faq-chevron">▾</span>
+                        <span class="faq-chevron" aria-hidden="true"></span>
                     </button>
                     <div class="faq-answer" dir="ltr" data-en="CR 25545-4" data-ar="CR 25545-4">
                         CR 25545-4
@@ -2017,7 +2158,7 @@
         </section>
 
         <!-- Contact, Office Hours & Google Maps Bento Section -->
-        <section id="contact" class="contact-section reveal" style="padding-top: 80px;">
+        <section id="contact" class="contact-section reveal">
             <div class="section-header">
                 <span class="section-eyebrow" data-en="Direct Assistance" data-ar="تواصل مباشر">Direct Assistance</span>
                 <h2 class="section-title" data-en="Visit or call our team" data-ar="تواصل مع فريقنا أو زُر مكتبنا">Visit or call our team</h2>
@@ -2026,26 +2167,26 @@
             <div class="contact-layout">
                 <div class="contact-channels-col">
                     <div class="contact-box">
-                        <a href="tel:+97317001098" data-en="📞 Landline: 1700 1098" data-ar="📞 الهاتف الثابت: 1098 1700">📞 Landline: 1700 1098</a>
+                        <a href="tel:+97317001098" data-en="Landline: 1700 1098" data-ar="الهاتف الثابت: &#x2066;1700 1098&#x2069;">Landline: 1700 1098</a>
                     </div>
                     <div class="contact-box">
-                        <a href="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-en="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-ar="https://wa.me/97333226722?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." data-en="📱 Mobile / WhatsApp 1: 3322 6722" data-ar="📱 واتساب / الجوال 1: 6722 3322">📱 Mobile / WhatsApp 1: 3322 6722</a>
+                        <a href="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-en="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-ar="https://wa.me/97333226722?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." data-en="Mobile / WhatsApp 1: 3322 6722" data-ar="واتساب / الجوال 1: &#x2066;3322 6722&#x2069;">Mobile / WhatsApp 1: 3322 6722</a>
                     </div>
                     <div class="contact-box">
-                        <a href="https://wa.me/97334219006?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-en="https://wa.me/97334219006?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-ar="https://wa.me/97334219006?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." data-en="📱 Mobile / WhatsApp 2: 3421 9006" data-ar="📱 واتساب / الجوال 2: 9006 3421">📱 Mobile / WhatsApp 2: 3421 9006</a>
+                        <a href="https://wa.me/97334219006?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-en="https://wa.me/97334219006?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-ar="https://wa.me/97334219006?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." data-en="Mobile / WhatsApp 2: 3421 9006" data-ar="واتساب / الجوال 2: &#x2066;3421 9006&#x2069;">Mobile / WhatsApp 2: 3421 9006</a>
                     </div>
                     <div class="contact-box">
-                        <a href="mailto:alnashatmanpowerofficial@gmail.com">✉️ alnashatmanpowerofficial@gmail.com</a>
+                        <a href="mailto:alnashatmanpowerofficial@gmail.com">alnashatmanpowerofficial@gmail.com</a>
                     </div>
-                    <a href="https://www.instagram.com/alnashatmanpowers?cplk=MXh2ZnFld3hrcnBtcA==" target="_blank" rel="noopener noreferrer" class="instagram-btn" data-en="📸 Follow @alnashatmanpowers on Instagram" data-ar="📸 تابعونا على إنستغرام @alnashatmanpowers">
-                        📸 Follow @alnashatmanpowers on Instagram
+                    <a href="https://www.instagram.com/alnashatmanpowers?cplk=MXh2ZnFld3hrcnBtcA==" target="_blank" rel="noopener noreferrer" class="instagram-btn" data-en="Follow @alnashatmanpowers on Instagram" data-ar="تابعونا على إنستغرام &#x2066;@alnashatmanpowers&#x2069;">
+                        Follow @alnashatmanpowers on Instagram
                     </a>
                 </div>
 
                 <!-- Muharraq Office Hours & Google Maps Pin Card -->
                 <div class="office-bento">
                     <div>
-                        <h3 data-en="📍 Muharraq Headquarters" data-ar="📍 المقر الرئيسي — المحرق">📍 Muharraq Headquarters</h3>
+                        <h3 data-en="Muharraq Headquarters" data-ar="المقر الرئيسي — المحرق">Muharraq Headquarters</h3>
                         <div class="hours-row">
                             <span data-en="Saturday – Thursday" data-ar="السبت – الخميس">Saturday – Thursday</span>
                             <strong data-en="9:00 AM – 9:00 PM" data-ar="٩:٠٠ صباحاً – ٩:٠٠ مساءً">9:00 AM – 9:00 PM</strong>
@@ -2062,8 +2203,8 @@
                         <span dir="ltr" style="color: #FCD34D; font-weight: 700;">CR 25545-4</span>
                     </div>
 
-                    <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" class="maps-btn" data-en="🗺️ Open Location in Google Maps" data-ar="🗺️ افتح الموقع في خرائط جوجل">
-                        🗺️ Open Location in Google Maps
+                    <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" class="maps-btn" data-en="Open Location in Google Maps" data-ar="افتح الموقع في خرائط جوجل">
+                        Open Location in Google Maps
                     </a>
                 </div>
             </div>
@@ -2071,6 +2212,7 @@
 
         <!-- Institutional Declarations Footer -->
         <footer>
+            <a class="to-top" href="#top" data-en="Back to top" data-ar="العودة للأعلى">Back to top</a>
             <p data-en="Al-Nashat Manpower Services" data-ar="شركة النشاط للقوى العاملة">Al-Nashat Manpower Services</p>
             <p data-en="Office No. 173P, Road No. 3, Block No. 212" data-ar="مكتب رقم 173P، طريق رقم 3، مجمع رقم 212">Office No. 173P, Road No. 3, Block No. 212</p>
             <p data-en="Muharraq, Kingdom of Bahrain" data-ar="المحرق، مملكة البحرين">Muharraq, Kingdom of Bahrain</p>
@@ -2084,9 +2226,9 @@
         <!-- Floating Native-Style Action Dock (WhatsApp + Call + Maps) -->
         <div class="floating-dock">
             <a href="#local-transfers" class="dock-btn dock-transfers" data-en="Local transfers" data-ar="النقل المحلي">Local transfers</a>
-            <a href="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-en="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-ar="https://wa.me/97333226722?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." class="dock-btn dock-wa" data-en="💬 WhatsApp" data-ar="💬 واتساب">💬 WhatsApp</a>
-            <a href="tel:+97317001098" class="dock-btn dock-call" data-en="📞 Call" data-ar="📞 اتصال">📞 Call</a>
-            <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" class="dock-btn dock-map" data-en="📍 Map" data-ar="📍 الموقع">📍 Map</a>
+            <a href="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-en="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20I%E2%80%99d%20like%20to%20know%20more%20about%20your%20services." data-href-ar="https://wa.me/97333226722?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." class="dock-btn dock-wa" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+            <a href="tel:+97317001098" class="dock-btn dock-call" data-en="Call" data-ar="اتصال">Call</a>
+            <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" class="dock-btn dock-map" data-en="Map" data-ar="الموقع">Map</a>
         </div>
 
     </main>
@@ -2126,7 +2268,7 @@
         function setTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
             const btn = document.getElementById('theme-toggle-btn');
-            if (btn) btn.innerText = theme === 'dark' ? '☀️' : '🌙';
+            if (btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
             try { localStorage.setItem('alnashat_theme', theme); } catch (e) {}
         }
 
@@ -2139,15 +2281,25 @@
             const drawer = document.getElementById('mobile-drawer');
             const btn = document.getElementById('mobile-menu-btn');
             const isOpen = drawer.classList.toggle('open');
-            btn.innerText = isOpen ? '✕' : '☰';
+            btn.setAttribute('aria-expanded', String(isOpen));
         }
 
         function closeMobileDrawer() {
             const drawer = document.getElementById('mobile-drawer');
             const btn = document.getElementById('mobile-menu-btn');
             drawer.classList.remove('open');
-            if (btn) btn.innerText = '☰';
+            btn.setAttribute('aria-expanded', 'false');
         }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.getElementById('mobile-drawer').classList.contains('open')) {
+                closeMobileDrawer();
+                document.getElementById('mobile-menu-btn').focus();
+            }
+        });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.nav-wrapper')) closeMobileDrawer();
+        });
 
         function initLanguages() {
             let savedLanguage;
@@ -2162,6 +2314,8 @@
             if (typeof languageDialog.showModal !== 'function') return;
 
             let choosing = false;
+            let restoreKeyboardFocus = true;
+            languageDialog.addEventListener('pointerdown', () => { restoreKeyboardFocus = false; });
             languageDialog.addEventListener('submit', async event => {
                 const button = event.submitter;
                 if (!button || !['en', 'ar'].includes(button.value) || !button.animate ||
@@ -2184,7 +2338,7 @@
                 if (choice === 'en' || choice === 'ar') {
                     changeLanguage(choice);
                 }
-                document.getElementById('lang-toggle-btn').focus({ preventScroll: true });
+                if (restoreKeyboardFocus) document.getElementById('lang-toggle-btn').focus({ preventScroll: true });
             }, { once: true });
             languageDialog.showModal();
         }
@@ -2477,6 +2631,13 @@
             } catch (e) {}
         }
 
+        function setFaqState(item, open) {
+            item.classList.toggle('open', open);
+            item.querySelector('button').setAttribute('aria-expanded', String(open));
+            item.querySelector('.faq-answer').setAttribute('aria-hidden', String(!open));
+        }
+        document.querySelectorAll('.faq-item').forEach(item => setFaqState(item, item.classList.contains('open')));
+
         // A visitor may have closed the guarantee answer before following the link.
         document.querySelector('.recruitment-links a[href="#guarantee"]').addEventListener('click', () => {
             const item = document.getElementById('guarantee');
@@ -2486,8 +2647,20 @@
         function toggleFaq(btn) {
             const item = btn.closest('.faq-item');
             const wasOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-            if (!wasOpen) item.classList.add('open');
+            document.querySelectorAll('.faq-item').forEach(el => setFaqState(el, el === item && !wasOpen));
+        }
+
+        // Highlight the section that has reached the reading area below the fixed header.
+        if ('IntersectionObserver' in window) {
+            const nav = new Map(Array.from(document.querySelectorAll('.nav-links a'), link => [link.hash.slice(1), link]));
+            const tracking = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const link = nav.get(entry.target.id);
+                    if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                });
+            }, { rootMargin: '-24% 0px -75% 0px' });
+            nav.forEach((link, id) => tracking.observe(document.getElementById(id)));
         }
 
         function initScrollObserver() {

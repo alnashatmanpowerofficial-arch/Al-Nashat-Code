@@ -25,7 +25,9 @@
 
 * { margin: 0; box-sizing: border-box; }
 body {
-    background: radial-gradient(ellipse 80% 600px at 5% 8%, var(--accent), transparent), var(--surface);
+    background: radial-gradient(ellipse 80% 660px at 5% 8%, var(--accent), transparent),
+                radial-gradient(ellipse 60% 500px at 100% 70%, #cc163409, transparent), var(--surface);
+    -webkit-font-smoothing: antialiased;
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--ink);
 }
@@ -52,7 +54,7 @@ header, .intro, .related a {
     box-shadow: var(--shadow);
 }
 header {
-    margin-top: 16px;
+    margin-top: 14px;
     display: flex;
     align-items: center;
     border-radius: 24px;
@@ -63,7 +65,7 @@ header {
 .logo img { display: block; width: clamp(88px, 16vw, 120px); height: auto; aspect-ratio: 612 / 220; object-fit: cover; object-position: center 43%; }
 nav { display: flex; align-items: center; gap: 24px; margin-inline-end: 20px; font-size: 15px; }
 nav a:first-child { color: white; background: var(--red); padding: 7px 16px; border-radius: 32px; }
-#theme { padding-inline: 10px; }
+#theme { display: grid; place-items: center; }
 .back { display: inline-flex; gap: 9px; margin-block: 24px 16px; font-size: 15px; }
 .back::before { content: "←"; }
 [dir="rtl"] .back::before { content: "→"; }
@@ -80,35 +82,74 @@ h1 { font-size: clamp(36px, 4.1vw, 58px); letter-spacing: -.04em; line-height: 1
     justify-content: center;
     align-items: center;
     border-radius: 32px;
-    padding: 12px 22px;
+    padding: 12px 20px;
+    min-height: 48px;
+    line-height: 1.4;
+    text-align: center;
+    gap: 8px;
     background: var(--accent);
     transition: transform .2s ease;
 }
-.actions .whatsapp { background: var(--red); color: white; }
+.actions .whatsapp { background: var(--red); color: white; box-shadow: inset 0 1px 0 #ffffff30, 0 5px 12px #69021616; }
 .actions a:hover { transform: translateY(-2px); text-decoration: none; box-shadow: var(--shadow); }
 .guide, .related { margin-top: clamp(40px, 5vw, 70px); }
 h2 { font-size: clamp(25px, 3.2vw, 36px); letter-spacing: -.025em; margin-bottom: 28px; }
-.topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; }
+.topics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3%; }
+.topics h3 { display: flex; gap: 10px; align-items: center; }
+.topics h3::before {
+    content: "";
+    flex: 0 0 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 4px #cd102812;
+    margin-inline: 4px;
+}
 .topics > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 9%; }
 .topics p { margin-top: 8px; color: var(--muted); }
 h3 { font-size: 20px; }
 aside {
     margin-top: 36px;
-    background: var(--accent);
-    border-inline-start: 5px solid var(--red);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--red);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 20px;
     border-radius: 0 20px 20px 0;
     padding: 24px 30px;
 }
 [dir="rtl"] aside { border-radius: 20px 0 0 20px; }
+aside::before {
+    content: "“";
+    grid-row: 1 / 3;
+    color: var(--blue);
+    font: 700 76px/1 Georgia, serif;
+    height: 44px;
+    opacity: .5;
+}
 aside h3 { font-size: 15px; }
-aside p { margin-top: 5px; font-size: clamp(18px, 1.9vw, 22px); font-weight: 500; }
+aside p { text-wrap: pretty; margin-top: 5px; font-size: clamp(18px, 1.9vw, 22px); font-weight: 500; }
 .related > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .related a { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; }
 .related img { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; }
 .related span { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
-.related span::after { content: "→"; }
+.related span::after {
+    content: "→";
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    font-size: 20px;
+    flex: 0 0 32px;
+    height: 32px;
+    margin-inline-start: 8px;
+}
+.related a:is(:hover, :focus-visible) span::after { background: var(--red); color: white; }
 [dir="rtl"] .related span::after { content: "←"; }
-.more { display: flex; justify-content: center; gap: 12px 30px; flex-wrap: wrap; margin-block: 44px; }
+.more { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-block: 44px; }
+.more a { border-radius: 30px; padding: 9px 16px; background: var(--glass); border: 1px solid var(--line); }
+.more a:hover { background: var(--accent); }
 footer { background: #002673; padding: 44px 6%; text-align: center; color: white; }
 [data-theme="dark"] footer { background: var(--glass); }
 footer p { font-size: 15px; margin-bottom: 8px; opacity: .9; }
@@ -137,19 +178,24 @@ footer p { font-size: 15px; margin-bottom: 8px; opacity: .9; }
     .photo { display: block; height: auto; aspect-ratio: 1.8; max-height: 340px; }
     .overview { padding: 24px 20px; }
     .overview p { margin-block: 14px 20px; }
-    .actions a { font-size: 15px; padding-inline: 12px; flex: 1 0 auto; }
+    .actions a { font-size: 15px; padding-inline: 12px; flex: 1 1 auto; --icon-size: 18px; }
     .topics { grid-template-columns: 1fr; gap: 20px; }
     .topics > div + div { border: 0; padding: 0; }
-    aside { padding: 20px; margin-top: 24px; }
+    aside { padding: 18px; margin-top: 24px; column-gap: 10px; }
+    aside::before { font-size: 46px; }
     .related > div { grid-template-columns: 1fr; gap: 12px; }
     .related a { flex-direction: row; align-items: center; }
     .related img { width: 32%; aspect-ratio: 1.5; }
-    .related span { flex: 1; }
-    .related span { padding: 12px; font-size: 15px; }
+    .related span { flex: 1; padding: 12px; font-size: 15px; }
     .more { font-size: 15px; margin-block: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
     .intro { animation: arrive .45s ease-out; }
+    .related a, .related img, .related span::after { transition: transform .35s ease, background .25s, color .25s; }
+    .related a:is(:hover, :focus-visible) { transform: translateY(-4px); text-decoration: none; }
+    .related a:is(:hover, :focus-visible) img { transform: scale(1.04); }
+    ::view-transition-new(root) { animation: arrive .3s ease-out; }
     @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
 }
 @media (prefers-reduced-motion: reduce) {
