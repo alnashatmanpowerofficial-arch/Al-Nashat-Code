@@ -1043,8 +1043,10 @@
             color: var(--heading-color);
         }
         .registration-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; margin-block: 8px; }
-        #registration-number { font-size: 24px; letter-spacing: .03em; user-select: all; }
-        #copy-registration { border: 1px solid var(--border-subtle); border-radius: 24px; background: var(--surface-solid); color: inherit; padding: 9px 15px; font: inherit; font-weight: 700; cursor: pointer; }
+        #registration-number { font-size: 24px; letter-spacing: .03em; }
+        .registration-row + .registration-row { flex-direction: column; padding-block: 12px; border-top: 1px solid var(--border-subtle); }
+        .registration-row strong { user-select: all; }
+        .registration-row button { border: 1px solid var(--border-subtle); border-radius: 24px; background: var(--surface-solid); color: inherit; padding: 9px 15px; font: inherit; font-weight: 700; cursor: pointer; }
         .registration a { color: inherit; font-weight: 650; text-underline-offset: 3px; }
         .registration small { display: block; margin-top: 6px; color: var(--text-muted); }
 
@@ -1884,10 +1886,18 @@
                         <strong data-en="Commercial registration (CR)" data-ar="رقم السجل التجاري">Commercial registration (CR)</strong>
                         <div class="registration-row">
                             <strong id="registration-number" dir="ltr">25545-4</strong>
-                            <button type="button" id="copy-registration" data-en="Copy number" data-ar="نسخ الرقم" aria-live="polite">Copy number</button>
+                            <button type="button" id="copy-registration" data-copy="registration-number" data-en="Copy number" data-ar="نسخ الرقم" aria-live="polite">Copy number</button>
+                        </div>
+                        <div class="registration-row">
+                            <strong id="registration-english" lang="en" dir="ltr">Al-Nashat Manpower Services</strong>
+                            <button type="button" data-copy="registration-english" data-en="Copy English name" data-ar="نسخ الاسم بالإنجليزية" aria-live="polite">Copy English name</button>
+                        </div>
+                        <div class="registration-row">
+                            <strong id="registration-arabic" lang="ar" dir="rtl">شركة النشاط للقوى العاملة</strong>
+                            <button type="button" data-copy="registration-arabic" data-en="Copy Arabic name" data-ar="نسخ الاسم بالعربية" aria-live="polite">Copy Arabic name</button>
                         </div>
                         <a href="https://www.sijilat.bh/" target="_blank" rel="noopener noreferrer" data-en="Open Bahrain’s Sijilat portal" data-ar="افتح بوابة سجلات البحرين">Open Bahrain’s Sijilat portal</a>
-                        <small data-en="Search for Al-Nashat using the CR number above." data-ar="ابحث عن شركة النشاط باستخدام رقم السجل التجاري أعلاه.">Search for Al-Nashat using the CR number above.</small>
+                        <small data-en="Paste the CR number or either name into the commercial registration search." data-ar="الصق رقم السجل أو أحد الاسمين في خانة البحث عن السجلات التجارية.">Paste the CR number or either name into the commercial registration search.</small>
                     </div>
                     <p data-en="Visit our Muharraq office to review the LMRA contract and replacement terms before signing." data-ar="تفضّل بزيارة مكتبنا في المحرق لمراجعة عقد هيئة تنظيم سوق العمل وشروط الاستبدال قبل التوقيع.">Visit our Muharraq office to review the LMRA contract and replacement terms before signing.</p>
                 </div>
@@ -2484,22 +2494,26 @@
             if (!item.classList.contains('open')) toggleFaq(item.querySelector('button'));
         });
 
-        const copyRegistration = document.getElementById('copy-registration');
+        const copyButtons = document.querySelectorAll('.registration button[data-copy]');
         let copyTimer;
-        copyRegistration.addEventListener('click', async () => {
-            const number = document.getElementById('registration-number');
-            try {
-                await navigator.clipboard.writeText(number.textContent);
-                copyRegistration.textContent = currentLang === 'ar' ? 'تم النسخ' : 'Copied';
-            } catch {
-                const selection = window.getSelection();
-                selection.selectAllChildren(number);
-                copyRegistration.textContent = currentLang === 'ar' ? 'انسخ الرقم المحدد' : 'Copy selected text';
-            }
-            clearTimeout(copyTimer);
-            copyTimer = setTimeout(() => {
-                copyRegistration.textContent = copyRegistration.dataset[currentLang];
-            }, 2500);
+        function resetCopyButtons() {
+            copyButtons.forEach(button => { button.textContent = button.dataset[currentLang]; });
+        }
+
+        copyButtons.forEach(button => {
+            button.addEventListener('click', async () => {
+                const value = document.getElementById(button.dataset.copy);
+                clearTimeout(copyTimer);
+                resetCopyButtons();
+                try {
+                    await navigator.clipboard.writeText(value.textContent);
+                    button.textContent = currentLang === 'ar' ? 'تم النسخ' : 'Copied';
+                } catch {
+                    window.getSelection().selectAllChildren(value);
+                    button.textContent = currentLang === 'ar' ? 'انسخ النص المحدد' : 'Copy selected text';
+                }
+                copyTimer = setTimeout(resetCopyButtons, 2500);
+            });
         });
 
         function toggleFaq(btn) {
