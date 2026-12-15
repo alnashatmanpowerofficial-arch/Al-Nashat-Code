@@ -45,3 +45,5 @@
     .recruitment-links a { padding: 12px 0; }
     .recruitment-links a + a { border-inline-start: 0; border-top: 1px solid var(--border-subtle, var(--line)); }
 }
+
+footer .cr-number a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }

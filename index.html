@@ -1034,6 +1034,19 @@
             filter: drop-shadow(0 8px 16px rgba(0, 38, 115, 0.14));
         }
         .trust-card p { max-width: 440px; }
+        .registration {
+            margin-block: 14px;
+            width: min(100%, 420px);
+            background: var(--accent-tint);
+            padding: 16px;
+            border-radius: 16px;
+            color: var(--heading-color);
+        }
+        .registration-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; margin-block: 8px; }
+        #registration-number { font-size: 24px; letter-spacing: .03em; user-select: all; }
+        #copy-registration { border: 1px solid var(--border-subtle); border-radius: 24px; background: var(--surface-solid); color: inherit; padding: 9px 15px; font: inherit; font-weight: 700; cursor: pointer; }
+        .registration a { color: inherit; font-weight: 650; text-underline-offset: 3px; }
+        .registration small { display: block; margin-top: 6px; color: var(--text-muted); }
 
         /* ==========================================================================
            4-STEP PLACEMENT JOURNEY TIMELINE
@@ -1867,7 +1880,16 @@
                 <div class="card trust-card">
                     <img src="./checkmark.png" alt="Officially Licensed" class="trust-img" onerror="this.style.display='none'">
                     <h3 data-en="Officially Licensed Agency" data-ar="وكالة مرخصة رسمياً">Officially Licensed Agency</h3>
-                    <p data-en="Al-Nashat Manpower Services is a licensed recruitment agency in Muharraq, Bahrain (CR 25545-4). Visit Office 173P, Road 3, Block 212 to review the LMRA contract and replacement terms with our team before signing." data-ar="شركة النشاط للقوى العاملة وكالة استقدام مرخصة في المحرق، البحرين (سجل تجاري &#x2066;25545-4&#x2069;). تفضّل بزيارة مكتبنا رقم 173P، طريق 3، مجمع 212 لمراجعة عقد هيئة تنظيم سوق العمل وشروط الاستبدال مع فريقنا قبل التوقيع.">Al-Nashat Manpower Services is a licensed recruitment agency in Muharraq, Bahrain (CR 25545-4). Visit Office 173P, Road 3, Block 212 to review the LMRA contract and replacement terms with our team before signing.</p>
+                    <div class="registration" id="business-registration">
+                        <strong data-en="Commercial registration (CR)" data-ar="رقم السجل التجاري">Commercial registration (CR)</strong>
+                        <div class="registration-row">
+                            <strong id="registration-number" dir="ltr">25545-4</strong>
+                            <button type="button" id="copy-registration" data-en="Copy number" data-ar="نسخ الرقم" aria-live="polite">Copy number</button>
+                        </div>
+                        <a href="https://www.sijilat.bh/" target="_blank" rel="noopener noreferrer" data-en="Open Bahrain’s Sijilat portal" data-ar="افتح بوابة سجلات البحرين">Open Bahrain’s Sijilat portal</a>
+                        <small data-en="Search for Al-Nashat using the CR number above." data-ar="ابحث عن شركة النشاط باستخدام رقم السجل التجاري أعلاه.">Search for Al-Nashat using the CR number above.</small>
+                    </div>
+                    <p data-en="Visit our Muharraq office to review the LMRA contract and replacement terms before signing." data-ar="تفضّل بزيارة مكتبنا في المحرق لمراجعة عقد هيئة تنظيم سوق العمل وشروط الاستبدال قبل التوقيع.">Visit our Muharraq office to review the LMRA contract and replacement terms before signing.</p>
                 </div>
                 <div class="card trust-card">
                     <img src="./cross.png" alt="Medical Cross" class="trust-img" onerror="this.style.display='none'">
@@ -2053,7 +2075,7 @@
             <p data-en="Al-Nashat Manpower Services" data-ar="شركة النشاط للقوى العاملة">Al-Nashat Manpower Services</p>
             <p data-en="Office No. 173P, Road No. 3, Block No. 212" data-ar="مكتب رقم 173P، طريق رقم 3، مجمع رقم 212">Office No. 173P, Road No. 3, Block No. 212</p>
             <p data-en="Muharraq, Kingdom of Bahrain" data-ar="المحرق، مملكة البحرين">Muharraq, Kingdom of Bahrain</p>
-            <p class="cr-number">CR: 25545-4</p>
+            <p class="cr-number"><a href="/#business-registration" dir="ltr">CR: 25545-4</a></p>
             <div class="design-credit">
                 <span data-en="Designed by" data-ar="تصميم الموقع">Designed by</span>
                 <strong dir="ltr">Muhab MNA</strong>
@@ -2460,6 +2482,24 @@
         document.querySelector('.recruitment-links a[href="#guarantee"]').addEventListener('click', () => {
             const item = document.getElementById('guarantee');
             if (!item.classList.contains('open')) toggleFaq(item.querySelector('button'));
+        });
+
+        const copyRegistration = document.getElementById('copy-registration');
+        let copyTimer;
+        copyRegistration.addEventListener('click', async () => {
+            const number = document.getElementById('registration-number');
+            try {
+                await navigator.clipboard.writeText(number.textContent);
+                copyRegistration.textContent = currentLang === 'ar' ? 'تم النسخ' : 'Copied';
+            } catch {
+                const selection = window.getSelection();
+                selection.selectAllChildren(number);
+                copyRegistration.textContent = currentLang === 'ar' ? 'انسخ الرقم المحدد' : 'Copy selected text';
+            }
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                copyRegistration.textContent = copyRegistration.dataset[currentLang];
+            }, 2500);
         });
 
         function toggleFaq(btn) {
