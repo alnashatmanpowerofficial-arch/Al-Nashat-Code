@@ -6,13 +6,14 @@ gtag('config', 'AW-18627865051');
 const root = document.documentElement;
 const languageButton = document.getElementById('language');
 const themeButton = document.getElementById('theme');
-const contact = document.querySelector('.whatsapp');
+const contacts = document.querySelectorAll('.whatsapp');
+const contact = contacts[0];
 const photo = document.querySelector('.photo');
 const englishMessage = contact.href;
 const englishAlt = photo.alt;
 
 // Keep a transfer inquiry distinct from a general request for a CV.
-const fromTransfers = location.hash === '#local-transfer';
+const fromTransfers = location.hash === '#local-transfer' && Boolean(document.querySelector('.intro'));
 if (fromTransfers) {
     const back = document.querySelector('.back');
     back.href = '/#local-transfers';
@@ -23,7 +24,7 @@ if (fromTransfers) {
     contact.querySelector('span').dataset.ar = 'استفسر عن النقل عبر واتساب';
 }
 
-contact.addEventListener('click', event => {
+function trackContact(event) {
     if (event.defaultPrevented) return;
     gtag('event', 'conversion', {
         send_to: 'AW-18627865051/VKh7CI-I0ckdENvTurJF',
@@ -31,7 +32,8 @@ contact.addEventListener('click', event => {
         currency: 'USD',
         transport_type: 'beacon'
     });
-});
+}
+contacts.forEach(link => link.addEventListener('click', trackContact));
 
 function setLanguage(language) {
     const arabic = language === 'ar';
@@ -51,7 +53,8 @@ function setLanguage(language) {
         url.search = '?text=' + encodeURIComponent(message);
         contact.href = url.href;
     } else {
-        contact.href = arabic ? contact.dataset.hrefAr : englishMessage;
+        // Repeated actions on a page open the same draft.
+        contacts.forEach(link => { link.href = arabic ? link.dataset.hrefAr : englishMessage; });
     }
     photo.alt = arabic ? photo.dataset.altAr : englishAlt;
     try { localStorage.setItem('alnashat_language', root.lang); } catch {}
