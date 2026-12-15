@@ -1205,7 +1205,7 @@
             line-height: 1.65;
         }
         .faq-item.open .faq-answer {
-            max-height: 320px;
+            max-height: 44em;
             padding: 0 24px 22px;
         }
 
@@ -1549,6 +1549,7 @@
         }
     </style>
     <script defer src="/contact-source.js"></script>
+    <link rel="stylesheet" href="/recruitment.css">
 </head>
 <body>
     <dialog id="language-dialog" dir="ltr" aria-labelledby="language-title" aria-describedby="language-subtitle">
@@ -1651,6 +1652,21 @@
             </div>
         </section>
 
+        <div class="recruitment-links">
+            <a href="#licensing">
+                <span data-en="Licensed in Bahrain" data-ar="وكالة مرخصة في البحرين">Licensed in Bahrain</span>
+                <small data-en="Muharraq · CR 25545-4" data-ar="المحرق · سجل تجاري &#x2066;25545-4&#x2069;">Muharraq · CR 25545-4</small>
+            </a>
+            <a href="#guarantee">
+                <span data-en="3-month replacement guarantee" data-ar="ضمان استبدال لمدة ٣ أشهر">3-month replacement guarantee</span>
+                <small data-en="See what the contract covers" data-ar="تعرّف على ما يشمله العقد">See what the contract covers</small>
+            </a>
+            <a href="#process">
+                <span data-en="Meet candidates by video" data-ar="قابل المرشحين عبر الفيديو">Meet candidates by video</span>
+                <small data-en="See the four recruitment steps" data-ar="اطّلع على خطوات الاستقدام الأربع">See the four recruitment steps</small>
+            </a>
+        </div>
+
         <section id="candidate-profiles" aria-labelledby="profiles-heading">
             <div class="profile-request">
                 <div class="profile-request-copy">
@@ -1687,7 +1703,7 @@
                 <a class="transfer-contact" href="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20Could%20you%20send%20me%20the%20available%20CVs%20with%20details%20about%20nationalities%20and%20skills%3F" data-href-en="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20Could%20you%20send%20me%20the%20available%20CVs%20with%20details%20about%20nationalities%20and%20skills%3F" data-href-ar="https://wa.me/97333226722?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%85%D8%B9%20%D8%AA%D9%88%D8%B6%D9%8A%D8%AD%20%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA%D8%9F" data-en="Request CVs on WhatsApp" data-ar="اطلب السير الذاتية عبر واتساب">Request CVs on WhatsApp</a>
             </div>
             <div class="profile-trust">
-                <span data-en="LMRA licensed · CR 25545-4" data-ar="مرخصون من هيئة تنظيم سوق العمل · سجل تجاري 25545-4">LMRA licensed · CR 25545-4</span>
+                <span data-en="LMRA licensed · CR 25545-4" data-ar="مرخصون من هيئة تنظيم سوق العمل · سجل تجاري &#x2066;25545-4&#x2069;">LMRA licensed · CR 25545-4</span>
                 <a href="#contact" data-en="Visit our Muharraq office" data-ar="زُر مكتبنا في المحرق">Visit our Muharraq office</a>
                 <a href="https://maps.app.goo.gl/iyCwPatQzJNTRLjc6?g_st=ic" target="_blank" rel="noopener noreferrer" data-en="Find our reviews on Google Maps" data-ar="اطّلع على تقييماتنا في خرائط Google">Find our reviews on Google Maps</a>
             </div>
@@ -1842,7 +1858,7 @@
         </section>
 
         <!-- Compliance & Medical Trust -->
-        <section class="reveal">
+        <section id="licensing" class="reveal">
             <div class="section-header">
                 <span class="section-eyebrow" data-en="Regulatory & Health Assurance" data-ar="الضمان القانوني والصحي">Regulatory & Health Assurance</span>
                 <h2 class="section-title" data-en="Our Commitment to Safety & Law" data-ar="التزامنا بالسلامة والقانون">Our Commitment to Safety & Law</h2>
@@ -1851,9 +1867,7 @@
                 <div class="card trust-card">
                     <img src="./checkmark.png" alt="Officially Licensed" class="trust-img" onerror="this.style.display='none'">
                     <h3 data-en="Officially Licensed Agency" data-ar="وكالة مرخصة رسمياً">Officially Licensed Agency</h3>
-                    <p data-en="Al-Nashat Manpower Services is a fully licensed manpower agency operating out of Muharraq, Kingdom of Bahrain. We operate in strict compliance with the Labor Market Regulatory Authority (LMRA) and local deployment regulations, ensuring complete legal security for both Bahraini employers and international resources." data-ar="شركة النشاط للقوى العاملة هي وكالة مرخصة رسمياً تعمل من المحرق، مملكة البحرين. نحن نعمل بامتثال تام مع هيئة تنظيم سوق العمل (LMRA) ولوائح الاستقدام المحلية، مما يضمن الأمان القانوني الكامل لكل من أصحاب العمل في البحرين والموارد البشرية الدولية.">
-                        Al-Nashat Manpower Services is a fully licensed manpower agency operating out of Muharraq, Kingdom of Bahrain. We operate in strict compliance with the Labor Market Regulatory Authority (LMRA) and local deployment regulations, ensuring complete legal security for both Bahraini employers and international resources.
-                    </p>
+                    <p data-en="Al-Nashat Manpower Services is a licensed recruitment agency in Muharraq, Bahrain (CR 25545-4). Visit Office 173P, Road 3, Block 212 to review the LMRA contract and replacement terms with our team before signing." data-ar="شركة النشاط للقوى العاملة وكالة استقدام مرخصة في المحرق، البحرين (سجل تجاري &#x2066;25545-4&#x2069;). تفضّل بزيارة مكتبنا رقم 173P، طريق 3، مجمع 212 لمراجعة عقد هيئة تنظيم سوق العمل وشروط الاستبدال مع فريقنا قبل التوقيع.">Al-Nashat Manpower Services is a licensed recruitment agency in Muharraq, Bahrain (CR 25545-4). Visit Office 173P, Road 3, Block 212 to review the LMRA contract and replacement terms with our team before signing.</p>
                 </div>
                 <div class="card trust-card">
                     <img src="./cross.png" alt="Medical Cross" class="trust-img" onerror="this.style.display='none'">
@@ -1914,7 +1928,7 @@
 
             <div class="faq-container">
                 <!-- FAQ 1: Guarantee & Trial Rules -->
-                <div class="faq-item open">
+                <div class="faq-item open" id="guarantee">
                     <button class="faq-question" onclick="toggleFaq(this)">
                         <span data-en="Do you offer a trial period or a replacement guarantee?" data-ar="هل توفرون فترة تجربة أو ضمان استبدال؟">Do you offer a trial period or a replacement guarantee?</span>
                         <span class="faq-chevron">▾</span>
@@ -2441,6 +2455,12 @@
                 });
             } catch (e) {}
         }
+
+        // A visitor may have closed the guarantee answer before following the link.
+        document.querySelector('.recruitment-links a[href="#guarantee"]').addEventListener('click', () => {
+            const item = document.getElementById('guarantee');
+            if (!item.classList.contains('open')) toggleFaq(item.querySelector('button'));
+        });
 
         function toggleFaq(btn) {
             const item = btn.closest('.faq-item');
