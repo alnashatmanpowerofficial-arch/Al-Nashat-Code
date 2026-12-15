@@ -11,6 +11,18 @@ const photo = document.querySelector('.photo');
 const englishMessage = contact.href;
 const englishAlt = photo.alt;
 
+// Keep a transfer inquiry distinct from a general request for a CV.
+const fromTransfers = location.hash === '#local-transfer';
+if (fromTransfers) {
+    const back = document.querySelector('.back');
+    back.href = '/#local-transfers';
+    const label = back.querySelector('span');
+    label.dataset.en = 'Back to local transfers';
+    label.dataset.ar = 'العودة إلى النقل المحلي';
+    contact.querySelector('span').dataset.en = 'Ask about a transfer on WhatsApp';
+    contact.querySelector('span').dataset.ar = 'استفسر عن النقل عبر واتساب';
+}
+
 contact.addEventListener('click', event => {
     if (event.defaultPrevented) return;
     gtag('event', 'conversion', {
@@ -30,7 +42,17 @@ function setLanguage(language) {
     });
     languageButton.lang = arabic ? 'en' : 'ar';
     languageButton.textContent = arabic ? 'English' : 'العربية';
-    contact.href = arabic ? contact.dataset.hrefAr : englishMessage;
+    if (fromTransfers) {
+        const role = document.querySelector('h1').textContent;
+        const message = arabic
+            ? 'السلام عليكم، وجدت صفحة «' + role + '» على موقعكم الإلكتروني. هل لديكم مرشحون متاحون للنقل المحلي حالياً؟'
+            : 'Hello! I found “' + role + '” on your website. Could you send me the profiles available for local transfer?';
+        const url = new URL(englishMessage);
+        url.search = '?text=' + encodeURIComponent(message);
+        contact.href = url.href;
+    } else {
+        contact.href = arabic ? contact.dataset.hrefAr : englishMessage;
+    }
     photo.alt = arabic ? photo.dataset.altAr : englishAlt;
     try { localStorage.setItem('alnashat_language', root.lang); } catch {}
 }
