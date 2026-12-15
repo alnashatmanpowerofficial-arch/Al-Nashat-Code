@@ -905,13 +905,6 @@
         }
 
         /* Grids */
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 22px;
-            max-width: 1180px;
-            margin: 0 auto;
-        }
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
@@ -940,18 +933,50 @@
             border-color: var(--primary-blue);
         }
 
-        .role-icon {
-            font-size: 40px;
-            margin-bottom: 20px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 82px;
-            height: 82px;
-            border-radius: 22px;
-            background: var(--accent-tint);
-            border: 1px solid var(--border-subtle);
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 1240px;
+            margin: 0 auto;
         }
+        .role-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            color: var(--heading-color);
+            background: var(--glass-fill);
+            border: 1px solid var(--glass-edge);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+            text-decoration: none;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .role-card:hover, .role-card:focus-visible {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lifted);
+        }
+        .role-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+        .role-card div { flex: 1; display: flex; flex-direction: column; padding: 18px; }
+        .role-card h3 { font-size: 20px; line-height: 1.25; }
+        .role-card p { color: var(--text-muted); margin-block: 8px 16px; font-size: 15px; }
+        .role-link { margin-top: auto; font-size: 14px; font-weight: 700; color: var(--accent-red); }
+        .role-link::after { content: " →"; }
+        [dir="rtl"] .role-link::after { content: " ←"; }
+        @media (max-width: 1080px) {
+            .role-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .role-card { grid-column: span 2; }
+            .role-card:nth-child(4) { grid-column: 2 / span 2; }
+        }
+        @media (max-width: 740px) {
+            .role-grid { display: flex; flex-direction: column; }
+            .role-card { flex-direction: row; }
+            .role-card img { width: 34%; align-self: stretch; aspect-ratio: auto; }
+            .role-card div { padding: 14px; }
+            .role-card p { margin-block: 5px 9px; font-size: 14px; }
+        }
+
         .card h3 {
             font-size: 21px;
             font-weight: 800;
@@ -1396,7 +1421,7 @@
             to { opacity: 1; transform: translateX(0); }
         }
         @media (hover: hover) and (pointer: fine) {
-            .card::after {
+            :is(.card, .role-card)::after {
                 content: "";
                 position: absolute;
                 inset: 0;
@@ -1404,7 +1429,7 @@
                 background: linear-gradient(110deg, transparent 30%, rgba(177,216,247,.16) 48%, transparent 66%);
                 transform: translateX(-115%);
             }
-            .card:hover::after { transform: translateX(115%); transition: transform .8s ease; }
+            :is(.card, .role-card):hover::after { transform: translateX(115%); transition: transform .8s ease; }
         }
         @media (max-width: 1180px) {
             .nav-links { display: none; }
@@ -1693,40 +1718,52 @@
             <div class="section-header">
                 <span class="section-eyebrow" data-en="Our Services" data-ar="خدماتنا">Our Services</span>
                 <h2 class="section-title" data-en="Roles We Recruit For" data-ar="الوظائف التي نوفر لها مرشحين">Roles We Recruit For</h2>
-                <p class="section-desc" data-en="Whether you need a cook, a nanny, a cleaner, or someone to help care for a loved one, tell us about your routine and the skills that matter to you." data-ar="سواء كنت تبحث عن طاهٍ أو مربية أطفال أو مساعدة في التنظيف أو رعاية أحد أفراد أسرتك، أخبرنا عن روتينك والمهارات التي تهمّك.">
-                    Whether you need a cook, a nanny, a cleaner, or someone to help care for a loved one, tell us about your routine and the skills that matter to you.
+                <p class="section-desc" data-en="Choose a role to explore daily tasks, interview questions and how to request a profile." data-ar="اختر الوظيفة للتعرّف على المهام اليومية وأسئلة المقابلة وطريقة طلب السيرة الذاتية.">
+                    Choose a role to explore daily tasks, interview questions and how to request a profile.
                 </p>
             </div>
 
-            <div class="grid-4">
-                <div class="card">
-                    <div class="role-icon">🧑‍🍳</div>
-                    <h3 data-en="House Cooks" data-ar="طباخون">House Cooks</h3>
-                    <p data-en="Experienced culinary personnel specialized in meal preparation and home kitchen management." data-ar="كوادر طهي ذوي خبرة متخصصون في إعداد الوجبات وإدارة المطابخ المنزلية.">
-                        Experienced culinary personnel specialized in meal preparation and home kitchen management.
-                    </p>
-                </div>
-                <div class="card">
-                    <div class="role-icon">🧹</div>
-                    <h3 data-en="House Cleaners" data-ar="عاملات تنظيف">House Cleaners</h3>
-                    <p data-en="Detail-oriented professionals dedicated to home sanitation and structural housekeeping duties." data-ar="محترفون دقيقون مكرسون لتعقيم المنازل والقيام بمهام التدبير المنزلي الأساسية.">
-                        Detail-oriented professionals dedicated to home sanitation and structural housekeeping duties.
-                    </p>
-                </div>
-                <div class="card">
-                    <div class="role-icon">👶</div>
-                    <h3 data-en="Nannies" data-ar="مربيات أطفال">Nannies</h3>
-                    <p data-en="Attentive professionals equipped to support child safety, development, and daily routine assistance." data-ar="مربيات ذوات انتباه عالٍ مؤهلات لدعم سلامة الأطفال وتنمية مهاراتهم والمساعدة في الأنشطة اليومية.">
-                        Attentive professionals equipped to support child safety, development, and daily routine assistance.
-                    </p>
-                </div>
-                <div class="card">
-                    <div class="role-icon">🧓</div>
-                    <h3 data-en="Caregivers" data-ar="مقدمو رعاية">Caregivers</h3>
-                    <p data-en="Compassionate staff trained in assisting the elderly with daily living needs and companion care." data-ar="كوادر متعاطفة مدربة على مساعدة كبار السن في احتياجات المعيشة اليومية ورعايتهم صحياً ونفسياً.">
-                        Compassionate staff trained in assisting the elderly with daily living needs and companion care.
-                    </p>
-                </div>
+            <div class="role-grid">
+                <a class="role-card" href="/services/house-cooks/">
+                    <img loading="lazy" src="/services/images/house-cooks.webp" alt="" width="1080" height="720">
+                    <div>
+                        <h3 data-en="House cooks" data-ar="طباخون منزليون">House cooks</h3>
+                        <p data-en="Family meals, menu planning and kitchen care." data-ar="إعداد الوجبات وتنظيم المطبخ وتخطيط قائمة الطعام.">Family meals, menu planning and kitchen care.</p>
+                        <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
+                    </div>
+                </a>
+                <a class="role-card" href="/services/house-cleaners/">
+                    <img loading="lazy" src="/services/images/house-cleaners.webp" alt="" width="1080" height="720">
+                    <div>
+                        <h3 data-en="House cleaners" data-ar="عاملات تنظيف المنازل">House cleaners</h3>
+                        <p data-en="Room cleaning, laundry and household routines." data-ar="تنظيف الغرف والغسيل وترتيب المنزل.">Room cleaning, laundry and household routines.</p>
+                        <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
+                    </div>
+                </a>
+                <a class="role-card" href="/services/nannies/">
+                    <img loading="lazy" src="/services/images/nannies.webp" alt="" width="1080" height="720">
+                    <div>
+                        <h3 data-en="Nannies" data-ar="مربيات أطفال">Nannies</h3>
+                        <p data-en="Daily childcare, play and school routines." data-ar="رعاية الأطفال ومتابعة روتينهم اليومي.">Daily childcare, play and school routines.</p>
+                        <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
+                    </div>
+                </a>
+                <a class="role-card" href="/services/babysitters/">
+                    <img loading="lazy" src="/services/images/babysitters.webp" alt="" width="1080" height="720">
+                    <div>
+                        <h3 data-en="Babysitters" data-ar="جليسات أطفال">Babysitters</h3>
+                        <p data-en="Childcare for a particular day or time." data-ar="رعاية الأطفال خلال أوقات محددة.">Childcare for a particular day or time.</p>
+                        <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
+                    </div>
+                </a>
+                <a class="role-card" href="/services/caregivers/">
+                    <img loading="lazy" src="/services/images/caregivers.webp" alt="" width="1080" height="720">
+                    <div>
+                        <h3 data-en="Caregivers" data-ar="مقدمو الرعاية">Caregivers</h3>
+                        <p data-en="Companionship and everyday help for older adults." data-ar="مرافقة كبار السن ومساعدتهم في أنشطتهم اليومية.">Companionship and everyday help for older adults.</p>
+                        <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
+                    </div>
+                </a>
             </div>
         </section>
 
@@ -2053,6 +2090,7 @@
 
             if (savedLanguage === 'en' || savedLanguage === 'ar') {
                 applyLanguage(savedLanguage);
+                if (location.hash) return;
             }
             if (typeof languageDialog.showModal !== 'function') return;
 
@@ -2083,6 +2121,17 @@
             }, { once: true });
             languageDialog.showModal();
         }
+
+        // Restore choices made on a role page when returning via the browser history.
+        window.addEventListener('pageshow', event => {
+            if (!event.persisted) return;
+            try {
+                const language = localStorage.getItem('alnashat_language');
+                if (language === 'en' || language === 'ar') applyLanguage(language);
+                const theme = localStorage.getItem('alnashat_theme');
+                if (theme === 'light' || theme === 'dark') setTheme(theme);
+            } catch (e) {}
+        });
 
         function switchLanguage() {
             closeMobileDrawer();

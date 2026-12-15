@@ -1,0 +1,74 @@
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'AW-18627865051');
+
+const root = document.documentElement;
+const languageButton = document.getElementById('language');
+const themeButton = document.getElementById('theme');
+const contact = document.querySelector('.whatsapp');
+const photo = document.querySelector('.photo');
+const englishMessage = contact.href;
+const englishAlt = photo.alt;
+
+contact.addEventListener('click', event => {
+    if (event.defaultPrevented) return;
+    gtag('event', 'conversion', {
+        send_to: 'AW-18627865051/VKh7CI-I0ckdENvTurJF',
+        value: 1.0,
+        currency: 'USD',
+        transport_type: 'beacon'
+    });
+});
+
+function setLanguage(language) {
+    const arabic = language === 'ar';
+    root.lang = arabic ? 'ar' : 'en';
+    root.dir = arabic ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(element => {
+        element.textContent = element.dataset[root.lang];
+    });
+    languageButton.lang = arabic ? 'en' : 'ar';
+    languageButton.textContent = arabic ? 'English' : 'العربية';
+    contact.href = arabic ? contact.dataset.hrefAr : englishMessage;
+    photo.alt = arabic ? photo.dataset.altAr : englishAlt;
+    try { localStorage.setItem('alnashat_language', root.lang); } catch {}
+}
+
+function setTheme(theme) {
+    const dark = theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeButton.textContent = dark ? '☀️' : '🌙';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    try { localStorage.setItem('alnashat_theme', root.dataset.theme); } catch {}
+}
+
+function restorePreferences() {
+    let language = navigator.language.startsWith('ar') ? 'ar' : 'en';
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+        language = localStorage.getItem('alnashat_language') || language;
+        theme = localStorage.getItem('alnashat_theme') || theme;
+    } catch {}
+    setLanguage(language);
+    setTheme(theme);
+}
+
+function transition(update) {
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(update);
+    } else {
+        update();
+    }
+}
+
+themeButton.addEventListener('click', () => transition(() => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+}));
+languageButton.addEventListener('click', () => transition(() => {
+    setLanguage(root.lang === 'ar' ? 'en' : 'ar');
+}));
+window.addEventListener('pageshow', event => {
+    if (event.persisted) restorePreferences();
+});
+restorePreferences();
