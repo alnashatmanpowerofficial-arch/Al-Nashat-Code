@@ -935,7 +935,7 @@
 
         .role-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
             max-width: 1240px;
             margin: 0 auto;
@@ -965,9 +965,7 @@
         .role-link::after { content: " →"; }
         [dir="rtl"] .role-link::after { content: " ←"; }
         @media (max-width: 1080px) {
-            .role-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-            .role-card { grid-column: span 2; }
-            .role-card:nth-child(4) { grid-column: 2 / span 2; }
+            .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 740px) {
             .role-grid { display: flex; flex-direction: column; }
@@ -1745,14 +1743,6 @@
                     <div>
                         <h3 data-en="Nannies" data-ar="مربيات أطفال">Nannies</h3>
                         <p data-en="Daily childcare, play and school routines." data-ar="رعاية الأطفال ومتابعة روتينهم اليومي.">Daily childcare, play and school routines.</p>
-                        <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
-                    </div>
-                </a>
-                <a class="role-card" href="/services/babysitters/">
-                    <img loading="lazy" src="/services/images/babysitters.webp" alt="" width="1080" height="720">
-                    <div>
-                        <h3 data-en="Babysitters" data-ar="جليسات أطفال">Babysitters</h3>
-                        <p data-en="Childcare for a particular day or time." data-ar="رعاية الأطفال خلال أوقات محددة.">Childcare for a particular day or time.</p>
                         <span class="role-link" data-en="View role" data-ar="عرض التفاصيل">View role</span>
                     </div>
                 </a>

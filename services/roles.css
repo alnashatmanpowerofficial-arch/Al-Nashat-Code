@@ -102,7 +102,7 @@ aside {
 [dir="rtl"] aside { border-radius: 20px 0 0 20px; }
 aside h3 { font-size: 15px; }
 aside p { margin-top: 5px; font-size: clamp(18px, 1.9vw, 22px); font-weight: 500; }
-.related > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.related > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .related a { display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; }
 .related img { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; }
 .related span { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
@@ -128,7 +128,6 @@ footer p { font-size: 15px; margin-bottom: 8px; opacity: .9; }
 .cr-number { color: #fcd34d; font-size: 18px; font-weight: 800; }
 @media (max-width: 900px) {
     nav { display: none; }
-    .related > div { grid-template-columns: repeat(2, 1fr); }
     .actions a { padding-inline: 16px; }
 }
 @media (max-width: 760px) {
@@ -142,7 +141,10 @@ footer p { font-size: 15px; margin-bottom: 8px; opacity: .9; }
     .topics { grid-template-columns: 1fr; gap: 20px; }
     .topics > div + div { border: 0; padding: 0; }
     aside { padding: 20px; margin-top: 24px; }
-    .related > div { gap: 12px; }
+    .related > div { grid-template-columns: 1fr; gap: 12px; }
+    .related a { flex-direction: row; align-items: center; }
+    .related img { width: 32%; aspect-ratio: 1.5; }
+    .related span { flex: 1; }
     .related span { padding: 12px; font-size: 15px; }
     .more { font-size: 15px; margin-block: 34px; }
 }
