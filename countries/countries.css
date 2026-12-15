@@ -1,0 +1,204 @@
+/* Country directory */
+.directory-heading { text-align: center; margin-block: 10px 34px; }
+.directory-heading p, .country-roles > p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: clamp(16px,1.3vw,18px);
+    text-wrap: balance;
+}
+.destinations, .guide-cards {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+.destination, .paused, .role-guide, .country-hero, .notice-panel {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    box-shadow: var(--shadow);
+}
+.destination:hover, .paused:hover, .role-guide:hover { text-decoration: none; }
+.destination { display: flex; flex-direction: column; }
+.landscape { position: relative; overflow: hidden; }
+.landscape img { width: 100%; height: auto; aspect-ratio: 2.85; object-fit: cover; display: block; }
+.tag {
+    position: absolute;
+    inset-inline-start: 18px;
+    top: 16px;
+    font-size: 14px;
+    font-weight: 750;
+    color: white;
+    border: 1px solid #ffffff4a;
+    padding: 5px 14px;
+    border-radius: 99px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: #b40823ed;
+}
+.sri-lanka .tag { background: #063f38ec; color: #ffe3a4; }
+.card-summary, .paused {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+}
+.card-summary { flex: 1; }
+.country-flag { flex: none; border-radius: 4px; object-fit: cover; box-shadow: 0 2px 5px #00173421; }
+.card-summary h2, .paused h2, .country-availability h2 {
+    font-size: clamp(21px, 2vw, 27px);
+    margin-bottom: 4px;
+}
+.card-summary p, .paused p, .role-guide p { font-size: 15px; color: var(--muted); font-weight: 400; text-wrap: pretty; }
+.go {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: auto;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+.go::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: var(--icon-up) center / contain no-repeat;
+    -webkit-mask: var(--icon-up) center / contain no-repeat;
+    transform: rotate(90deg);
+}
+[dir="rtl"] .go::before { transform: rotate(-90deg); }
+:is(.destination, .paused):is(:hover,:focus-visible) .go { background: var(--red); color: #fff; }
+.paused { margin-block: 22px 0; }
+.paused .go { margin: 0; }
+.notice-link { margin-inline-start: auto; }
+.paused p, .notice-label { color: #875600; font-weight: 650; }
+[data-theme="dark"] :is(.paused p,.notice-label) { color: #ffda87; }
+.notice-panel {
+    text-align: center;
+    max-width: 710px;
+    margin: clamp(32px, 8vw, 96px) auto 48px;
+    border-top: 5px solid #e8a530;
+    padding: clamp(24px, 5vw, 60px);
+}
+.notice-panel .country-flag { width: 72px; height: 48px; }
+.notice-label { margin-block: 16px 10px; }
+.notice-panel h1 { font-size: clamp(28px,4vw,42px); }
+.notice-panel p:last-child { margin-top: 20px; font-size: 18px; line-height: 1.7; color: var(--muted); }
+
+/* Short country guides and shared links to the four service pages */
+.country-hero { display: grid; grid-template-columns: 54% 46%; }
+.country-hero .overview { padding: clamp(26px, 3.6vw, 48px); }
+.country-hero h1 { font-size: clamp(33px, 4vw, 54px); }
+.country-origin {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 15px;
+}
+.country-origin:has(img[src$="et.png"]) span {
+    background: var(--red);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 30px;
+}
+.country-hero .photo { min-width: 0; }
+.country-roles { margin-block: clamp(36px, 4.5vw, 60px); }
+.country-roles h2 { margin-bottom: 0; }
+.guide-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%,248px), 1fr)); gap: 16px; margin-top: 24px; }
+.role-guide { display: flex; flex-direction: column; border-radius: 20px; }
+.role-guide img { width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; }
+.role-guide > div { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.role-guide p { margin: 8px 0 14px; }
+.role-cta { color: #bb142a; font-size: 14px; margin-top: auto; }
+[data-theme="dark"] .role-cta { color: #ff889c; }
+.role-cta::after, .country-availability .see-transfers::after { content: " →"; }
+[dir="rtl"] .role-cta::after, [dir="rtl"] .country-availability .see-transfers::after { content: " ←"; }
+@media (min-width: 800px) {
+    .guide-cards:has(> :nth-child(2):last-child) .role-guide { flex-direction: row; }
+    .guide-cards:has(> :nth-child(2):last-child) img { width: 35%; aspect-ratio: auto; }
+}
+@media (min-width: 600px) and (max-width: 1129px) {
+    .guide-cards:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+.country-availability {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: clamp(20px, 3vw, 32px);
+    background: linear-gradient(110deg,#002268,#0038a2);
+    color: #fff;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    scroll-margin: 20px;
+}
+[data-theme="dark"] .country-availability { background: var(--glass); border: 1px solid var(--line); }
+.country-availability h2 { color: inherit; }
+.country-availability .count {
+    background: #ffffff1a;
+    border: 1px solid #ffffff52;
+    font-size: 38px;
+    font-weight: 750;
+    padding: 8px 12px;
+    text-align: center;
+    border-radius: 16px;
+    min-width: 66px;
+    max-width: 25%;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+}
+.country-availability .see-transfers {
+    margin-inline-start: auto;
+    background: #fff;
+    border-radius: 30px;
+    color: #002673;
+    padding: 12px 18px;
+    text-align: center;
+}
+@media (max-width: 920px) {
+    .card-summary, .paused { gap: 12px; padding: 16px; }
+    .country-flag { width: 34px; height: 23px; }
+    .go { width: 32px; height: 32px; }
+    .guide-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+    .country-hero { display: block; }
+    .country-hero .overview { padding: 22px; }
+    .country-hero .photo { aspect-ratio: 2.12; }
+    .country-hero .actions a { flex-grow: 1; }
+    .country-availability {
+        display: grid;
+        grid-template-columns: auto minmax(0,1fr);
+        gap: 16px;
+    }
+    .country-availability .count { max-width: 28vw; }
+    .country-availability .see-transfers { grid-column: 1/-1; margin: 0; }
+    .destinations, .guide-cards, .guide-cards:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
+    .guide-cards .role-guide { flex-direction: row; }
+    .guide-cards .role-guide img { width: 31%; aspect-ratio: auto; }
+    .role-guide > div { padding: 14px; }
+    .role-guide h3 { font-size: 18px; }
+    .role-guide p { font-size: 14px; }
+    .landscape img { aspect-ratio: 2.6; }
+    .destinations { gap: 16px; }
+    .directory-heading { margin-bottom: 24px; }
+    .directory-heading h1 { font-size: clamp(31px, 7vw, 40px); }
+    .card-summary p { font-size: 14px; }
+    .paused { margin-top: 16px; }
+    .notice-link { display: none; }
+    .paused .go { margin-inline-start: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .country-hero, .destination, .notice-panel { animation: arrive .45s ease-out both; }
+    .destination:nth-child(2) { animation-delay: .06s; }
+    .destination:nth-child(n+3) { animation-delay: .12s; }
+    .landscape img, .role-guide, .go { transition: transform .32s ease, background-color .25s, color .25s; }
+    .destination:is(:hover,:focus-visible) .landscape img { transform: scale(1.04); }
+    .role-guide:is(:hover,:focus-visible) { transform: translateY(-4px); }
+}

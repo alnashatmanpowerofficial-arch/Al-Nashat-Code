@@ -9,8 +9,8 @@ const themeButton = document.getElementById('theme');
 const contacts = document.querySelectorAll('.whatsapp');
 const contact = contacts[0];
 const photo = document.querySelector('.photo');
-const englishMessage = contact.href;
-const englishAlt = photo.alt;
+const englishMessage = contact?.href;
+const englishAlt = photo?.alt;
 
 // Keep a transfer inquiry distinct from a general request for a CV.
 const fromTransfers = location.hash === '#local-transfer' && Boolean(document.querySelector('.intro'));
@@ -56,7 +56,7 @@ function setLanguage(language) {
         // Repeated actions on a page open the same draft.
         contacts.forEach(link => { link.href = arabic ? link.dataset.hrefAr : englishMessage; });
     }
-    photo.alt = arabic ? photo.dataset.altAr : englishAlt;
+    if (photo) photo.alt = arabic ? photo.dataset.altAr : englishAlt;
     try { localStorage.setItem('alnashat_language', root.lang); } catch {}
 }
 

@@ -528,6 +528,7 @@
            RECRUITMENT NOTICE
            ========================================================================== */
         .notice-wrapper { position: relative; width: 100%; z-index: 1; }
+        .alert-notice a { color: inherit; text-underline-offset: 3px; }
         .alert-notice {
             padding: 12px 18px;
             display: flex;
@@ -685,6 +686,14 @@
         #ethiopia-offer h2 { margin-block: 6px; color: white; font-size: clamp(27px, 3vw, 39px); letter-spacing: -.025em; line-height: 1.16; text-wrap: balance; }
         #ethiopia-offer p { color: white; font-size: 15px; line-height: 1.5; }
         #ethiopia-offer .transfer-contact { margin: 0; padding: 13px 20px; color: #850d23; background: white; text-align: center; }
+        #ethiopia-offer .offer-details {
+            display: inline-block;
+            color: inherit;
+            font-size: 15px;
+            margin-top: 7px;
+            font-weight: 700;
+            text-underline-offset: 4px;
+        }
         #ethiopia-offer .transfer-contact:hover { background: #fff0f1; }
         @media (max-width: 860px) {
             #ethiopia-offer { grid-template-columns: minmax(0, 1fr); }
@@ -1204,10 +1213,21 @@
            ========================================================================== */
         .flags-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            max-width: 960px;
+            grid-template-columns: repeat(5, minmax(0,1fr));
+            gap: 16px;
+            max-width: 1160px;
             margin: 0 auto;
+        }
+        .flag-card { text-decoration: none; color: var(--heading-color); }
+        .flag-card span { margin-top: 4px; font-size: 14px; font-weight: 650; }
+        .flag-card[href="/uganda/"] { color: var(--alert-text); border-bottom-color: var(--notice-accent); }
+        .flag-card:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+        @media (max-width: 940px) {
+            .flags-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 660px; }
+            .flag-card:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 8px 14px; padding: 18px 12px; min-height: 0; }
+            .flag-card:last-child .flag-img-wrapper { width: 48px; height: 32px; margin-bottom: 0; }
+            .flag-card:last-child .flag-img-wrapper img { width: 100%; padding: 0; border: none; }
+            .flag-card:last-child span { margin-top: 0; }
         }
         .flag-card {
             background: var(--glass-fill);
@@ -1743,7 +1763,7 @@
                         <a href="#local-transfers" data-en="Local transfers" data-ar="النقل المحلي">Local transfers</a>
                         <a href="#specializations" data-en="Specializations" data-ar="التخصصات">Specializations</a>
                         <a href="#process" data-en="How it works" data-ar="خطوات الاستقدام">How it works</a>
-                        <a href="#sourcing" data-en="Countries" data-ar="الدول">Countries</a>
+                        <a href="/countries/" data-en="Countries" data-ar="الدول">Countries</a>
                         <a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
                         <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
                     </nav>
@@ -1770,7 +1790,7 @@
                     <a href="#candidate-profiles" onclick="closeMobileDrawer()" data-en="Request CVs" data-ar="طلب السير الذاتية">Request CVs</a>
                     <a href="#specializations" onclick="closeMobileDrawer()" data-en="Specializations" data-ar="التخصصات">Specializations</a>
                     <a href="#process" onclick="closeMobileDrawer()" data-en="How it works" data-ar="خطوات الاستقدام">How it works</a>
-                    <a href="#sourcing" onclick="closeMobileDrawer()" data-en="Countries" data-ar="الدول">Countries</a>
+                    <a href="/countries/" onclick="closeMobileDrawer()" data-en="Countries" data-ar="الدول">Countries</a>
                     <a href="#faq" onclick="closeMobileDrawer()" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
                 </div>
                 <a href="#contact" onclick="closeMobileDrawer()" style="text-decoration:none; background: var(--primary-blue); color:#fff; padding:12px; border-radius:var(--radius-md); text-align:center; font-weight:700; font-size:14px;" data-en="Contact & Office Location" data-ar="تواصل معنا وموقع المكتب">Contact & Office Location</a>
@@ -1782,6 +1802,7 @@
                 <div class="offer-origin"><img src="./transfers/flags/et.png" alt="" width="36" height="24"><span data-en="Special offer" data-ar="عرض خاص">Special offer</span></div>
                 <h2 id="ethiopia-offer-heading" data-en="Save on recruitment from Ethiopia" data-ar="خصم على رسوم الاستقدام من إثيوبيا">Save on recruitment from Ethiopia</h2>
                 <p data-en="Ethiopian candidate CVs are available. Ask for profiles and your discounted fee." data-ar="السير الذاتية متاحة الآن. اطلب الملفات ورسوم الاستقدام بعد الخصم.">Ethiopian candidate CVs are available. Ask for profiles and your discounted fee.</p>
+                <a class="offer-details" href="/ethiopia/" data-en="Explore recruitment from Ethiopia" data-ar="تعرّف على الاستقدام من إثيوبيا">Explore recruitment from Ethiopia</a>
             </div>
             <a class="transfer-contact" href="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20Could%20you%20send%20me%20the%20available%20Ethiopian%20CVs%20and%20the%20discounted%20recruitment%20fee%3F" data-href-en="https://wa.me/97333226722?text=Hello!%20I%20found%20Al-Nashat%20through%20your%20website.%20Could%20you%20send%20me%20the%20available%20Ethiopian%20CVs%20and%20the%20discounted%20recruitment%20fee%3F" data-href-ar="https://wa.me/97333226722?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%88%D8%B5%D9%84%D8%AA%20%D8%A5%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A.%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%84%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A5%D8%AB%D9%8A%D9%88%D8%A8%D9%8A%D8%A7%20%D9%88%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B1%D8%B3%D9%88%D9%85%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%AF%D8%A7%D9%85%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85." data-en="Get CVs and pricing on WhatsApp" data-ar="اطلب السير الذاتية والسعر عبر واتساب">Get CVs and pricing on WhatsApp</a>
         </section>
@@ -1844,22 +1865,22 @@
                             </a>
                         </li>
                         <li>
-                            <span class="profile-country">
+                            <a class="profile-country" href="/philippines/">
                                 <img src="./transfers/flags/ph.png" width="28" height="19" alt="">
                                 <span data-en="Philippines" data-ar="الفلبين">Philippines</span>
-                            </span>
+                            </a>
                         </li>
                         <li>
-                            <span class="profile-country">
+                            <a class="profile-country" href="/ethiopia/">
                                 <img src="./transfers/flags/et.png" width="28" height="19" alt="">
                                 <span data-en="Ethiopia" data-ar="إثيوبيا">Ethiopia</span>
-                            </span>
+                            </a>
                         </li>
                         <li>
-                            <span class="profile-country">
+                            <a class="profile-country" href="/kenya/">
                                 <img src="./transfers/flags/ke.png" width="28" height="19" alt="">
                                 <span data-en="Kenya" data-ar="كينيا">Kenya</span>
-                            </span>
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -1878,9 +1899,9 @@
             <div class="notice-wrapper reveal">
                 <div class="alert-notice">
                     <div class="alert-icon">⚠️</div>
-                    <div data-en="Official Notice: The entry and recruitment of domestic workers from Uganda remains temporarily paused until further notice in compliance with official health and regulatory directives." data-ar="إشعار رسمي: لا يزال دخول واستقدام العمالة المنزلية من أوغندا متوقفاً مؤقتاً حتى إشعار آخر، وذلك امتثالاً للتوجيهات الصحية والتنظيمية الرسمية.">
-                        Official Notice: The entry and recruitment of domestic workers from Uganda remains temporarily paused until further notice in compliance with official health and regulatory directives.
-                    </div>
+                    <a href="/uganda/" data-en="In line with official health directives, Al-Nashat has paused recruitment from Uganda until further notice. We are not receiving new CVs from Uganda." data-ar="امتثالاً للتوجيهات الصحية الرسمية، أوقف مكتب النشاط الاستقدام من أوغندا مؤقتاً حتى إشعار آخر. ولا نستقبل حالياً سيراً ذاتية جديدة من أوغندا.">
+                        In line with official health directives, Al-Nashat has paused recruitment from Uganda until further notice. We are not receiving new CVs from Uganda.
+                    </a>
                 </div>
             </div>
             <div class="hero-intro">
@@ -2044,40 +2065,49 @@
             </div>
         </section>
 
-        <!-- Global Sourcing Channels (2x2 on Mobile, 4x1 on Desktop) -->
+        <!-- Country guides -->
         <section id="sourcing" class="reveal">
             <div class="section-header">
-                <span class="section-eyebrow" data-en="International Network" data-ar="شبكة دولية معتمدة">International Network</span>
-                <h2 class="section-title" data-en="Global Sourcing Channels" data-ar="قنوات الاستقدام العالمية">Global Sourcing Channels</h2>
-                <p class="section-desc" data-en="In addition to our Sri Lankan partnership, we route placements through officially verified pathways globally." data-ar="بالإضافة إلى شراكتنا في سريلانكا، نوفر الاستقدام عبر مسارات عالمية معتمدة رسمياً.">
-                    In addition to our Sri Lankan partnership, we route placements through officially verified pathways globally.
-                </p>
+                <span class="section-eyebrow" data-en="Overseas recruitment" data-ar="الاستقدام من الخارج">Overseas recruitment</span>
+                <h2 class="section-title" data-en="Recruitment by country" data-ar="الاستقدام حسب الدولة">Recruitment by country</h2>
+                <a class="all-roles" href="/countries/" data-en="Explore all countries" data-ar="تصفّح جميع الدول">Explore all countries</a>
             </div>
             <div class="flags-grid">
-                <div class="flag-card">
+                <a class="flag-card" href="/ethiopia/">
                     <div class="flag-img-wrapper">
-                        <img src="./philippines.png" alt="Philippines" class="waving-flag" onerror="this.style.display='none'">
-                    </div>
-                    <h3 data-en="Philippines" data-ar="الفلبين">Philippines</h3>
-                </div>
-                <div class="flag-card">
-                    <div class="flag-img-wrapper">
-                        <img src="./ethiopia.png" alt="Ethiopia" class="waving-flag" onerror="this.style.display='none'">
+                        <img src="./ethiopia.png" alt="" class="waving-flag" loading="lazy">
                     </div>
                     <h3 data-en="Ethiopia" data-ar="إثيوبيا">Ethiopia</h3>
-                </div>
-                <div class="flag-card">
+                    <span data-en="Special offer" data-ar="عرض خاص">Special offer</span>
+                </a>
+                <a class="flag-card" href="/sri-lanka/">
                     <div class="flag-img-wrapper">
-                        <img src="./kenya.png" alt="Kenya" class="waving-flag" onerror="this.style.display='none'">
+                        <img src="./srilanka.png" alt="" class="waving-flag" loading="lazy">
+                    </div>
+                    <h3 data-en="Sri Lanka" data-ar="سريلانكا">Sri Lanka</h3>
+                    <span data-en="Priority access" data-ar="أولوية الاطلاع">Priority access</span>
+                </a>
+                <a class="flag-card" href="/philippines/">
+                    <div class="flag-img-wrapper">
+                        <img src="./philippines.png" alt="" class="waving-flag" loading="lazy">
+                    </div>
+                    <h3 data-en="Philippines" data-ar="الفلبين">Philippines</h3>
+                    <span data-en="View roles" data-ar="عرض المهن">View roles</span>
+                </a>
+                <a class="flag-card" href="/kenya/">
+                    <div class="flag-img-wrapper">
+                        <img src="./kenya.png" alt="" class="waving-flag" loading="lazy">
                     </div>
                     <h3 data-en="Kenya" data-ar="كينيا">Kenya</h3>
-                </div>
-                <div class="flag-card">
+                    <span data-en="View roles" data-ar="عرض المهن">View roles</span>
+                </a>
+                <a class="flag-card" href="/uganda/">
                     <div class="flag-img-wrapper">
-                        <img src="./uganda.png" alt="Uganda" class="waving-flag" onerror="this.style.display='none'">
+                        <img src="./uganda.png" alt="" class="waving-flag" loading="lazy">
                     </div>
                     <h3 data-en="Uganda" data-ar="أوغندا">Uganda</h3>
-                </div>
+                    <span data-en="Recruitment paused" data-ar="الاستقدام متوقف">Recruitment paused</span>
+                </a>
             </div>
         </section>
 
@@ -2634,7 +2664,7 @@
 
         // Highlight the section that has reached the reading area below the fixed header.
         if ('IntersectionObserver' in window) {
-            const nav = new Map(Array.from(document.querySelectorAll('.nav-links a'), link => [link.hash.slice(1), link]));
+            const nav = new Map(Array.from(document.querySelectorAll('.nav-links a[href^="#"]'), link => [link.hash.slice(1), link]));
             const tracking = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
                     const link = nav.get(entry.target.id);

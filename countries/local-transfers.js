@@ -1,5 +1,6 @@
-// Only publish a total when each Sri Lankan group has a confirmed count.
+// Only publish a total when each group for this country has a confirmed count.
 (() => {
+    const country = document.getElementById('availability').dataset.country;
     const count = document.querySelector('.count');
     const message = document.getElementById('availability-text');
     let available = null;
@@ -10,9 +11,9 @@
         const amount = available === null ? '—' : available.toLocaleString(arabic ? 'ar-BH-u-nu-arab' : 'en');
         let text;
         if (available === null) {
-            text = arabic ? 'تواصل معنا للتأكد من توفر عمالة سريلانكية داخل البحرين.' : 'Ask our team to confirm availability in Bahrain.';
+            text = arabic ? 'تواصل معنا للتأكد من توفّر عمالة للنقل داخل البحرين.' : 'Ask our team to confirm availability in Bahrain.';
         } else if (!available) {
-            text = arabic ? 'لا توجد إعلانات نقل محلي من سريلانكا حالياً.' : 'There are no Sri Lankan local transfers listed at the moment.';
+            text = arabic ? 'لا توجد إعلانات نقل محلي لهذه الدولة حالياً.' : 'There are no local transfers listed for this country right now.';
         } else if (arabic) {
             text = 'عدد المتاحين للنقل من داخل البحرين حالياً هو ' + amount + '.';
         } else {
@@ -28,7 +29,7 @@
         try {
             const listings = await fetchPublishedListings();
             const groups = Object.values(listings).filter(group =>
-                group?.country === 'LK' && Array.isArray(group.skills) && group.skills.some(pair => pair?.[0]));
+                group?.country === country && Array.isArray(group.skills) && group.skills.some(pair => pair?.[0]));
             available = groups.every(group => Number.isSafeInteger(group.workers) && group.workers > 0)
                 ? groups.reduce((sum, group) => sum + group.workers, 0) : null;
         } catch {

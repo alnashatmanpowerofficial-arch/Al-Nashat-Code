@@ -14,12 +14,13 @@
     <meta property="og:image" content="https://alnashatmanpower.com/sri-lanka/ella.webp">
     <link rel="stylesheet" href="/services/roles.css?v=2">
     <link rel="stylesheet" href="/recruitment.css?v=2">
+    <link rel="stylesheet" href="/countries/countries.css">
     <link rel="stylesheet" href="partnership.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18627865051"></script>
     <script src="/services/roles.js?v=3" defer></script>
     <script src="/contact-source.js" defer></script>
     <script src="/transfers/availability.js" defer></script>
-    <script src="partnership.js" defer></script>
+    <script src="/countries/local-transfers.js" defer></script>
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -50,7 +51,7 @@
         <button id="language" lang="ar">العربية</button>
     </header>
     <main>
-        <a class="back" href="/#sri-lankan-partnerships"><span data-en="Back to Al-Nashat" data-ar="العودة إلى موقع النشاط">Back to Al-Nashat</span></a>
+        <a class="back" href="/countries/"><span data-en="All countries" data-ar="جميع الدول">All countries</span></a>
         <section class="island" aria-labelledby="page-title">
             <img class="photo" src="ella.webp" width="1983" height="793" fetchpriority="high" alt="Illustration of a train crossing the Nine Arch Bridge in Ella, Sri Lanka" data-alt-ar="صورة توضيحية لقطار يعبر جسر الأقواس التسعة في إيلا بسريلانكا">
             <div class="welcome">
@@ -81,7 +82,46 @@
             </figure>
         </section>
 
-        <section id="availability">
+        <section class="country-roles">
+            <h2 data-en="What would you like help with?" data-ar="ما المساعدة التي تحتاجها؟">What would you like help with?</h2>
+            <p data-en="Choose a role to see daily tasks and interview questions. Skills and experience vary by candidate." data-ar="اختر المهنة للاطلاع على المهام اليومية وأسئلة المقابلة. تختلف المهارات والخبرات من شخص لآخر.">Choose a role to see daily tasks and interview questions. Skills and experience vary by candidate.</p>
+            <div class="guide-cards">
+                <a href="/services/house-cooks/" class="role-guide">
+                    <img src="/services/images/house-cooks.webp" loading="lazy" width="1080" height="720" alt="">
+                    <div>
+                        <h3 data-en="Cooking" data-ar="الطبخ">Cooking</h3>
+                        <p data-en="Describe the meals your family enjoys and ask which dishes the candidate has prepared." data-ar="اذكر الوجبات التي تحبّها أسرتك واسأل عن الأطباق التي سبق للمرشح إعدادها.">Describe the meals your family enjoys and ask which dishes the candidate has prepared.</p>
+                        <span class="role-cta"><span data-en="Explore role" data-ar="تفاصيل المهنة">Explore role</span></span>
+                    </div>
+                </a>
+                <a href="/services/house-cleaners/" class="role-guide">
+                    <img src="/services/images/house-cleaners.webp" loading="lazy" width="1080" height="720" alt="">
+                    <div>
+                        <h3 data-en="House cleaning" data-ar="تنظيف المنزل">House cleaning</h3>
+                        <p data-en="Discuss cleaning, laundry and ironing around your household routine." data-ar="ناقش تنظيف المنزل والغسيل والكي بما يناسب روتين أسرتك.">Discuss cleaning, laundry and ironing around your household routine.</p>
+                        <span class="role-cta"><span data-en="Explore role" data-ar="تفاصيل المهنة">Explore role</span></span>
+                    </div>
+                </a>
+                <a href="/services/nannies/" class="role-guide">
+                    <img src="/services/images/nannies.webp" loading="lazy" width="1080" height="720" alt="">
+                    <div>
+                        <h3 data-en="Childcare" data-ar="رعاية الأطفال">Childcare</h3>
+                        <p data-en="Ask a nanny about caring for children of a similar age to yours." data-ar="اسأل المربية عن خبرتها مع أطفال في أعمار أطفالك.">Ask a nanny about caring for children of a similar age to yours.</p>
+                        <span class="role-cta"><span data-en="Explore role" data-ar="تفاصيل المهنة">Explore role</span></span>
+                    </div>
+                </a>
+                <a href="/services/caregivers/" class="role-guide">
+                    <img src="/services/images/caregivers.webp" loading="lazy" width="1080" height="720" alt="">
+                    <div>
+                        <h3 data-en="Elderly care" data-ar="رعاية كبار السن">Elderly care</h3>
+                        <p data-en="Explain what your relative would like help with each day." data-ar="اشرح المساعدة التي يرغب فيها قريبك خلال يومه.">Explain what your relative would like help with each day.</p>
+                        <span class="role-cta"><span data-en="Explore role" data-ar="تفاصيل المهنة">Explore role</span></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="availability" data-country="LK">
             <div class="count" aria-hidden="true">—</div>
             <div class="availability-copy">
                 <h2 data-en="Sri Lankan local transfers" data-ar="النقل المحلي للعمالة السريلانكية">Sri Lankan local transfers</h2>
@@ -130,6 +170,7 @@
                 </div>
         </section>
         <div class="more">
+            <a href="/countries/" data-en="All countries" data-ar="جميع الدول">All countries</a>
             <a href="/#specializations" data-en="Explore household roles" data-ar="تعرّف على المهن المنزلية">Explore household roles</a>
             <a href="/#guarantee" data-en="Replacement guarantee" data-ar="ضمان الاستبدال">Replacement guarantee</a>
             <a href="/#contact" data-en="Visit our office" data-ar="زيارة مكتبنا">Visit our office</a>
