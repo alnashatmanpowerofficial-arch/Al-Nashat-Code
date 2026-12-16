@@ -1,0 +1,292 @@
+/* Bahrain National Day. Greetings are hidden in the markup until this theme loads. */
+@font-face {
+    font-family: "Amiri Greeting";
+    font-weight: 700;
+    font-display: swap;
+    src: url("amiri.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Playfair Greeting";
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+    src: url("playfairdisplay.woff2") format("woff2");
+}
+:root {
+    --day-red: #b10925;
+    --day-gold: #ffe5a0;
+    --day-ruby: linear-gradient(112deg,#66091c,#a90926 78%,#87051f);
+    --brand-blue: var(--day-red);
+}
+:root:not([data-theme="dark"]) {
+    --day-paper: linear-gradient(120deg,#fffffff7,#fffcfaed 60%,#fff3f1eb);
+    --day-shadow: inset 0 1px 0 #ffffffc0, 0 10px 32px -18px #70142850;
+    --primary-blue: var(--day-red);
+    --accent-red: var(--day-red);
+    --accent-tint: #b10a240e;
+    --heading-color: #870b23;
+    --blue: var(--heading-color);
+    --accent: #fbecee;
+    --glass: var(--day-paper);
+    --glass-fill: var(--day-paper);
+    --glass-shadow: var(--day-shadow);
+    --shadow: var(--day-shadow);
+    --line: #e9d8d5;
+    --bg-base: #fffaf8;
+    --surface: var(--bg-base);
+    --ambient-light: #ce102412;
+    --ambient-warm: #d199360d;
+}
+:root[data-theme="dark"] {
+    --heading-color: #fff5ec;
+    --blue: var(--heading-color);
+    --primary-blue: #c71733;
+    --ambient-light: #ca183b18;
+    --ambient-warm: #d0882b09;
+}
+html header { border-block-end: 2px solid #d7a661ab; }
+html .floating-dock { background: linear-gradient(112deg, #55091bf7, #8b1025ef); }
+html .dock-map { background: #fff2; }
+html :is(.step-num,.faq-item.open .faq-chevron,.contact-box:hover) { background: var(--day-red); }
+html :is(.office-bento,.transfer-banner,.country-availability) { background: var(--day-ruby); }
+html #transfer-number, html .country-availability .count { color: var(--day-gold); }
+html #transfer-number { text-shadow: 0 2px 10px #4d081638; }
+html .country-availability .see-transfers, html .maps-btn { color: #84071d; }
+html .journey li::before { background: var(--tea, var(--day-red)); }
+html footer, html[data-theme="dark"] footer {
+    isolation: isolate;
+    background: linear-gradient(130deg, #5a0719, #9f0d27);
+    border-block-start-color: #d9aa64;
+}
+html footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/waterfront.svg") left bottom / min(65%, 520px) auto no-repeat;
+    opacity: .22;
+}
+html .design-credit { color: #790d20; background: #fff9eb; border-color: #e7ba77; }
+
+/* Leave the business offer and the local transfer board directly under the greeting. */
+#ethiopia-offer {
+    margin-top: 16px;
+    background: var(--glass-fill);
+    color: var(--text-main);
+    box-shadow: var(--glass-shadow);
+    padding-block: clamp(16px,1.6vw,22px);
+    border: 1px solid var(--glass-edge);
+    border-inline-start: 5px solid var(--brand-red);
+}
+#ethiopia-offer h2 { color: var(--heading-color); font-size: clamp(24px,2.5vw,32px); }
+#ethiopia-offer p { color: var(--text-muted); }
+#ethiopia-offer .offer-origin, #ethiopia-offer .offer-details { color: var(--accent-red); }
+#ethiopia-offer .transfer-contact { background: var(--brand-red); color: #fff; }
+#ethiopia-offer .transfer-contact:hover { background: #a60d21; }
+
+/* The artwork stays unmirrored in both writing directions. */
+.national-day, .day-strip, .day-welcome {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    background-color: #970822;
+    box-shadow: 0 12px 30px -15px #70072066;
+    border-radius: 26px;
+}
+.national-day {
+    margin: max(106px, calc(env(safe-area-inset-top) + 92px)) auto 0;
+    width: min(92%,1160px);
+    aspect-ratio: 3;
+}
+.day-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.day-message {
+    position: absolute;
+    left: 2%;
+    width: 44%;
+    top: 43%;
+    transform: translateY(-50%);
+    text-align: center;
+    text-shadow: 0 2px 8px #51021385;
+}
+.day-date, .day-signature {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.5;
+}
+.day-date {
+    color: var(--day-gold);
+    font-size: clamp(12px,1.2vw,16px);
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.day-date img, .day-strip img {
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #fff9,0 2px 5px #47091955;
+}
+.day-date img { width: clamp(30px,3vw,40px); height: auto; }
+.day-message p {
+    font: 500 clamp(22px,3.25vw,42px)/1.12 Georgia, "Times New Roman", serif;
+    letter-spacing: -.03em;
+    margin-block: min(1.5vw,19px);
+}
+.day-message strong {
+    display: block;
+    font: italic 600 clamp(48px,7.9vw,101px)/1.14 "Playfair Greeting",Georgia,serif;
+    color: var(--day-gold);
+    letter-spacing: -.04em;
+}
+.day-signature { font-size: clamp(12px,1.3vw,16px); font-weight: 500; letter-spacing: .015em; }
+.day-signature::before, .day-signature::after {
+    content: "";
+    width: min(4vw,52px);
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#ffdf8f);
+}
+.day-signature::after { transform: rotate(180deg); }
+[dir="rtl"] .day-signature::before { transform: rotate(180deg); }
+[dir="rtl"] .day-signature::after { transform: none; }
+[dir="rtl"] :is(.day-signature,.day-date,.day-message p,.day-message strong) { letter-spacing: normal; }
+[dir="rtl"] .day-message p, [dir="rtl"] .day-message strong, .day-welcome [lang="ar"], [dir="rtl"] .day-strip span {
+    font-family: "Amiri Greeting","Noto Naskh Arabic",serif;
+    font-weight: 700;
+    font-style: normal;
+}
+[dir="rtl"] .day-message p { margin-block: min(1vw,12px); font-size: min(4.3vw,54px); line-height: 1.28; }
+[dir="rtl"] .day-message strong { font-size: min(6.1vw,78px); line-height: 1.35; }
+[dir="rtl"] .day-date { font-size: clamp(13px,1.5vw,19px); }
+.national-day canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.day-replay:not([hidden]) {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    background: #60051bc9;
+    color: var(--day-gold);
+    border: 1px solid #ffe5a0a6;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+.day-replay:hover { color: white; background: #8e0923; }
+.day-replay:focus-visible { outline-color: #fff; }
+.day-replay span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+    .day-replay:not([hidden]), .national-day canvas { display: none; }
+}
+
+/* Smaller greetings on the language chooser and interior pages. */
+.day-strip, .day-welcome {
+    background-color: #94061b;
+    border-radius: 18px;
+    text-shadow: 0 1px 6px #570013bf;
+}
+.day-strip {
+    margin-top: 18px;
+    padding: 18px 4%;
+    gap: 18px;
+    min-height: clamp(84px,9vw,116px);
+    font: 700 clamp(20px,2.5vw,32px)/1.18 Georgia,serif;
+}
+.day-strip::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    height: 100%;
+    aspect-ratio: 2.5;
+    inset-inline-end: 0;
+    background: url("manama.webp") right center / auto 100% no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #000 42%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%);
+}
+.day-strip img { flex-shrink: 0; }
+.day-strip span { max-width: 60%; text-wrap: balance; }
+[dir="rtl"] .day-strip::before {
+    aspect-ratio: 1.9;
+    mask-image: linear-gradient(-90deg, transparent, #000 35%);
+    -webkit-mask-image: linear-gradient(-90deg, transparent, #000 35%);
+}
+[dir="rtl"] .day-strip span { font-size: clamp(25px,3.2vw,40px); line-height: 1.4; }
+#language-dialog { border-top-color: #e4b056; }
+#language-dialog::backdrop { background-color: #33020e70; }
+.language-brand { margin-bottom: 18px; }
+.day-welcome {
+    background-position: right center;
+    background-size: 100% 100%, auto 100%;
+    background-repeat: no-repeat;
+    height: 112px;
+    margin: 0 0 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding-inline-start: 5%;
+    background-image: linear-gradient(90deg,#89061b 35%,#8a0018b5 57%,transparent 78%), url("manama.webp");
+}
+.day-welcome span { text-align: center; width: 57%; }
+.day-welcome [lang="ar"] { font-size: clamp(19px,5vw,23px); color: var(--day-gold); line-height: 1.35; }
+.day-welcome [lang="en"] { font: bold 16px/1.14 Georgia,serif; text-wrap: balance; }
+.language-options button:first-child { color: var(--heading-color); background: var(--surface-solid); border-color: var(--border-subtle); }
+.language-options button:last-child, .language-options button:last-child:hover { background-color: var(--day-red); }
+@media (max-width: 640px) {
+    .national-day { margin-top: max(92px, calc(env(safe-area-inset-top) + 78px)); border-radius: 22px; }
+    .day-strip {
+        gap: 10px;
+        padding-block: 12px;
+        font-size: 17px;
+        margin-top: 12px;
+    }
+    .day-strip::before, [dir="rtl"] .day-strip::before { max-width: 42%; aspect-ratio: 1.85; }
+    .day-strip::before { mask-image: linear-gradient(90deg, transparent, #000 30%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); }
+    .day-strip img { width: 27px; height: auto; }
+    .day-strip span { max-width: 50%; }
+    [dir="rtl"] .day-strip span { font-size: 21px; }
+}
+@media (max-width: 600px) {
+    .national-day {
+        aspect-ratio: 1.055;
+        background: radial-gradient(ellipse at 55% 42%,#b20920, #830119 85%);
+    }
+    .day-art {
+        inset: auto 0 0 auto;
+        width: 155%;
+        height: auto;
+        mask-image: linear-gradient(transparent, #000 19%);
+        -webkit-mask-image: linear-gradient(transparent, #000 19%);
+    }
+    .day-message { width: 96%; top: 25%; }
+    .day-date { font-size: clamp(11px,2.8vw,15px); }
+    .day-date img { width: 7vw; }
+    .day-message p { margin-block: 1.8vw; font-size: 6.5vw; }
+    .day-message strong { font-size: 13vw; }
+    .day-signature { font-size: clamp(11px, 3vw, 15px); }
+    [dir="rtl"] .day-message p { font-size: 7.2vw; margin-block: .6vw; }
+    [dir="rtl"] .day-message strong { font-size: 10.8vw; }
+    [dir="rtl"] .day-date { font-size: 3.5vw; }
+    .day-replay:not([hidden]) { bottom: 8px; right: 8px; }
+}
+@media (max-width: 390px) {
+    .day-welcome { margin-inline: -8px; height: 98px; }
+    .day-welcome [lang="en"] { font-size: 15px; }
+    .day-welcome [lang="ar"] { font-size: 18px; }
+}
+@media (max-height: 510px) {
+    .language-panel { padding-block: 14px; }
+    .language-brand, #language-subtitle, .day-welcome { margin-bottom: 12px; }
+    .language-brand img { max-width: 135px; }
+    .day-welcome { height: 80px; }
+}

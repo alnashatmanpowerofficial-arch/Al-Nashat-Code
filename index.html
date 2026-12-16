@@ -26,7 +26,7 @@
     <meta name="description" content="Talk to Al-Nashat’s recruitment team in Muharraq about local transfers and overseas recruitment in Bahrain.">
     <meta name="keywords" content="Al-Nashat Manpower Services, Al Nashat Manpower Bahrain, manpower agency Muharraq, local transfer Bahrain, domestic workers Bahrain, Sri Lankan housemaids Bahrain, نقل محلي في البحرين, استقدام عمالة منزلية البحرين, مكتب النشاط للأيدي العاملة المحرق">
     <meta name="author" content="Al-Nashat Manpower Services">
-    <meta name="theme-color" content="#0033A0">
+    <meta name="theme-color" content="#970822">
     <link rel="canonical" href="https://alnashatmanpower.com/">
     <link rel="icon" type="image/png" href="./logo.png">
     <link rel="apple-touch-icon" href="./logo.png">
@@ -1732,6 +1732,8 @@
     </style>
     <script defer src="/contact-source.js"></script>
     <link rel="stylesheet" href="/recruitment.css?v=2">
+    <link rel="stylesheet" href="/national-day/theme.css">
+    <script defer src="/national-day/fireworks.js"></script>
 </head>
 <body>
     <dialog id="language-dialog" dir="ltr" aria-labelledby="language-title" aria-describedby="language-subtitle">
@@ -1739,6 +1741,10 @@
             <div class="language-brand">
                 <img src="./logo.png" alt="Al-Nashat Manpower Services">
                 <button class="dialog-close" value="dismiss" aria-label="Close / إغلاق"></button>
+            </div>
+            <div class="day-welcome" hidden>
+                <span lang="ar" dir="rtl">كل عام والبحرين بخير</span>
+                <span lang="en">Happy National Day, Bahrain!</span>
             </div>
             <h2 id="language-title" lang="en">Choose your language</h2>
             <p id="language-subtitle" lang="ar" dir="rtl">اختر لغتك للمتابعة</p>
@@ -1795,6 +1801,28 @@
                 </div>
                 <a href="#contact" onclick="closeMobileDrawer()" style="text-decoration:none; background: var(--primary-blue); color:#fff; padding:12px; border-radius:var(--radius-md); text-align:center; font-weight:700; font-size:14px;" data-en="Contact & Office Location" data-ar="تواصل معنا وموقع المكتب">Contact & Office Location</a>
             </div>
+        </div>
+
+        <div class="national-day" hidden>
+            <img class="day-art" src="/national-day/manama.webp" fetchpriority="high" width="2172" height="724" alt="">
+            <div class="day-message">
+                <div class="day-date">
+                    <img src="/transfers/flags/bh.png" alt="" width="40" height="24">
+                    <span data-en="16 December" data-ar="١٦ ديسمبر · العيد الوطني">16 December</span>
+                </div>
+                <p>
+                    <span data-en="Happy National Day," data-ar="كل عام">Happy National Day,</span>
+                    <strong data-en="Bahrain!" data-ar="والبحرين بخير">Bahrain!</strong>
+                </p>
+                <div class="day-signature" data-en="With love from Al-Nashat" data-ar="مع تحيات فريق النشاط">With love from Al-Nashat</div>
+            </div>
+            <canvas aria-hidden="true"></canvas>
+            <button type="button" class="day-replay" hidden>
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <path d="M10 4Q11 13 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM18 2v6m-3-3h6m-1 11v4m-2-2h4"/>
+                </svg>
+                <span data-en="Replay fireworks" data-ar="أعد عرض الألعاب النارية">Replay fireworks</span>
+            </button>
         </div>
 
         <section id="ethiopia-offer" aria-labelledby="ethiopia-offer-heading">
